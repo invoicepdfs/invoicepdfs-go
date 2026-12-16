@@ -165,7 +165,7 @@ Remove a custom template.
 `409` if a document or a recurring schedule still names it.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param templateId
+ @param templateId The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
  @return ApiDeleteTemplateRequest
 */
 func (a *TemplatesAPIService) DeleteTemplate(ctx context.Context, templateId string) ApiDeleteTemplateRequest {
@@ -267,7 +267,7 @@ DuplicateTemplate Duplicate Template
 Copy a custom template into a new `draft`, to change without affecting the original.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param templateId
+ @param templateId The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
  @return ApiDuplicateTemplateRequest
 */
 func (a *TemplatesAPIService) DuplicateTemplate(ctx context.Context, templateId string) ApiDuplicateTemplateRequest {
@@ -380,7 +380,7 @@ GetBuiltinTemplate Get Builtin Template
 One built-in template: its id, name and the options it accepts.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param templateId
+ @param templateId The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
  @return ApiGetBuiltinTemplateRequest
 */
 func (a *TemplatesAPIService) GetBuiltinTemplate(ctx context.Context, templateId string) ApiGetBuiltinTemplateRequest {
@@ -493,7 +493,7 @@ GetCustomTemplate Get Custom Template
 One of this account's templates.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param templateId
+ @param templateId The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
  @return ApiGetCustomTemplateRequest
 */
 func (a *TemplatesAPIService) GetCustomTemplate(ctx context.Context, templateId string) ApiGetCustomTemplateRequest {
@@ -606,7 +606,7 @@ GetTemplate Get Template
 One built-in template: its id, name and the options it accepts.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param templateId
+ @param templateId The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
  @return ApiGetTemplateRequest
 */
 func (a *TemplatesAPIService) GetTemplate(ctx context.Context, templateId string) ApiGetTemplateRequest {
@@ -710,11 +710,13 @@ type ApiListCustomTemplatesRequest struct {
 	cursor *string
 }
 
+// How many items to return in this page. Fewer come back on the last page.
 func (r ApiListCustomTemplatesRequest) Limit(limit int32) ApiListCustomTemplatesRequest {
 	r.limit = &limit
 	return r
 }
 
+// Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
 func (r ApiListCustomTemplatesRequest) Cursor(cursor string) ApiListCustomTemplatesRequest {
 	r.cursor = &cursor
 	return r
@@ -845,9 +847,14 @@ func (r ApiListTemplatesRequest) Execute() (*TemplatesListResponse, *http.Respon
 /*
 ListTemplates List Templates
 
-The built-in templates every account can render with.
+List the built-in designs every account can render with.
 
-Your own designs are listed separately by `list_custom_templates`.
+Use it to find a valid template id before rendering — the `template_id`
+of `create_document_render` or `template.id` of `render_document`. Your own
+designs are listed separately by `list_custom_templates`.
+
+Returns `data`, every built-in template with its `template_id` (such as
+`tpl_modern`) and `name`. There is no paging; the list is short.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiListTemplatesRequest
@@ -954,6 +961,7 @@ func (r ApiPreviewTemplateRequest) Version(version int32) ApiPreviewTemplateRequ
 	return r
 }
 
+// Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
 func (r ApiPreviewTemplateRequest) IdempotencyKey(idempotencyKey string) ApiPreviewTemplateRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
@@ -973,7 +981,7 @@ like any other, because it does the same work. Use it to check a design, not
 as a way to render documents.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param templateId
+ @param templateId The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
  @return ApiPreviewTemplateRequest
 */
 func (a *TemplatesAPIService) PreviewTemplate(ctx context.Context, templateId string) ApiPreviewTemplateRequest {
@@ -1100,7 +1108,7 @@ Mark a custom template `published`.
 pinnable, so a document rendered months from now can still be reproduced.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param templateId
+ @param templateId The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
  @return ApiPublishTemplateRequest
 */
 func (a *TemplatesAPIService) PublishTemplate(ctx context.Context, templateId string) ApiPublishTemplateRequest {
@@ -1219,7 +1227,7 @@ UpdateTemplate Update Template
 Change a custom template. Only the fields you send are changed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param templateId
+ @param templateId The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
  @return ApiUpdateTemplateRequest
 */
 func (a *TemplatesAPIService) UpdateTemplate(ctx context.Context, templateId string) ApiUpdateTemplateRequest {

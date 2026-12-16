@@ -165,7 +165,7 @@ GetApiKey Get Api Key
 One API key's details by id, without the key itself.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param apiKeyId
+ @param apiKeyId The API key's `id` — not the secret key itself — as returned when it was created or listed.
  @return ApiGetApiKeyRequest
 */
 func (a *ApiKeysAPIService) GetApiKey(ctx context.Context, apiKeyId string) ApiGetApiKeyRequest {
@@ -386,7 +386,7 @@ Takes effect immediately and cannot be undone — issue a new key with
 Revoking an already-revoked key succeeds and changes nothing.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param apiKeyId
+ @param apiKeyId The API key's `id` — not the secret key itself — as returned when it was created or listed.
  @return ApiRevokeApiKeyRequest
 */
 func (a *ApiKeysAPIService) RevokeApiKey(ctx context.Context, apiKeyId string) ApiRevokeApiKeyRequest {
@@ -499,7 +499,7 @@ RotateApiKey Rotate Api Key
 Revoke the existing key and create a new one with the same name.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param apiKeyId
+ @param apiKeyId The API key's `id` — not the secret key itself — as returned when it was created or listed.
  @return ApiRotateApiKeyRequest
 */
 func (a *ApiKeysAPIService) RotateApiKey(ctx context.Context, apiKeyId string) ApiRotateApiKeyRequest {
@@ -621,7 +621,7 @@ The key itself is unchanged and keeps working. To replace the secret while
 keeping the record, use `rotate_api_key`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param apiKeyId
+ @param apiKeyId The API key's `id` — not the secret key itself — as returned when it was created or listed.
  @return ApiUpdateApiKeyRequest
 */
 func (a *ApiKeysAPIService) UpdateApiKey(ctx context.Context, apiKeyId string) ApiUpdateApiKeyRequest {

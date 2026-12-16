@@ -30,7 +30,7 @@ import (
 )
 
 func main() {
-	renderId := "renderId_example" // string | 
+	renderId := "renderId_example" // string | The render's `id`, as returned when the render was requested.
 	token := "token_example" // string | The signature from this render's `download_url`. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -51,7 +51,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**renderId** | **string** |  | 
+**renderId** | **string** | The render&#39;s &#x60;id&#x60;, as returned when the render was requested. | 
 
 ### Other Parameters
 
@@ -102,7 +102,7 @@ import (
 )
 
 func main() {
-	renderId := "renderId_example" // string | 
+	renderId := "renderId_example" // string | The render's `id`, as returned when the render was requested.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -122,7 +122,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**renderId** | **string** |  | 
+**renderId** | **string** | The render&#39;s &#x60;id&#x60;, as returned when the render was requested. | 
 
 ### Other Parameters
 

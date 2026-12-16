@@ -31,7 +31,7 @@ import (
 )
 
 func main() {
-	documentId := "documentId_example" // string | 
+	documentId := "documentId_example" // string | The document's `id`, as returned when it was created or listed.
 	invoiceAttachmentCreateRequest := *openapiclient.NewInvoiceAttachmentCreateRequest("fil_01ABC") // InvoiceAttachmentCreateRequest | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -52,7 +52,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**documentId** | **string** |  | 
+**documentId** | **string** | The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -103,8 +103,8 @@ import (
 )
 
 func main() {
-	documentId := "documentId_example" // string | 
-	attachmentId := "attachmentId_example" // string | 
+	documentId := "documentId_example" // string | The document's `id`, as returned when it was created or listed.
+	attachmentId := "attachmentId_example" // string | The attachment's `id`, from the document's attachment list.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -124,8 +124,8 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**documentId** | **string** |  | 
-**attachmentId** | **string** |  | 
+**documentId** | **string** | The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
+**attachmentId** | **string** | The attachment&#39;s &#x60;id&#x60;, from the document&#39;s attachment list. | 
 
 ### Other Parameters
 
@@ -176,7 +176,7 @@ import (
 )
 
 func main() {
-	documentId := "documentId_example" // string | 
+	documentId := "documentId_example" // string | The document's `id`, as returned when it was created or listed.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -196,7 +196,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**documentId** | **string** |  | 
+**documentId** | **string** | The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Other Parameters
 

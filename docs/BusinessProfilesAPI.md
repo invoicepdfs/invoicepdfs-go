@@ -34,7 +34,7 @@ import (
 
 func main() {
 	businessProfileCreate := *openapiclient.NewBusinessProfileCreate("Acme Corp Inc.") // BusinessProfileCreate | 
-	idempotencyKey := "idempotencyKey_example" // string |  (optional)
+	idempotencyKey := "idempotencyKey_example" // string | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -60,7 +60,7 @@ Other parameters are passed through a pointer to a apiCreateBusinessProfileReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **businessProfileCreate** | [**BusinessProfileCreate**](BusinessProfileCreate.md) |  | 
- **idempotencyKey** | **string** |  | 
+ **idempotencyKey** | **string** | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | 
 
 ### Return type
 
@@ -101,7 +101,7 @@ import (
 )
 
 func main() {
-	businessProfileId := "businessProfileId_example" // string | 
+	businessProfileId := "businessProfileId_example" // string | The business profile's `id` (starts `biz_`), as returned when it was created or listed.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -121,7 +121,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**businessProfileId** | **string** |  | 
+**businessProfileId** | **string** | The business profile&#39;s &#x60;id&#x60; (starts &#x60;biz_&#x60;), as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -171,7 +171,7 @@ import (
 )
 
 func main() {
-	businessProfileId := "businessProfileId_example" // string | 
+	businessProfileId := "businessProfileId_example" // string | The business profile's `id` (starts `biz_`), as returned when it was created or listed.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -191,7 +191,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**businessProfileId** | **string** |  | 
+**businessProfileId** | **string** | The business profile&#39;s &#x60;id&#x60; (starts &#x60;biz_&#x60;), as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -241,8 +241,8 @@ import (
 )
 
 func main() {
-	limit := int32(56) // int32 |  (optional) (default to 50)
-	cursor := "cursor_example" // string |  (optional)
+	limit := int32(56) // int32 | How many items to return in this page. Fewer come back on the last page. (optional) (default to 50)
+	cursor := "cursor_example" // string | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -267,8 +267,8 @@ Other parameters are passed through a pointer to a apiListBusinessProfilesReques
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int32** |  | [default to 50]
- **cursor** | **string** |  | 
+ **limit** | **int32** | How many items to return in this page. Fewer come back on the last page. | [default to 50]
+ **cursor** | **string** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | 
 
 ### Return type
 
@@ -309,9 +309,9 @@ import (
 )
 
 func main() {
-	businessProfileId := "businessProfileId_example" // string | 
+	businessProfileId := "businessProfileId_example" // string | The business profile's `id` (starts `biz_`), as returned when it was created or listed.
 	businessProfilePatch := *openapiclient.NewBusinessProfilePatch() // BusinessProfilePatch | 
-	idempotencyKey := "idempotencyKey_example" // string |  (optional)
+	idempotencyKey := "idempotencyKey_example" // string | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -331,7 +331,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**businessProfileId** | **string** |  | 
+**businessProfileId** | **string** | The business profile&#39;s &#x60;id&#x60; (starts &#x60;biz_&#x60;), as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -342,7 +342,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **businessProfilePatch** | [**BusinessProfilePatch**](BusinessProfilePatch.md) |  | 
- **idempotencyKey** | **string** |  | 
+ **idempotencyKey** | **string** | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | 
 
 ### Return type
 

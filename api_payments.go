@@ -51,7 +51,7 @@ Refused with 409 while the invoice is still a draft. Recording a payment
 does not move the invoice to `paid` — use `mark_paid` for that.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param documentId
+ @param documentId The document's `id`, as returned when it was created or listed.
  @return ApiCreateDocumentPaymentRequest
 */
 func (a *PaymentsAPIService) CreateDocumentPayment(ctx context.Context, documentId string) ApiCreateDocumentPaymentRequest {
@@ -172,7 +172,7 @@ The payment is deleted outright rather than reversed, and the invoice's
 status is left alone. The deletion is kept in the audit log.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param paymentId
+ @param paymentId The payment's `id`, as returned when it was recorded.
  @return ApiDeletePaymentRequest
 */
 func (a *PaymentsAPIService) DeletePayment(ctx context.Context, paymentId string) ApiDeletePaymentRequest {
@@ -285,7 +285,7 @@ GetPayment Get Payment
 One recorded payment by id.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param paymentId
+ @param paymentId The payment's `id`, as returned when it was recorded.
  @return ApiGetPaymentRequest
 */
 func (a *PaymentsAPIService) GetPayment(ctx context.Context, paymentId string) ApiGetPaymentRequest {
@@ -390,11 +390,13 @@ type ApiListDocumentPaymentsRequest struct {
 	cursor *string
 }
 
+// How many items to return in this page. Fewer come back on the last page.
 func (r ApiListDocumentPaymentsRequest) Limit(limit int32) ApiListDocumentPaymentsRequest {
 	r.limit = &limit
 	return r
 }
 
+// Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
 func (r ApiListDocumentPaymentsRequest) Cursor(cursor string) ApiListDocumentPaymentsRequest {
 	r.cursor = &cursor
 	return r
@@ -410,7 +412,7 @@ ListDocumentPayments List Document Payments
 Payments recorded against one document, newest first.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param documentId
+ @param documentId The document's `id`, as returned when it was created or listed.
  @return ApiListDocumentPaymentsRequest
 */
 func (a *PaymentsAPIService) ListDocumentPayments(ctx context.Context, documentId string) ApiListDocumentPaymentsRequest {
@@ -541,7 +543,7 @@ Only the fields you send are changed. The invoice's status and totals are
 left alone.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param paymentId
+ @param paymentId The payment's `id`, as returned when it was recorded.
  @return ApiUpdatePaymentRequest
 */
 func (a *PaymentsAPIService) UpdatePayment(ctx context.Context, paymentId string) ApiUpdatePaymentRequest {

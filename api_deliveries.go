@@ -42,7 +42,7 @@ Not to be confused with `get_webhook_delivery`, which is an HTTP POST to
 one of your webhook endpoints.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param deliveryId
+ @param deliveryId The delivery's `id`, from the list of deliveries.
  @return ApiGetDeliveryRequest
 */
 func (a *DeliveriesAPIService) GetDelivery(ctx context.Context, deliveryId string) ApiGetDeliveryRequest {
@@ -158,7 +158,7 @@ Returns 202 with the new delivery in `queued`. Transient failures are
 already retried automatically; this is for after those are exhausted.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param deliveryId
+ @param deliveryId The delivery's `id`, from the list of deliveries.
  @return ApiRetryDeliveryRequest
 */
 func (a *DeliveriesAPIService) RetryDelivery(ctx context.Context, deliveryId string) ApiRetryDeliveryRequest {

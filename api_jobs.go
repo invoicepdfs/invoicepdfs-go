@@ -39,7 +39,7 @@ CancelJob Cancel Job
 Stop a job that has not finished.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param jobId
+ @param jobId The job's `id`, as returned when the job was started.
  @return ApiCancelJobRequest
 */
 func (a *JobsAPIService) CancelJob(ctx context.Context, jobId string) ApiCancelJobRequest {
@@ -152,7 +152,7 @@ GetJob Get Job
 One job's status and progress.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param jobId
+ @param jobId The job's `id`, as returned when the job was started.
  @return ApiGetJobRequest
 */
 func (a *JobsAPIService) GetJob(ctx context.Context, jobId string) ApiGetJobRequest {
@@ -256,11 +256,13 @@ type ApiListJobsRequest struct {
 	cursor *string
 }
 
+// How many items to return in this page. Fewer come back on the last page.
 func (r ApiListJobsRequest) Limit(limit int32) ApiListJobsRequest {
 	r.limit = &limit
 	return r
 }
 
+// Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
 func (r ApiListJobsRequest) Cursor(cursor string) ApiListJobsRequest {
 	r.cursor = &cursor
 	return r
@@ -400,7 +402,7 @@ Return a `failed` or `cancelled` job to `queued`, clearing its progress and erro
 `409` from any other status.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param jobId
+ @param jobId The job's `id`, as returned when the job was started.
  @return ApiRetryJobRequest
 */
 func (a *JobsAPIService) RetryJob(ctx context.Context, jobId string) ApiRetryJobRequest {

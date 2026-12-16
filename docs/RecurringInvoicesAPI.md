@@ -36,7 +36,7 @@ import (
 )
 
 func main() {
-	recurringId := "recurringId_example" // string | 
+	recurringId := "recurringId_example" // string | The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -56,7 +56,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**recurringId** | **string** |  | 
+**recurringId** | **string** | The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -173,7 +173,7 @@ import (
 )
 
 func main() {
-	recurringId := "recurringId_example" // string | 
+	recurringId := "recurringId_example" // string | The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -193,7 +193,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**recurringId** | **string** |  | 
+**recurringId** | **string** | The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -243,9 +243,9 @@ import (
 )
 
 func main() {
-	recurringId := "recurringId_example" // string | 
-	limit := int32(56) // int32 |  (optional) (default to 50)
-	cursor := "cursor_example" // string |  (optional)
+	recurringId := "recurringId_example" // string | The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
+	limit := int32(56) // int32 | How many items to return in this page. Fewer come back on the last page. (optional) (default to 50)
+	cursor := "cursor_example" // string | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -265,7 +265,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**recurringId** | **string** |  | 
+**recurringId** | **string** | The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -275,8 +275,8 @@ Other parameters are passed through a pointer to a apiListGeneratedInvoicesReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **limit** | **int32** |  | [default to 50]
- **cursor** | **string** |  | 
+ **limit** | **int32** | How many items to return in this page. Fewer come back on the last page. | [default to 50]
+ **cursor** | **string** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | 
 
 ### Return type
 
@@ -317,9 +317,9 @@ import (
 )
 
 func main() {
-	limit := int32(56) // int32 |  (optional) (default to 50)
-	cursor := "cursor_example" // string |  (optional)
-	status := "status_example" // string |  (optional)
+	limit := int32(56) // int32 | How many items to return in this page. Fewer come back on the last page. (optional) (default to 50)
+	cursor := "cursor_example" // string | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional)
+	status := "status_example" // string | Only schedules in this state: `active`, `paused`, `cancelled` or `completed`. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -344,9 +344,9 @@ Other parameters are passed through a pointer to a apiListRecurringInvoicesReque
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int32** |  | [default to 50]
- **cursor** | **string** |  | 
- **status** | **string** |  | 
+ **limit** | **int32** | How many items to return in this page. Fewer come back on the last page. | [default to 50]
+ **cursor** | **string** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | 
+ **status** | **string** | Only schedules in this state: &#x60;active&#x60;, &#x60;paused&#x60;, &#x60;cancelled&#x60; or &#x60;completed&#x60;. | 
 
 ### Return type
 
@@ -387,7 +387,7 @@ import (
 )
 
 func main() {
-	recurringId := "recurringId_example" // string | 
+	recurringId := "recurringId_example" // string | The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -407,7 +407,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**recurringId** | **string** |  | 
+**recurringId** | **string** | The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -457,7 +457,7 @@ import (
 )
 
 func main() {
-	recurringId := "recurringId_example" // string | 
+	recurringId := "recurringId_example" // string | The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -477,7 +477,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**recurringId** | **string** |  | 
+**recurringId** | **string** | The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -527,7 +527,7 @@ import (
 )
 
 func main() {
-	recurringId := "recurringId_example" // string | 
+	recurringId := "recurringId_example" // string | The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
 	recurringInvoicePatchRequest := *openapiclient.NewRecurringInvoicePatchRequest() // RecurringInvoicePatchRequest | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -548,7 +548,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**recurringId** | **string** |  | 
+**recurringId** | **string** | The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. | 
 
 ### Other Parameters
 

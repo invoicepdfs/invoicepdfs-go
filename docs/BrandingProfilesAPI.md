@@ -102,7 +102,7 @@ import (
 )
 
 func main() {
-	profileId := "profileId_example" // string | 
+	profileId := "profileId_example" // string | The branding profile's `id`, as returned when it was created or listed.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -122,7 +122,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**profileId** | **string** |  | 
+**profileId** | **string** | The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -172,7 +172,7 @@ import (
 )
 
 func main() {
-	profileId := "profileId_example" // string | 
+	profileId := "profileId_example" // string | The branding profile's `id`, as returned when it was created or listed.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -192,7 +192,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**profileId** | **string** |  | 
+**profileId** | **string** | The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -242,7 +242,7 @@ import (
 )
 
 func main() {
-	profileId := "profileId_example" // string | 
+	profileId := "profileId_example" // string | The branding profile's `id`, as returned when it was created or listed.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -262,7 +262,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**profileId** | **string** |  | 
+**profileId** | **string** | The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -373,7 +373,7 @@ import (
 )
 
 func main() {
-	profileId := "profileId_example" // string | 
+	profileId := "profileId_example" // string | The branding profile's `id`, as returned when it was created or listed.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -393,7 +393,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**profileId** | **string** |  | 
+**profileId** | **string** | The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -443,7 +443,7 @@ import (
 )
 
 func main() {
-	profileId := "profileId_example" // string | 
+	profileId := "profileId_example" // string | The branding profile's `id`, as returned when it was created or listed.
 	brandingProfilePatchRequest := *openapiclient.NewBrandingProfilePatchRequest() // BrandingProfilePatchRequest | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -464,7 +464,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**profileId** | **string** |  | 
+**profileId** | **string** | The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -515,7 +515,7 @@ import (
 )
 
 func main() {
-	profileId := "profileId_example" // string | 
+	profileId := "profileId_example" // string | The branding profile's `id`, as returned when it was created or listed.
 	file := os.NewFile(1234, "some_file") // *os.File | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -536,7 +536,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**profileId** | **string** |  | 
+**profileId** | **string** | The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Other Parameters
 

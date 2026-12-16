@@ -19,6 +19,7 @@ var _ MappedNullable = &BusinessProfilePatch{}
 
 // BusinessProfilePatch struct for BusinessProfilePatch
 type BusinessProfilePatch struct {
+	// Your registered company name. Printed as the seller's legal name, and as the name too unless `display_name` is set.
 	LegalName *string `json:"legal_name,omitempty"`
 	DisplayName NullableString `json:"display_name,omitempty"`
 	ContactName NullableString `json:"contact_name,omitempty"`

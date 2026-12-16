@@ -30,7 +30,7 @@ import (
 )
 
 func main() {
-	deliveryId := "deliveryId_example" // string | 
+	deliveryId := "deliveryId_example" // string | The delivery's `id`, from the list of deliveries.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -50,7 +50,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**deliveryId** | **string** |  | 
+**deliveryId** | **string** | The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. | 
 
 ### Other Parameters
 
@@ -100,7 +100,7 @@ import (
 )
 
 func main() {
-	deliveryId := "deliveryId_example" // string | 
+	deliveryId := "deliveryId_example" // string | The delivery's `id`, from the list of deliveries.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -120,7 +120,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**deliveryId** | **string** |  | 
+**deliveryId** | **string** | The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. | 
 
 ### Other Parameters
 

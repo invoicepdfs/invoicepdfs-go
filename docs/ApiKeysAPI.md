@@ -100,7 +100,7 @@ import (
 )
 
 func main() {
-	apiKeyId := "apiKeyId_example" // string | 
+	apiKeyId := "apiKeyId_example" // string | The API key's `id` — not the secret key itself — as returned when it was created or listed.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -120,7 +120,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**apiKeyId** | **string** |  | 
+**apiKeyId** | **string** | The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -231,7 +231,7 @@ import (
 )
 
 func main() {
-	apiKeyId := "apiKeyId_example" // string | 
+	apiKeyId := "apiKeyId_example" // string | The API key's `id` — not the secret key itself — as returned when it was created or listed.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -251,7 +251,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**apiKeyId** | **string** |  | 
+**apiKeyId** | **string** | The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -301,7 +301,7 @@ import (
 )
 
 func main() {
-	apiKeyId := "apiKeyId_example" // string | 
+	apiKeyId := "apiKeyId_example" // string | The API key's `id` — not the secret key itself — as returned when it was created or listed.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -321,7 +321,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**apiKeyId** | **string** |  | 
+**apiKeyId** | **string** | The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -371,7 +371,7 @@ import (
 )
 
 func main() {
-	apiKeyId := "apiKeyId_example" // string | 
+	apiKeyId := "apiKeyId_example" // string | The API key's `id` — not the secret key itself — as returned when it was created or listed.
 	apiKeyPatchRequest := *openapiclient.NewApiKeyPatchRequest("Name_example") // ApiKeyPatchRequest | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -392,7 +392,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**apiKeyId** | **string** |  | 
+**apiKeyId** | **string** | The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. | 
 
 ### Other Parameters
 

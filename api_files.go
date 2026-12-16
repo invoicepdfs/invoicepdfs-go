@@ -42,7 +42,7 @@ Remove a stored file.
 `409` if a branding profile or a document attachment still references it.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param fileId
+ @param fileId The file's `id`, as returned when it was uploaded.
  @return ApiDeleteFileRequest
 */
 func (a *FilesAPIService) DeleteFile(ctx context.Context, fileId string) ApiDeleteFileRequest {
@@ -155,7 +155,7 @@ GetFile Get File
 A stored file's metadata — name, type and size.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param fileId
+ @param fileId The file's `id`, as returned when it was uploaded.
  @return ApiGetFileRequest
 */
 func (a *FilesAPIService) GetFile(ctx context.Context, fileId string) ApiGetFileRequest {
@@ -264,6 +264,7 @@ func (r ApiUploadFileRequest) File(file *os.File) ApiUploadFileRequest {
 	return r
 }
 
+// Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
 func (r ApiUploadFileRequest) IdempotencyKey(idempotencyKey string) ApiUploadFileRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r

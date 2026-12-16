@@ -21,13 +21,19 @@ var _ MappedNullable = &DocumentCreateRequest{}
 
 // DocumentCreateRequest struct for DocumentCreateRequest
 type DocumentCreateRequest struct {
+	// Which kind of document: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`. Types differ in title, numbering and lifecycle, not in the shape of the data.
 	DocumentType *string `json:"document_type,omitempty"`
+	// The document number as printed, such as `INV-2026-001`. Unique within your account: a number another document already holds is refused with 409.
 	Number string `json:"number"`
+	// The date the document is issued, `YYYY-MM-DD`.
 	IssueDate string `json:"issue_date"`
 	DueDate NullableString `json:"due_date,omitempty"`
+	// Three-letter ISO 4217 code, such as `USD` or `EUR`. Every amount on the document is in this currency.
 	Currency string `json:"currency"`
 	Locale NullableString `json:"locale,omitempty"`
+	// The `id` of the business profile to issue as (starts `biz_`): the seller printed on the document. An id not on your account is refused with 404.
 	BusinessProfileId string `json:"business_profile_id"`
+	// The `id` of the stored customer to bill (starts `cus_`): the buyer printed on the document, with their billing address. An id not on your account is refused with 404.
 	CustomerId string `json:"customer_id"`
 	SourceDocumentId NullableString `json:"source_document_id,omitempty"`
 	Reason NullableString `json:"reason,omitempty"`
@@ -35,11 +41,16 @@ type DocumentCreateRequest struct {
 	BuyerReference NullableString `json:"buyer_reference,omitempty"`
 	TaxScheme NullableString `json:"tax_scheme,omitempty"`
 	DeliveryDate NullableString `json:"delivery_date,omitempty"`
+	// What is being billed, one entry per line: `name`, `quantity` and `unit_price` as decimal strings, with optional per-line taxes and discounts. Send prices only — every total is computed from these.
 	LineItems []StandardLineItemInput `json:"line_items"`
+	// Discounts on the whole document, each `percentage` or a `fixed` amount. They reduce the taxable value, spread across the lines in proportion, before tax. A discount on one line goes on that line item instead.
 	Discounts []LineItemDiscountInput `json:"discounts,omitempty"`
 	Shipping NullableInvoiceShippingInput `json:"shipping,omitempty"`
+	// Free-text notes printed on the document, such as a thank-you.
 	Notes []InvoiceNoteInput `json:"notes,omitempty"`
+	// Terms printed on the document, such as payment terms.
 	Terms []InvoiceTermInput `json:"terms,omitempty"`
+	// Extra labelled values printed on the document, such as a PO number.
 	CustomFields []InvoiceCustomFieldInput `json:"custom_fields,omitempty"`
 	Payment NullableInvoicePaymentInput `json:"payment,omitempty"`
 	Branding NullableInvoiceBrandingInput `json:"branding,omitempty"`

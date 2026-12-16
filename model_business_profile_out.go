@@ -21,6 +21,7 @@ var _ MappedNullable = &BusinessProfileOut{}
 
 // BusinessProfileOut struct for BusinessProfileOut
 type BusinessProfileOut struct {
+	// Your registered company name. Printed as the seller's legal name, and as the name too unless `display_name` is set.
 	LegalName string `json:"legal_name"`
 	DisplayName NullableString `json:"display_name,omitempty"`
 	ContactName NullableString `json:"contact_name,omitempty"`

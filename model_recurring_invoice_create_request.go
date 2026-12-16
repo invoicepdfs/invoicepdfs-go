@@ -21,7 +21,9 @@ var _ MappedNullable = &RecurringInvoiceCreateRequest{}
 
 // RecurringInvoiceCreateRequest struct for RecurringInvoiceCreateRequest
 type RecurringInvoiceCreateRequest struct {
+	// The `id` of the business profile each invoice is issued as (starts `biz_`).
 	BusinessProfileId string `json:"business_profile_id"`
+	// The `id` of the stored customer each invoice bills (starts `cus_`).
 	CustomerId string `json:"customer_id"`
 	// daily, weekly, monthly, quarterly, or yearly
 	Frequency string `json:"frequency"`

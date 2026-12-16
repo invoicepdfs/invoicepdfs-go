@@ -42,7 +42,7 @@ Archiving hides a document from the default listing without destroying it;
 `restore_document` brings it back. Drafts are deleted rather than archived.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param documentId
+ @param documentId The document's `id`, as returned when it was created or listed.
  @return ApiArchiveDocumentRequest
 */
 func (a *DocumentsAPIService) ArchiveDocument(ctx context.Context, documentId string) ApiArchiveDocumentRequest {
@@ -157,11 +157,17 @@ func (r ApiCalculateDocumentRequest) Execute() (*DocumentCalculateResponse, *htt
 /*
 CalculateDocument Calculate Document
 
-Compute the totals for a document without storing or rendering it.
+Compute a document's totals without storing or rendering it.
 
-Returns the same breakdown — subtotal, discounts, tax, shipping, total — that
-a render would print, so a checkout page can show a figure before committing
-to one.
+Use it to show or check a figure before committing to a document — a
+checkout total, or a sanity check of tax and discounts. It costs no render
+and stores nothing. Takes the same body as `render_document`, minus the
+template and output options.
+
+Returns `data.calculation`: `subtotal`, `discount_total`,
+`document_discount_total`, `tax_total`, `shipping_total` and `total`, each
+with its currency — the same figures a render prints. Invalid input is a 422
+naming the field.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiCalculateDocumentRequest
@@ -275,6 +281,7 @@ func (r ApiCreateDocumentRequest) DocumentCreateRequest(documentCreateRequest Do
 	return r
 }
 
+// Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
 func (r ApiCreateDocumentRequest) IdempotencyKey(idempotencyKey string) ApiCreateDocumentRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
@@ -287,11 +294,23 @@ func (r ApiCreateDocumentRequest) Execute() (*DocumentResponse, *http.Response, 
 /*
 CreateDocument Create Document
 
-Create a document in `draft`.
+Create a stored document — an invoice, quote, credit note or other type — as a `draft`.
 
-Totals are computed and stored at creation, so the figures you read back are
-the ones that were issued rather than a recalculation. Nothing is rendered —
-use `create_document_render` once the document is final.
+Use it when the document should live here: be numbered, finalized, sent,
+marked paid and listed later. It needs a `business_profile_id` (the seller)
+and a `customer_id` (the buyer), so create those first. To get a PDF for a
+document you keep yourself, `render_document` needs neither. To copy an
+existing document, use `duplicate_document`.
+
+Required: `number`, `issue_date`, `currency`, `business_profile_id`,
+`customer_id` and `line_items`. Send prices and quantities only — the totals
+are computed here and stored, so the figures read back later are the ones
+issued. A `number` already used is a 409; an unknown profile or customer is a
+404. Nothing is rendered: once it is final, finalize it with
+`finalize_document` and render with `create_document_render`. Send an
+`Idempotency-Key` to make a retry safe.
+
+Returns `data`, the stored document with its `id` and computed `totals`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiCreateDocumentRequest
@@ -409,6 +428,7 @@ func (r ApiCreateDocumentRenderRequest) DocumentRenderOptions(documentRenderOpti
 	return r
 }
 
+// Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
 func (r ApiCreateDocumentRenderRequest) IdempotencyKey(idempotencyKey string) ApiCreateDocumentRenderRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
@@ -421,16 +441,21 @@ func (r ApiCreateDocumentRenderRequest) Execute() (*RenderResponse, *http.Respon
 /*
 CreateDocumentRender Create Document Render
 
-Render a stored document to a PDF.
+Render a stored document to a PDF, and return a link to download it.
 
-Use this when the document lives here. To render one you hold yourself,
-without storing it, use `render_document`.
+Use it for a document that lives here (created with `create_document`); to
+render one you hold yourself, without storing it, use `render_document`. A
+render is also what `send_document` attaches. Each call produces a new PDF
+and counts one render against the monthly quota; at the limit it is refused
+with 429 `quota_exceeded`. `format: facturx_pdf` makes a Factur-X / ZUGFeRD
+invoice, which must pass the e-invoicing rules first.
 
-The response carries a signed `download_url` that needs no API key, valid
-until `expires_at`.
+Returns `data`, the render: its `id`, `status`, `download_url` — signed, so
+it needs no API key — and `expires_at`, after which the link stops working
+(`expires_in`, default one hour). An unknown document id is a 404.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param documentId
+ @param documentId The document's `id`, as returned when it was created or listed.
  @return ApiCreateDocumentRenderRequest
 */
 func (a *DocumentsAPIService) CreateDocumentRender(ctx context.Context, documentId string) ApiCreateDocumentRenderRequest {
@@ -554,7 +579,7 @@ Permanently remove a `draft`.
 naming what does. Finalized documents are voided or archived, not deleted.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param documentId
+ @param documentId The document's `id`, as returned when it was created or listed.
  @return ApiDeleteDocumentRequest
 */
 func (a *DocumentsAPIService) DeleteDocument(ctx context.Context, documentId string) ApiDeleteDocumentRequest {
@@ -675,13 +700,19 @@ func (r ApiDuplicateDocumentRequest) Execute() (*DocumentResponse, *http.Respons
 /*
 DuplicateDocument Duplicate Document
 
-Copy a document into a new `draft`.
+Copy a stored document into a new `draft`, and return the copy.
 
-The copy gets the next available number rather than the original's, so it can
-be finalized without colliding with the document it came from.
+Use it to bill the same thing again, or to start from an existing document
+rather than typing it out. The original is not changed. The copy has its own
+`id`, the same type, parties, line items and currency, recalculated totals,
+and the next free number derived from the original's (`INV-001-COPY`, then
+`INV-001-COPY-2`), so it never collides with the document it came from. Edit
+it with `update_document` before finalizing. Any status can be copied.
+
+Returns `data`, the new draft document. An unknown id is a 404.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param documentId
+ @param documentId The document's `id`, as returned when it was created or listed.
  @return ApiDuplicateDocumentRequest
 */
 func (a *DocumentsAPIService) DuplicateDocument(ctx context.Context, documentId string) ApiDuplicateDocumentRequest {
@@ -797,7 +828,7 @@ From here the document is a record. It can be sent, marked paid, voided or
 archived, but not edited — `update_document` returns `409` afterwards.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param documentId
+ @param documentId The document's `id`, as returned when it was created or listed.
  @return ApiFinalizeDocumentRequest
 */
 func (a *DocumentsAPIService) FinalizeDocument(ctx context.Context, documentId string) ApiFinalizeDocumentRequest {
@@ -907,10 +938,21 @@ func (r ApiGetDocumentRequest) Execute() (*DocumentResponse, *http.Response, err
 /*
 GetDocument Get Document
 
-One document, with the totals stored when it was created.
+Fetch one stored document by its id — its data, state and totals, not a PDF.
+
+Use it to read a document's status or figures, or to check it before
+updating, finalizing or sending. To find an id, use `list_documents`; for
+the PDF, use `create_document_render`.
+
+Returns `data`: the document's `document_type`, `number`, `status`, dates,
+`currency`, the `business_profile_id` and `customer_id` it uses, the full
+`data` it was created with (parties, line items, notes) and `totals`. The
+totals are the figures as stored — what was issued — and `totals_drift` is
+set only if today's calculation rules would give a different total. An id
+that does not exist, or belongs to another account, is a 404 `not_found`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param documentId
+ @param documentId The document's `id`, as returned when it was created or listed.
  @return ApiGetDocumentRequest
 */
 func (a *DocumentsAPIService) GetDocument(ctx context.Context, documentId string) ApiGetDocumentRequest {
@@ -1015,11 +1057,13 @@ type ApiListDocumentDeliveriesRequest struct {
 	cursor *string
 }
 
+// How many items to return in this page. Fewer come back on the last page.
 func (r ApiListDocumentDeliveriesRequest) Limit(limit int32) ApiListDocumentDeliveriesRequest {
 	r.limit = &limit
 	return r
 }
 
+// Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
 func (r ApiListDocumentDeliveriesRequest) Cursor(cursor string) ApiListDocumentDeliveriesRequest {
 	r.cursor = &cursor
 	return r
@@ -1038,7 +1082,7 @@ One row per attempt, newest first, including the ones that failed — which is
 where to look when a customer says the invoice never arrived.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param documentId
+ @param documentId The document's `id`, as returned when it was created or listed.
  @return ApiListDocumentDeliveriesRequest
 */
 func (a *DocumentsAPIService) ListDocumentDeliveries(ctx context.Context, documentId string) ApiListDocumentDeliveriesRequest {
@@ -1153,21 +1197,25 @@ type ApiListDocumentsRequest struct {
 	status *string
 }
 
+// How many items to return in this page. Fewer come back on the last page.
 func (r ApiListDocumentsRequest) Limit(limit int32) ApiListDocumentsRequest {
 	r.limit = &limit
 	return r
 }
 
+// Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
 func (r ApiListDocumentsRequest) Cursor(cursor string) ApiListDocumentsRequest {
 	r.cursor = &cursor
 	return r
 }
 
+// Only documents of this type: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;.
 func (r ApiListDocumentsRequest) DocumentType(documentType string) ApiListDocumentsRequest {
 	r.documentType = &documentType
 	return r
 }
 
+// Only documents in this state: &#x60;draft&#x60;, &#x60;finalized&#x60;, &#x60;sent&#x60;, &#x60;paid&#x60;, &#x60;void&#x60; or &#x60;archived&#x60;.
 func (r ApiListDocumentsRequest) Status(status string) ApiListDocumentsRequest {
 	r.status = &status
 	return r
@@ -1180,10 +1228,17 @@ func (r ApiListDocumentsRequest) Execute() (*DocumentsListResponse, *http.Respon
 /*
 ListDocuments List Documents
 
-Every document on the account, newest first.
+List the stored documents on this account, newest first.
 
-Cursor-paginated: pass the `next_cursor` from a response to fetch the page
-after it. Filter by `document_type` or `status` to narrow the list.
+Use it to find a document's `id`, or to answer questions like "which invoices
+are unpaid" by filtering on `status` (`draft`, `finalized`, `sent`, `paid`,
+`void`, `archived`) and `document_type`. Every status is included unless
+you filter. For one document whose id you know, use `get_document`.
+
+Returns `data`, a page of full document records — the same shape
+`get_document` returns, totals included — and `pagination`; while
+`pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for
+the next page.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiListDocumentsRequest
@@ -1311,7 +1366,7 @@ MarkPaid Mark Paid
 Record that the document was paid in full.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param documentId
+ @param documentId The document's `id`, as returned when it was created or listed.
  @return ApiMarkPaidRequest
 */
 func (a *DocumentsAPIService) MarkPaid(ctx context.Context, documentId string) ApiMarkPaidRequest {
@@ -1428,7 +1483,7 @@ document was delivered by some means of your own. Use `send_document` to
 have us email it.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param documentId
+ @param documentId The document's `id`, as returned when it was created or listed.
  @return ApiMarkSentRequest
 */
 func (a *DocumentsAPIService) MarkSent(ctx context.Context, documentId string) ApiMarkSentRequest {
@@ -1543,7 +1598,7 @@ Undo `mark_paid`, returning the document to `sent`.
 For a payment that was recorded in error or later reversed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param documentId
+ @param documentId The document's `id`, as returned when it was created or listed.
  @return ApiMarkUnpaidRequest
 */
 func (a *DocumentsAPIService) MarkUnpaid(ctx context.Context, documentId string) ApiMarkUnpaidRequest {
@@ -1652,6 +1707,7 @@ func (r ApiRenderDocumentRequest) DocumentRenderRequest(documentRenderRequest Do
 	return r
 }
 
+// Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
 func (r ApiRenderDocumentRequest) IdempotencyKey(idempotencyKey string) ApiRenderDocumentRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
@@ -1664,14 +1720,20 @@ func (r ApiRenderDocumentRequest) Execute() (*RenderResponse, *http.Response, er
 /*
 RenderDocument Render Document
 
-Render a document supplied inline, storing nothing but the PDF.
+Render a document supplied inline to a PDF, storing nothing but the PDF.
 
-The stateless path: pass the whole document in the body and get a PDF back,
-with no customer, business profile or stored document required. To render a
-document that already lives here, use `create_document_render`.
+Use it when you hold the document yourself: pass the whole document — seller,
+buyer, line items — in `data` and the design in `template`, with no
+customer, business profile or stored document needed. To render a document
+stored here, use `create_document_render`. Each call counts one render
+against the monthly quota; at the limit it is refused with 429
+`quota_exceeded`. Check a body first with `validate_document` or
+`calculate_document`, which cost nothing.
 
-Returns JSON with a signed `download_url` by default. Ask for the bytes
-directly with `output.delivery: "binary"` or `Accept: application/pdf`.
+Returns JSON with the render's `id`, `status`, `download_url` — signed, so
+it needs no API key — and `expires_at`. Ask for the PDF bytes instead with
+`output.delivery: "binary"` or `Accept: application/pdf`. Invalid input is a
+422 naming the field.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiRenderDocumentRequest
@@ -1792,7 +1854,7 @@ RestoreDocument Restore Document
 Bring an archived document back to `finalized`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param documentId
+ @param documentId The document's `id`, as returned when it was created or listed.
  @return ApiRestoreDocumentRequest
 */
 func (a *DocumentsAPIService) RestoreDocument(ctx context.Context, documentId string) ApiRestoreDocumentRequest {
@@ -1908,21 +1970,22 @@ func (r ApiSendDocumentRequest) Execute() (*DeliveryResponse, *http.Response, er
 /*
 SendDocument Send Document
 
-Queue the document to be emailed, with its PDF attached.
+Email a finalized document to its recipients, with its PDF attached.
 
-The document must be finalized; sending a draft is a 409. `attach_pdf`
-defaults to true, and on that path a render must already exist — the email
-attaches an existing render rather than making one — so the natural
-sequence is create, finalize, render, send, and sending straight after
-finalizing is refused with `No render exists for this document`. Send with
-`attach_pdf: false` and no render is needed, because none is attached.
+Use it once a document is finalized and rendered: the sequence is create,
+finalize (`finalize_document`), render (`create_document_render`), send.
+A `draft` is refused with 409. With `attach_pdf` true (the default) the most
+recent render is attached, and with no render yet the call is refused with
+409 `No render exists for this document`; send `attach_pdf: false` to email
+without one. Recipients are the `to` addresses you pass, not looked up from
+the customer. This emails a real person and cannot be recalled.
 
-Returns 202 with the delivery in `queued`. The mail is sent in the
-background and retried on transient failure; poll `GET /deliveries/{id}`
-for the outcome.
+Returns 202 with `data`, the delivery in `queued`: the mail goes out in the
+background and is retried on a transient failure. Check the outcome later
+with `get_delivery`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param documentId
+ @param documentId The document's `id`, as returned when it was created or listed.
  @return ApiSendDocumentRequest
 */
 func (a *DocumentsAPIService) SendDocument(ctx context.Context, documentId string) ApiSendDocumentRequest {
@@ -2043,14 +2106,20 @@ func (r ApiUpdateDocumentRequest) Execute() (*DocumentResponse, *http.Response, 
 /*
 UpdateDocument Update Document
 
-Change a document that is still a `draft`.
+Change a stored document while it is still a `draft`.
 
-A finalized document is a record of what was issued and cannot be edited;
-`409` if it has moved past `draft`. Only the fields you send are changed —
-omit one to leave it alone, and send `null` to clear it.
+Use it to fix a draft before finalizing it. A document that has moved past
+`draft` is a record of what was issued and is refused with 409: to correct
+an issued invoice, issue a credit note instead. Only the fields you send
+change — omit one to leave it alone, send `null` to clear it — and a list
+you send, such as `line_items`, replaces the stored list whole. Totals are
+recomputed from the result.
+
+Returns `data`, the document as it now stands, with its new `totals`. An
+unknown id is a 404.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param documentId
+ @param documentId The document's `id`, as returned when it was created or listed.
  @return ApiUpdateDocumentRequest
 */
 func (a *DocumentsAPIService) UpdateDocument(ctx context.Context, documentId string) ApiUpdateDocumentRequest {
@@ -2170,11 +2239,16 @@ func (r ApiValidateDocumentRequest) Execute() (*DocumentValidateResponse, *http.
 /*
 ValidateDocument Validate Document
 
-Check that a document body is well-formed, without pricing it.
+Check that a document body is well-formed, without pricing, storing or rendering it.
 
-The cheapest of the three stateless operations: no totals are computed and no
-PDF is produced. Use `calculate_document` for the money and `render_document`
-for the document.
+Use it to test a payload before `render_document` — it is the cheapest of
+the three stateless operations and costs no render. It checks structure and
+arithmetic inputs: required fields, decimal strings, non-negative
+quantities. It does not check e-invoicing rules; use `validate_compliance`
+for those. For the totals, use `calculate_document`.
+
+Returns `data: {"valid": true}` when the body is well-formed. When it is
+not, the answer is a 422 error naming the field and what is wrong with it.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiValidateDocumentRequest
@@ -2296,7 +2370,7 @@ The PDF renders with a `VOID` mark from then on, so a copy already sent is
 distinguishable from the live one.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param documentId
+ @param documentId The document's `id`, as returned when it was created or listed.
  @return ApiVoidDocumentRequest
 */
 func (a *DocumentsAPIService) VoidDocument(ctx context.Context, documentId string) ApiVoidDocumentRequest {

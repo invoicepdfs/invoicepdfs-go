@@ -239,11 +239,13 @@ type ApiListUsageEventsRequest struct {
 	cursor *string
 }
 
+// How many items to return in this page. Fewer come back on the last page.
 func (r ApiListUsageEventsRequest) Limit(limit int32) ApiListUsageEventsRequest {
 	r.limit = &limit
 	return r
 }
 
+// Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
 func (r ApiListUsageEventsRequest) Cursor(cursor string) ApiListUsageEventsRequest {
 	r.cursor = &cursor
 	return r

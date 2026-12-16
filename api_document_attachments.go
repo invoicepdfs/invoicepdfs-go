@@ -48,7 +48,7 @@ Takes the `file_id` from `upload_file` rather than the bytes, so one upload
 can be attached to several documents.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param documentId
+ @param documentId The document's `id`, as returned when it was created or listed.
  @return ApiCreateDocumentAttachmentRequest
 */
 func (a *DocumentAttachmentsAPIService) CreateDocumentAttachment(ctx context.Context, documentId string) ApiCreateDocumentAttachmentRequest {
@@ -167,8 +167,8 @@ DeleteDocumentAttachment Delete Document Attachment
 Detach a file from this document. The file itself is kept.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param documentId
- @param attachmentId
+ @param documentId The document's `id`, as returned when it was created or listed.
+ @param attachmentId The attachment's `id`, from the document's attachment list.
  @return ApiDeleteDocumentAttachmentRequest
 */
 func (a *DocumentAttachmentsAPIService) DeleteDocumentAttachment(ctx context.Context, documentId string, attachmentId string) ApiDeleteDocumentAttachmentRequest {
@@ -283,7 +283,7 @@ ListDocumentAttachments List Document Attachments
 Files attached to this document.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param documentId
+ @param documentId The document's `id`, as returned when it was created or listed.
  @return ApiListDocumentAttachmentsRequest
 */
 func (a *DocumentAttachmentsAPIService) ListDocumentAttachments(ctx context.Context, documentId string) ApiListDocumentAttachmentsRequest {

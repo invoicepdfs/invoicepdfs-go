@@ -31,7 +31,7 @@ import (
 )
 
 func main() {
-	fileId := "fileId_example" // string | 
+	fileId := "fileId_example" // string | The file's `id`, as returned when it was uploaded.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -51,7 +51,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**fileId** | **string** |  | 
+**fileId** | **string** | The file&#39;s &#x60;id&#x60;, as returned when it was uploaded. | 
 
 ### Other Parameters
 
@@ -101,7 +101,7 @@ import (
 )
 
 func main() {
-	fileId := "fileId_example" // string | 
+	fileId := "fileId_example" // string | The file's `id`, as returned when it was uploaded.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -121,7 +121,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**fileId** | **string** |  | 
+**fileId** | **string** | The file&#39;s &#x60;id&#x60;, as returned when it was uploaded. | 
 
 ### Other Parameters
 
@@ -172,7 +172,7 @@ import (
 
 func main() {
 	file := os.NewFile(1234, "some_file") // *os.File | 
-	idempotencyKey := "idempotencyKey_example" // string |  (optional)
+	idempotencyKey := "idempotencyKey_example" // string | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -198,7 +198,7 @@ Other parameters are passed through a pointer to a apiUploadFileRequest struct v
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **file** | ***os.File** |  | 
- **idempotencyKey** | **string** |  | 
+ **idempotencyKey** | **string** | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | 
 
 ### Return type
 

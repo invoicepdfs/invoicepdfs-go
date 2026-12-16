@@ -31,7 +31,7 @@ import (
 )
 
 func main() {
-	documentId := "documentId_example" // string | 
+	documentId := "documentId_example" // string | The document's `id`, as returned when it was created or listed.
 	profile := "peppol_bis_billing_3" // string | Which ruleset to write this against. No default: a document valid under one can be rejected by another, so the choice is the request.
 
 	configuration := openapiclient.NewConfiguration()
@@ -52,7 +52,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**documentId** | **string** |  | 
+**documentId** | **string** | The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Other Parameters
 

@@ -164,7 +164,7 @@ DeleteBrandingLogo Delete Branding Logo
 Remove this profile's logo, leaving its colours and text intact.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param profileId
+ @param profileId The branding profile's `id`, as returned when it was created or listed.
  @return ApiDeleteBrandingLogoRequest
 */
 func (a *BrandingProfilesAPIService) DeleteBrandingLogo(ctx context.Context, profileId string) ApiDeleteBrandingLogoRequest {
@@ -280,7 +280,7 @@ Deleting the default is allowed: the oldest remaining profile becomes the
 default in its place, so documents that name no profile keep rendering.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param profileId
+ @param profileId The branding profile's `id`, as returned when it was created or listed.
  @return ApiDeleteBrandingProfileRequest
 */
 func (a *BrandingProfilesAPIService) DeleteBrandingProfile(ctx context.Context, profileId string) ApiDeleteBrandingProfileRequest {
@@ -393,7 +393,7 @@ GetBrandingProfile Get Branding Profile
 One branding profile.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param profileId
+ @param profileId The branding profile's `id`, as returned when it was created or listed.
  @return ApiGetBrandingProfileRequest
 */
 func (a *BrandingProfilesAPIService) GetBrandingProfile(ctx context.Context, profileId string) ApiGetBrandingProfileRequest {
@@ -610,7 +610,7 @@ Make this the profile used when a document names none.
 Exactly one profile is the default; setting a new one clears the previous.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param profileId
+ @param profileId The branding profile's `id`, as returned when it was created or listed.
  @return ApiSetDefaultBrandingProfileRequest
 */
 func (a *BrandingProfilesAPIService) SetDefaultBrandingProfile(ctx context.Context, profileId string) ApiSetDefaultBrandingProfileRequest {
@@ -734,7 +734,7 @@ when a document renders, not validated here, so setting it on a plan without
 it is accepted and has no effect.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param profileId
+ @param profileId The branding profile's `id`, as returned when it was created or listed.
  @return ApiUpdateBrandingProfileRequest
 */
 func (a *BrandingProfilesAPIService) UpdateBrandingProfile(ctx context.Context, profileId string) ApiUpdateBrandingProfileRequest {
@@ -862,7 +862,7 @@ document renders, so a later change applies to future renders and leaves
 PDFs already produced as they were.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param profileId
+ @param profileId The branding profile's `id`, as returned when it was created or listed.
  @return ApiUploadBrandingLogoRequest
 */
 func (a *BrandingProfilesAPIService) UploadBrandingLogo(ctx context.Context, profileId string) ApiUploadBrandingLogoRequest {

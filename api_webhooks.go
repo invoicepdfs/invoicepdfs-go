@@ -170,7 +170,7 @@ waiting to be retried. To stop deliveries without losing the history, set
 `is_active` to false instead.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param endpointId
+ @param endpointId The webhook endpoint's `id`, as returned when it was created or listed.
  @return ApiDeleteWebhookEndpointRequest
 */
 func (a *WebhooksAPIService) DeleteWebhookEndpoint(ctx context.Context, endpointId string) ApiDeleteWebhookEndpointRequest {
@@ -286,7 +286,7 @@ Not to be confused with `get_delivery`, which is an email sent to a
 customer.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param deliveryId
+ @param deliveryId The delivery's `id`, from the list of deliveries.
  @return ApiGetWebhookDeliveryRequest
 */
 func (a *WebhooksAPIService) GetWebhookDelivery(ctx context.Context, deliveryId string) ApiGetWebhookDeliveryRequest {
@@ -399,7 +399,7 @@ GetWebhookEndpoint Get Webhook Endpoint
 One webhook endpoint by id.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param endpointId
+ @param endpointId The webhook endpoint's `id`, as returned when it was created or listed.
  @return ApiGetWebhookEndpointRequest
 */
 func (a *WebhooksAPIService) GetWebhookEndpoint(ctx context.Context, endpointId string) ApiGetWebhookEndpointRequest {
@@ -503,11 +503,13 @@ type ApiListWebhookDeliveriesRequest struct {
 	cursor *string
 }
 
+// How many items to return in this page. Fewer come back on the last page.
 func (r ApiListWebhookDeliveriesRequest) Limit(limit int32) ApiListWebhookDeliveriesRequest {
 	r.limit = &limit
 	return r
 }
 
+// Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
 func (r ApiListWebhookDeliveriesRequest) Cursor(cursor string) ApiListWebhookDeliveriesRequest {
 	r.cursor = &cursor
 	return r
@@ -637,11 +639,13 @@ type ApiListWebhookEndpointsRequest struct {
 	cursor *string
 }
 
+// How many items to return in this page. Fewer come back on the last page.
 func (r ApiListWebhookEndpointsRequest) Limit(limit int32) ApiListWebhookEndpointsRequest {
 	r.limit = &limit
 	return r
 }
 
+// Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
 func (r ApiListWebhookEndpointsRequest) Cursor(cursor string) ApiListWebhookEndpointsRequest {
 	r.cursor = &cursor
 	return r
@@ -784,7 +788,7 @@ Refused with 409 in any other status. To re-send an email, use
 `retry_delivery`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param deliveryId
+ @param deliveryId The delivery's `id`, from the list of deliveries.
  @return ApiRetryWebhookDeliveryRequest
 */
 func (a *WebhooksAPIService) RetryWebhookDelivery(ctx context.Context, deliveryId string) ApiRetryWebhookDeliveryRequest {
@@ -901,7 +905,7 @@ obtain the first one after creating an endpoint. The previous secret stops
 being accepted immediately: signatures computed with it will not verify.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param endpointId
+ @param endpointId The webhook endpoint's `id`, as returned when it was created or listed.
  @return ApiRotateWebhookSecretRequest
 */
 func (a *WebhooksAPIService) RotateWebhookSecret(ctx context.Context, endpointId string) ApiRotateWebhookSecretRequest {
@@ -1020,7 +1024,7 @@ Returns straight away with the delivery in `pending`; follow it with
 `get_webhook_delivery` to see whether it arrived.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param endpointId
+ @param endpointId The webhook endpoint's `id`, as returned when it was created or listed.
  @return ApiTestWebhookEndpointRequest
 */
 func (a *WebhooksAPIService) TestWebhookEndpoint(ctx context.Context, endpointId string) ApiTestWebhookEndpointRequest {
@@ -1143,7 +1147,7 @@ new deliveries while keeping the endpoint and its history, which is the
 reversible alternative to deleting it.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param endpointId
+ @param endpointId The webhook endpoint's `id`, as returned when it was created or listed.
  @return ApiUpdateWebhookEndpointRequest
 */
 func (a *WebhooksAPIService) UpdateWebhookEndpoint(ctx context.Context, endpointId string) ApiUpdateWebhookEndpointRequest {

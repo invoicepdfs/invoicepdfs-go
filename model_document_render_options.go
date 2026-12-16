@@ -19,8 +19,10 @@ var _ MappedNullable = &DocumentRenderOptions{}
 
 // DocumentRenderOptions Render options for a document that is already stored.  For ``POST /documents/{id}/renders``. The stateless ``POST /documents/render`` takes the whole document inline instead.
 type DocumentRenderOptions struct {
+	// Which design to print with: a built-in template such as `tpl_modern` or `tpl_classic`, or the `id` of a custom template.
 	TemplateId *string `json:"template_id,omitempty"`
 	TemplateVersion NullableInt32 `json:"template_version,omitempty"`
+	// `LETTER` or `A4`.
 	PageSize *string `json:"page_size,omitempty"`
 	// How long the render stays downloadable, in seconds (1 minute to 7 days). It is also the lifetime of the signature in `download_url`, which is why it is bounded: an unbounded value meant an unbounded grant. A value below the floor used to be accepted and produced a render that had already expired.
 	ExpiresIn *int32 `json:"expires_in,omitempty"`

@@ -29,8 +29,8 @@ import (
 )
 
 func main() {
-	status := "status_example" // string |  (optional) (default to "")
-	limit := int32(56) // int32 |  (optional) (default to 100)
+	status := "status_example" // string | `success` for requests answered below 400, `error` for 400 and above. Omit it for both. (optional) (default to "")
+	limit := int32(56) // int32 | How many items to return in this page. Fewer come back on the last page. (optional) (default to 100)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -55,8 +55,8 @@ Other parameters are passed through a pointer to a apiListLogsRequest struct via
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **status** | **string** |  | [default to &quot;&quot;]
- **limit** | **int32** |  | [default to 100]
+ **status** | **string** | &#x60;success&#x60; for requests answered below 400, &#x60;error&#x60; for 400 and above. Omit it for both. | [default to &quot;&quot;]
+ **limit** | **int32** | How many items to return in this page. Fewer come back on the last page. | [default to 100]
 
 ### Return type
 

@@ -45,7 +45,7 @@ is refused with 409. To stop issuing temporarily, use
 Invoices already issued are left alone.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param recurringId
+ @param recurringId The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
  @return ApiCancelRecurringInvoiceRequest
 */
 func (a *RecurringInvoicesAPIService) CancelRecurringInvoice(ctx context.Context, recurringId string) ApiCancelRecurringInvoiceRequest {
@@ -160,11 +160,19 @@ func (r ApiCreateRecurringInvoiceRequest) Execute() (*RecurringInvoiceResponse, 
 /*
 CreateRecurringInvoice Create Recurring Invoice
 
-Set up a schedule that issues invoices on its own.
+Set up a schedule that issues an invoice on its own every period.
 
-Starts `active`, so the first invoice is issued when the schedule next
-falls due. The invoices it produces are ordinary documents — read them with
-`list_generated_invoices`.
+Use it for repeat billing — a monthly retainer, a yearly licence. It needs a
+`business_profile_id` and `customer_id`, and an `invoice_template` that
+every issued invoice copies. The schedule starts `active`: the first
+invoice is issued on `start_date` and then every `interval` periods of
+`frequency`, until `end_date` or `max_occurrences`. With `auto_finalize`
+each one is finalized as it is issued; otherwise it waits as a `draft`.
+Pause, resume or cancel it with `recurring_transition`.
+
+Returns `data`, the schedule with its `id` (starts `rinv_`) and
+`next_occurrence_date`. The invoices it issues are ordinary documents; read
+them with `list_generated_invoices`. An unknown profile or customer is a 404.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiCreateRecurringInvoiceRequest
@@ -282,7 +290,7 @@ GetRecurringInvoice Get Recurring Invoice
 One recurring schedule by id.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param recurringId
+ @param recurringId The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
  @return ApiGetRecurringInvoiceRequest
 */
 func (a *RecurringInvoicesAPIService) GetRecurringInvoice(ctx context.Context, recurringId string) ApiGetRecurringInvoiceRequest {
@@ -387,11 +395,13 @@ type ApiListGeneratedInvoicesRequest struct {
 	cursor *string
 }
 
+// How many items to return in this page. Fewer come back on the last page.
 func (r ApiListGeneratedInvoicesRequest) Limit(limit int32) ApiListGeneratedInvoicesRequest {
 	r.limit = &limit
 	return r
 }
 
+// Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
 func (r ApiListGeneratedInvoicesRequest) Cursor(cursor string) ApiListGeneratedInvoicesRequest {
 	r.cursor = &cursor
 	return r
@@ -404,13 +414,19 @@ func (r ApiListGeneratedInvoicesRequest) Execute() (*InvoicesListResponse, *http
 /*
 ListGeneratedInvoices List Generated Invoices
 
-The invoices one schedule has actually issued, newest first.
+List the invoices one schedule has actually issued, newest first.
 
-The documents produced by this schedule, as opposed to
-`list_recurring_invoices`, which lists the schedules themselves.
+Use it to see what a schedule has billed so far. These are the documents it
+produced; `list_recurring_invoices` lists the schedules themselves. Each item
+is a full document record, the same shape `get_document` returns — number,
+status, dates and totals — so there is no need to fetch them one by one.
+
+Returns `data`, a page of documents, and `pagination`; while
+`pagination.has_more` is true, pass `pagination.next_cursor` as `cursor` for
+the next page. An unknown schedule id is a 404.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param recurringId
+ @param recurringId The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
  @return ApiListGeneratedInvoicesRequest
 */
 func (a *RecurringInvoicesAPIService) ListGeneratedInvoices(ctx context.Context, recurringId string) ApiListGeneratedInvoicesRequest {
@@ -524,16 +540,19 @@ type ApiListRecurringInvoicesRequest struct {
 	status *string
 }
 
+// How many items to return in this page. Fewer come back on the last page.
 func (r ApiListRecurringInvoicesRequest) Limit(limit int32) ApiListRecurringInvoicesRequest {
 	r.limit = &limit
 	return r
 }
 
+// Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
 func (r ApiListRecurringInvoicesRequest) Cursor(cursor string) ApiListRecurringInvoicesRequest {
 	r.cursor = &cursor
 	return r
 }
 
+// Only schedules in this state: &#x60;active&#x60;, &#x60;paused&#x60;, &#x60;cancelled&#x60; or &#x60;completed&#x60;.
 func (r ApiListRecurringInvoicesRequest) Status(status string) ApiListRecurringInvoicesRequest {
 	r.status = &status
 	return r
@@ -546,10 +565,16 @@ func (r ApiListRecurringInvoicesRequest) Execute() (*RecurringInvoicesListRespon
 /*
 ListRecurringInvoices List Recurring Invoices
 
-The schedules on this account, newest first.
+List the recurring schedules on this account, newest first.
 
-These are the recurring definitions, not the invoices they produce; for
-those, use `list_generated_invoices`. Narrow with `status`.
+Use it to find a schedule's `id`, or to see which are `active`, `paused`,
+`cancelled` or `completed` (filter with `status`). These are the schedules,
+not the invoices they produce; for those, use `list_generated_invoices`.
+
+Returns `data`, a page of schedules — each with its `frequency`,
+`next_occurrence_date`, `occurrences_created` and status — and
+`pagination`; while `pagination.has_more` is true, pass
+`pagination.next_cursor` as `cursor` for the next page.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiListRecurringInvoicesRequest
@@ -677,7 +702,7 @@ Only an `active` schedule can be paused; anything else is refused with 409.
 Nothing already issued changes. Restart it with `resume_recurring_invoice`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param recurringId
+ @param recurringId The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
  @return ApiPauseRecurringInvoiceRequest
 */
 func (a *RecurringInvoicesAPIService) PauseRecurringInvoice(ctx context.Context, recurringId string) ApiPauseRecurringInvoiceRequest {
@@ -793,7 +818,7 @@ Only a `paused` schedule can be resumed; anything else is refused with 409.
 A cancelled schedule cannot be brought back — create a new one.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param recurringId
+ @param recurringId The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
  @return ApiResumeRecurringInvoiceRequest
 */
 func (a *RecurringInvoicesAPIService) ResumeRecurringInvoice(ctx context.Context, recurringId string) ApiResumeRecurringInvoiceRequest {
@@ -915,7 +940,7 @@ Only the fields you send are changed. Refused with 409 once the schedule is
 cancelled, which is terminal. Invoices already issued are not revisited.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param recurringId
+ @param recurringId The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
  @return ApiUpdateRecurringInvoiceRequest
 */
 func (a *RecurringInvoicesAPIService) UpdateRecurringInvoice(ctx context.Context, recurringId string) ApiUpdateRecurringInvoiceRequest {

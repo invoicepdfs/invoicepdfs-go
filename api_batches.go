@@ -43,7 +43,7 @@ Items not yet started are cancelled. An item already rendering completes —
 the work is done and cancelling it would waste it.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param batchId
+ @param batchId The batch's `id`, as returned when the batch was submitted.
  @return ApiCancelBatchRequest
 */
 func (a *BatchesAPIService) CancelBatch(ctx context.Context, batchId string) ApiCancelBatchRequest {
@@ -286,7 +286,7 @@ Every completed render in the batch, as a ZIP.
 check `failed_items` rather than counting files.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param batchId
+ @param batchId The batch's `id`, as returned when the batch was submitted.
  @return ApiDownloadBatchRequest
 */
 func (a *BatchesAPIService) DownloadBatch(ctx context.Context, batchId string) ApiDownloadBatchRequest {
@@ -402,7 +402,7 @@ The poll surface: `total_items`, `completed_items` and `failed_items` say how
 far it has got without listing every item.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param batchId
+ @param batchId The batch's `id`, as returned when the batch was submitted.
  @return ApiGetBatchRequest
 */
 func (a *BatchesAPIService) GetBatch(ctx context.Context, batchId string) ApiGetBatchRequest {
@@ -507,11 +507,13 @@ type ApiListBatchItemsRequest struct {
 	cursor *string
 }
 
+// How many items to return in this page. Fewer come back on the last page.
 func (r ApiListBatchItemsRequest) Limit(limit int32) ApiListBatchItemsRequest {
 	r.limit = &limit
 	return r
 }
 
+// Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
 func (r ApiListBatchItemsRequest) Cursor(cursor string) ApiListBatchItemsRequest {
 	r.cursor = &cursor
 	return r
@@ -530,7 +532,7 @@ Where to look when `failed_items` is not zero: each row carries its error and,
 once rendered, its `render_id`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param batchId
+ @param batchId The batch's `id`, as returned when the batch was submitted.
  @return ApiListBatchItemsRequest
 */
 func (a *BatchesAPIService) ListBatchItems(ctx context.Context, batchId string) ApiListBatchItemsRequest {
@@ -643,11 +645,13 @@ type ApiListBatchesRequest struct {
 	cursor *string
 }
 
+// How many items to return in this page. Fewer come back on the last page.
 func (r ApiListBatchesRequest) Limit(limit int32) ApiListBatchesRequest {
 	r.limit = &limit
 	return r
 }
 
+// Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
 func (r ApiListBatchesRequest) Cursor(cursor string) ApiListBatchesRequest {
 	r.cursor = &cursor
 	return r

@@ -21,6 +21,7 @@ var _ MappedNullable = &CustomerOut{}
 
 // CustomerOut struct for CustomerOut
 type CustomerOut struct {
+	// The customer's name as it prints on documents: a person or a company.
 	Name string `json:"name"`
 	ContactName NullableString `json:"contact_name,omitempty"`
 	Email NullableString `json:"email,omitempty"`

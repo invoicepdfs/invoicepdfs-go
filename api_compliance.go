@@ -52,7 +52,7 @@ credit note's BG-3 reference is already in the stored payload, resolved when
 the document was written.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param documentId
+ @param documentId The document's `id`, as returned when it was created or listed.
  @return ApiDownloadDocumentXmlRequest
 */
 func (a *ComplianceAPIService) DownloadDocumentXml(ctx context.Context, documentId string) ApiDownloadDocumentXmlRequest {
@@ -171,17 +171,23 @@ func (r ApiRenderDocumentXmlRequest) Execute() (string, *http.Response, error) {
 /*
 RenderDocumentXml Render Document Xml
 
-The e-invoicing XML for a document, without storing anything.
+Produce the e-invoicing XML for a document supplied inline, storing nothing.
 
-Takes the same body as `/validate-compliance`, and the pairing is the point:
-check first, then take the XML once it passes. Nothing here validates
-against the ruleset — a document missing mandatory fields serialises to XML
-missing those elements, which is a more useful artefact to look at than a
-refusal, and `/validate-compliance` is where the refusal belongs.
+Use it to get the file to send through a Peppol access point or to a
+German public buyer. Takes the same body as `validate_compliance`, and the
+pairing is the point: check there first, then take the XML once it passes.
+Nothing here checks the ruleset — a document missing mandatory fields
+serializes to XML missing those elements, so this does not tell you the
+file will be accepted. For a document stored here, use
+`download_document_xml`.
 
-The syntax is not a parameter. It follows from the profile, because a
-profile already is a syntax plus a ruleset, and asking a caller for both is
-asking them to know that Peppol means UBL.
+The syntax follows from `profile` — UBL for Peppol BIS and `xrechnung_ubl`,
+CII for Factur-X and `xrechnung_cii` — so it is not a separate input.
+
+Returns the XML itself (`application/xml`), named after the document
+number and profile. A 422 explains a refusal: an unknown `profile`, a
+`document_type` with no e-invoice form (invoices and credit notes have
+one), a document that states no `tax_scheme`, or invalid arithmetic.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiRenderDocumentXmlRequest
@@ -301,20 +307,24 @@ func (r ApiValidateComplianceRequest) Execute() (*DocumentComplianceResponse, *h
 /*
 ValidateCompliance Validate Compliance
 
-Check a document against an e-invoicing ruleset without rendering it.
+Check a document against an e-invoicing ruleset, without rendering or storing it.
 
-Costs no renders: nothing is stored and no PDF is produced, so a caller can
-check every invoice they are about to send rather than discovering the
-problem from a rejection weeks later.
+Use it before sending an e-invoice — Peppol, XRechnung, Factur-X — and
+before `render_document` with `format: facturx_pdf`, which refuses a
+document that fails. It costs no render and stores nothing, so check every
+document. Takes the same body as `render_document_xml`, which produces the
+XML once this passes. For structure only, `validate_document` is cheaper.
 
-Two tiers run, and both are reported. The mandatory-field check names a
-field of the request you can go and change. Schematron then serializes the
-document and runs the **published rules at a pinned version** over the
-result — the same artefacts an access point runs — so a finding here quotes
-the rule id a rejection notice would quote.
+Two tiers run. The mandatory-field check names a field of the request to
+change; Schematron then serializes the document and runs the published
+rules at the version in `ruleset_version` — the artefacts an access point
+runs — so a finding quotes the rule id a rejection notice would quote.
 
-Read `valid` together with `fully_checked`: `valid` says nothing fatal was
-found, and `rulesets` says what actually ran to find it.
+Returns `data`: `valid` (nothing fatal found), `fully_checked` (every
+ruleset ran), `rulesets` (what ran), `in_scope`, and `violations`, each with
+`rule`, `path`, `message`, `severity` and `ruleset`; warnings do not make a
+document invalid. An unknown `profile` is a 422 listing the valid ones, as is
+a body whose arithmetic is invalid.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiValidateComplianceRequest

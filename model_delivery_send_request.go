@@ -21,11 +21,15 @@ var _ MappedNullable = &DeliverySendRequest{}
 
 // DeliverySendRequest struct for DeliverySendRequest
 type DeliverySendRequest struct {
+	// Recipient email addresses. Not taken from the customer record, so pass the customer's email here.
 	To []string `json:"to"`
+	// Addresses to copy.
 	Cc []string `json:"cc,omitempty"`
+	// Addresses to copy unseen.
 	Bcc []string `json:"bcc,omitempty"`
 	Subject NullableString `json:"subject,omitempty"`
 	Message NullableString `json:"message,omitempty"`
+	// Attach the document's most recent render as a PDF. True needs a render to exist already; false sends the email without one.
 	AttachPdf *bool `json:"attach_pdf,omitempty"`
 }
 

@@ -32,7 +32,7 @@ import (
 )
 
 func main() {
-	importId := "importId_example" // string | 
+	importId := "importId_example" // string | The import's `id`, as returned when the file was uploaded.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -52,7 +52,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**importId** | **string** |  | 
+**importId** | **string** | The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. | 
 
 ### Other Parameters
 
@@ -102,7 +102,7 @@ import (
 )
 
 func main() {
-	importId := "importId_example" // string | 
+	importId := "importId_example" // string | The import's `id`, as returned when the file was uploaded.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -122,7 +122,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**importId** | **string** |  | 
+**importId** | **string** | The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. | 
 
 ### Other Parameters
 
@@ -238,7 +238,7 @@ import (
 )
 
 func main() {
-	importId := "importId_example" // string | 
+	importId := "importId_example" // string | The import's `id`, as returned when the file was uploaded.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -258,7 +258,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**importId** | **string** |  | 
+**importId** | **string** | The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. | 
 
 ### Other Parameters
 

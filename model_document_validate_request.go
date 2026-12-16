@@ -21,6 +21,7 @@ var _ MappedNullable = &DocumentValidateRequest{}
 
 // DocumentValidateRequest struct for DocumentValidateRequest
 type DocumentValidateRequest struct {
+	// Which kind of document: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`. Types differ in title and labels, not in the shape of `data`.
 	DocumentType *string `json:"document_type,omitempty"`
 	Data DocumentInvoiceDataInput `json:"data"`
 }

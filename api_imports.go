@@ -39,7 +39,7 @@ CancelImport Cancel Import
 Discard an import without creating anything. Only while it is `pending` or `processing`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param importId
+ @param importId The import's `id`, as returned when the file was uploaded.
  @return ApiCancelImportRequest
 */
 func (a *ImportsAPIService) CancelImport(ctx context.Context, importId string) ApiCancelImportRequest {
@@ -154,7 +154,7 @@ Commit a reviewed import, creating its documents.
 Only from `pending` — an import already confirmed or cancelled returns `409`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param importId
+ @param importId The import's `id`, as returned when the file was uploaded.
  @return ApiConfirmImportRequest
 */
 func (a *ImportsAPIService) ConfirmImport(ctx context.Context, importId string) ApiConfirmImportRequest {
@@ -390,7 +390,7 @@ GetImport Get Import
 An import's status and how many rows it holds.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param importId
+ @param importId The import's `id`, as returned when the file was uploaded.
  @return ApiGetImportRequest
 */
 func (a *ImportsAPIService) GetImport(ctx context.Context, importId string) ApiGetImportRequest {

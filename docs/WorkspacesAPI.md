@@ -37,9 +37,9 @@ import (
 )
 
 func main() {
-	workspaceId := "workspaceId_example" // string | 
+	workspaceId := "workspaceId_example" // string | The workspace's `id`, as returned when it was created or listed.
 	workspaceMemberCreateRequest := *openapiclient.NewWorkspaceMemberCreateRequest("teammate@acme.com") // WorkspaceMemberCreateRequest | 
-	idempotencyKey := "idempotencyKey_example" // string |  (optional)
+	idempotencyKey := "idempotencyKey_example" // string | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -59,7 +59,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**workspaceId** | **string** |  | 
+**workspaceId** | **string** | The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -70,7 +70,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **workspaceMemberCreateRequest** | [**WorkspaceMemberCreateRequest**](WorkspaceMemberCreateRequest.md) |  | 
- **idempotencyKey** | **string** |  | 
+ **idempotencyKey** | **string** | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | 
 
 ### Return type
 
@@ -112,7 +112,7 @@ import (
 
 func main() {
 	workspaceCreateRequest := *openapiclient.NewWorkspaceCreateRequest("Engineering Team") // WorkspaceCreateRequest | 
-	idempotencyKey := "idempotencyKey_example" // string |  (optional)
+	idempotencyKey := "idempotencyKey_example" // string | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -138,7 +138,7 @@ Other parameters are passed through a pointer to a apiCreateWorkspaceRequest str
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **workspaceCreateRequest** | [**WorkspaceCreateRequest**](WorkspaceCreateRequest.md) |  | 
- **idempotencyKey** | **string** |  | 
+ **idempotencyKey** | **string** | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | 
 
 ### Return type
 
@@ -179,7 +179,7 @@ import (
 )
 
 func main() {
-	workspaceId := "workspaceId_example" // string | 
+	workspaceId := "workspaceId_example" // string | The workspace's `id`, as returned when it was created or listed.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -199,7 +199,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**workspaceId** | **string** |  | 
+**workspaceId** | **string** | The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -249,7 +249,7 @@ import (
 )
 
 func main() {
-	workspaceId := "workspaceId_example" // string | 
+	workspaceId := "workspaceId_example" // string | The workspace's `id`, as returned when it was created or listed.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -269,7 +269,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**workspaceId** | **string** |  | 
+**workspaceId** | **string** | The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -319,7 +319,7 @@ import (
 )
 
 func main() {
-	workspaceId := "workspaceId_example" // string | 
+	workspaceId := "workspaceId_example" // string | The workspace's `id`, as returned when it was created or listed.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -339,7 +339,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**workspaceId** | **string** |  | 
+**workspaceId** | **string** | The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -389,8 +389,8 @@ import (
 )
 
 func main() {
-	limit := int32(56) // int32 |  (optional) (default to 50)
-	cursor := "cursor_example" // string |  (optional)
+	limit := int32(56) // int32 | How many items to return in this page. Fewer come back on the last page. (optional) (default to 50)
+	cursor := "cursor_example" // string | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -415,8 +415,8 @@ Other parameters are passed through a pointer to a apiListWorkspacesRequest stru
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int32** |  | [default to 50]
- **cursor** | **string** |  | 
+ **limit** | **int32** | How many items to return in this page. Fewer come back on the last page. | [default to 50]
+ **cursor** | **string** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | 
 
 ### Return type
 
@@ -457,8 +457,8 @@ import (
 )
 
 func main() {
-	workspaceId := "workspaceId_example" // string | 
-	memberId := "memberId_example" // string | 
+	workspaceId := "workspaceId_example" // string | The workspace's `id`, as returned when it was created or listed.
+	memberId := "memberId_example" // string | The workspace member's `id`, from the workspace's member list.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -478,8 +478,8 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**workspaceId** | **string** |  | 
-**memberId** | **string** |  | 
+**workspaceId** | **string** | The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
+**memberId** | **string** | The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list. | 
 
 ### Other Parameters
 
@@ -530,9 +530,9 @@ import (
 )
 
 func main() {
-	workspaceId := "workspaceId_example" // string | 
+	workspaceId := "workspaceId_example" // string | The workspace's `id`, as returned when it was created or listed.
 	workspacePatchRequest := *openapiclient.NewWorkspacePatchRequest() // WorkspacePatchRequest | 
-	idempotencyKey := "idempotencyKey_example" // string |  (optional)
+	idempotencyKey := "idempotencyKey_example" // string | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -552,7 +552,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**workspaceId** | **string** |  | 
+**workspaceId** | **string** | The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
 
 ### Other Parameters
 
@@ -563,7 +563,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **workspacePatchRequest** | [**WorkspacePatchRequest**](WorkspacePatchRequest.md) |  | 
- **idempotencyKey** | **string** |  | 
+ **idempotencyKey** | **string** | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | 
 
 ### Return type
 
@@ -604,8 +604,8 @@ import (
 )
 
 func main() {
-	workspaceId := "workspaceId_example" // string | 
-	memberId := "memberId_example" // string | 
+	workspaceId := "workspaceId_example" // string | The workspace's `id`, as returned when it was created or listed.
+	memberId := "memberId_example" // string | The workspace member's `id`, from the workspace's member list.
 	workspaceMemberPatchRequest := *openapiclient.NewWorkspaceMemberPatchRequest() // WorkspaceMemberPatchRequest | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -626,8 +626,8 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**workspaceId** | **string** |  | 
-**memberId** | **string** |  | 
+**workspaceId** | **string** | The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
+**memberId** | **string** | The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list. | 
 
 ### Other Parameters
 

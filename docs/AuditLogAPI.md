@@ -30,7 +30,7 @@ import (
 )
 
 func main() {
-	auditEventId := "auditEventId_example" // string | 
+	auditEventId := "auditEventId_example" // string | The audit event's `id`, from the audit event list.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -50,7 +50,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**auditEventId** | **string** |  | 
+**auditEventId** | **string** | The audit event&#39;s &#x60;id&#x60;, from the audit event list. | 
 
 ### Other Parameters
 
@@ -100,11 +100,11 @@ import (
 )
 
 func main() {
-	limit := int32(56) // int32 |  (optional) (default to 50)
-	cursor := "cursor_example" // string |  (optional)
-	action := "action_example" // string |  (optional)
-	resourceType := "resourceType_example" // string |  (optional)
-	resourceId := "resourceId_example" // string |  (optional)
+	limit := int32(56) // int32 | How many items to return in this page. Fewer come back on the last page. (optional) (default to 50)
+	cursor := "cursor_example" // string | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional)
+	action := "action_example" // string | Only events with this action, such as `customer.created` or `api_key.revoked`. (optional)
+	resourceType := "resourceType_example" // string | Only events about this kind of object, such as `customer`. (optional)
+	resourceId := "resourceId_example" // string | Only events about the object with this `id`. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -129,11 +129,11 @@ Other parameters are passed through a pointer to a apiListAuditEventsRequest str
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int32** |  | [default to 50]
- **cursor** | **string** |  | 
- **action** | **string** |  | 
- **resourceType** | **string** |  | 
- **resourceId** | **string** |  | 
+ **limit** | **int32** | How many items to return in this page. Fewer come back on the last page. | [default to 50]
+ **cursor** | **string** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | 
+ **action** | **string** | Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;. | 
+ **resourceType** | **string** | Only events about this kind of object, such as &#x60;customer&#x60;. | 
+ **resourceId** | **string** | Only events about the object with this &#x60;id&#x60;. | 
 
 ### Return type
 

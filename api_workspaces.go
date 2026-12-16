@@ -36,6 +36,7 @@ func (r ApiAddWorkspaceMemberRequest) WorkspaceMemberCreateRequest(workspaceMemb
 	return r
 }
 
+// Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
 func (r ApiAddWorkspaceMemberRequest) IdempotencyKey(idempotencyKey string) ApiAddWorkspaceMemberRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
@@ -54,7 +55,7 @@ Refused with 409 if that email is already a member. The address does not
 have to belong to an existing account.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param workspaceId
+ @param workspaceId The workspace's `id`, as returned when it was created or listed.
  @return ApiAddWorkspaceMemberRequest
 */
 func (a *WorkspacesAPIService) AddWorkspaceMember(ctx context.Context, workspaceId string) ApiAddWorkspaceMemberRequest {
@@ -171,6 +172,7 @@ func (r ApiCreateWorkspaceRequest) WorkspaceCreateRequest(workspaceCreateRequest
 	return r
 }
 
+// Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
 func (r ApiCreateWorkspaceRequest) IdempotencyKey(idempotencyKey string) ApiCreateWorkspaceRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
@@ -312,7 +314,7 @@ Every member record goes with it. This cannot be undone, and documents are
 unaffected — they belong to the account, not the workspace.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param workspaceId
+ @param workspaceId The workspace's `id`, as returned when it was created or listed.
  @return ApiDeleteWorkspaceRequest
 */
 func (a *WorkspacesAPIService) DeleteWorkspace(ctx context.Context, workspaceId string) ApiDeleteWorkspaceRequest {
@@ -425,7 +427,7 @@ GetWorkspace Get Workspace
 One workspace by id.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param workspaceId
+ @param workspaceId The workspace's `id`, as returned when it was created or listed.
  @return ApiGetWorkspaceRequest
 */
 func (a *WorkspacesAPIService) GetWorkspace(ctx context.Context, workspaceId string) ApiGetWorkspaceRequest {
@@ -538,7 +540,7 @@ ListWorkspaceMembers List Workspace Members
 Everyone on a workspace, with their role.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param workspaceId
+ @param workspaceId The workspace's `id`, as returned when it was created or listed.
  @return ApiListWorkspaceMembersRequest
 */
 func (a *WorkspacesAPIService) ListWorkspaceMembers(ctx context.Context, workspaceId string) ApiListWorkspaceMembersRequest {
@@ -642,11 +644,13 @@ type ApiListWorkspacesRequest struct {
 	cursor *string
 }
 
+// How many items to return in this page. Fewer come back on the last page.
 func (r ApiListWorkspacesRequest) Limit(limit int32) ApiListWorkspacesRequest {
 	r.limit = &limit
 	return r
 }
 
+// Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
 func (r ApiListWorkspacesRequest) Cursor(cursor string) ApiListWorkspacesRequest {
 	r.cursor = &cursor
 	return r
@@ -784,8 +788,8 @@ Remove someone from a workspace.
 Removes the membership only; nothing they created is affected.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param workspaceId
- @param memberId
+ @param workspaceId The workspace's `id`, as returned when it was created or listed.
+ @param memberId The workspace member's `id`, from the workspace's member list.
  @return ApiRemoveWorkspaceMemberRequest
 */
 func (a *WorkspacesAPIService) RemoveWorkspaceMember(ctx context.Context, workspaceId string, memberId string) ApiRemoveWorkspaceMemberRequest {
@@ -897,6 +901,7 @@ func (r ApiUpdateWorkspaceRequest) WorkspacePatchRequest(workspacePatchRequest W
 	return r
 }
 
+// Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
 func (r ApiUpdateWorkspaceRequest) IdempotencyKey(idempotencyKey string) ApiUpdateWorkspaceRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
@@ -914,7 +919,7 @@ Rename a workspace.
 Only the fields you send are changed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param workspaceId
+ @param workspaceId The workspace's `id`, as returned when it was created or listed.
  @return ApiUpdateWorkspaceRequest
 */
 func (a *WorkspacesAPIService) UpdateWorkspace(ctx context.Context, workspaceId string) ApiUpdateWorkspaceRequest {
@@ -1042,8 +1047,8 @@ UpdateWorkspaceMember Update Workspace Member
 Change a member's role.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param workspaceId
- @param memberId
+ @param workspaceId The workspace's `id`, as returned when it was created or listed.
+ @param memberId The workspace member's `id`, from the workspace's member list.
  @return ApiUpdateWorkspaceMemberRequest
 */
 func (a *WorkspacesAPIService) UpdateWorkspaceMember(ctx context.Context, workspaceId string, memberId string) ApiUpdateWorkspaceMemberRequest {

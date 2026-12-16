@@ -39,7 +39,7 @@ GetAuditEvent Get Audit Event
 One audit event by id.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param auditEventId
+ @param auditEventId The audit event's `id`, from the audit event list.
  @return ApiGetAuditEventRequest
 */
 func (a *AuditLogAPIService) GetAuditEvent(ctx context.Context, auditEventId string) ApiGetAuditEventRequest {
@@ -146,26 +146,31 @@ type ApiListAuditEventsRequest struct {
 	resourceId *string
 }
 
+// How many items to return in this page. Fewer come back on the last page.
 func (r ApiListAuditEventsRequest) Limit(limit int32) ApiListAuditEventsRequest {
 	r.limit = &limit
 	return r
 }
 
+// Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
 func (r ApiListAuditEventsRequest) Cursor(cursor string) ApiListAuditEventsRequest {
 	r.cursor = &cursor
 	return r
 }
 
+// Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;.
 func (r ApiListAuditEventsRequest) Action(action string) ApiListAuditEventsRequest {
 	r.action = &action
 	return r
 }
 
+// Only events about this kind of object, such as &#x60;customer&#x60;.
 func (r ApiListAuditEventsRequest) ResourceType(resourceType string) ApiListAuditEventsRequest {
 	r.resourceType = &resourceType
 	return r
 }
 
+// Only events about the object with this &#x60;id&#x60;.
 func (r ApiListAuditEventsRequest) ResourceId(resourceId string) ApiListAuditEventsRequest {
 	r.resourceId = &resourceId
 	return r

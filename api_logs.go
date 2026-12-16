@@ -29,11 +29,13 @@ type ApiListLogsRequest struct {
 	limit *int32
 }
 
+// &#x60;success&#x60; for requests answered below 400, &#x60;error&#x60; for 400 and above. Omit it for both.
 func (r ApiListLogsRequest) Status(status string) ApiListLogsRequest {
 	r.status = &status
 	return r
 }
 
+// How many items to return in this page. Fewer come back on the last page.
 func (r ApiListLogsRequest) Limit(limit int32) ApiListLogsRequest {
 	r.limit = &limit
 	return r

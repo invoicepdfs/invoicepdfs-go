@@ -163,7 +163,7 @@ DeleteTaxRate Delete Tax Rate
 Remove a stored tax rate. Documents already issued are unaffected.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param taxRateId
+ @param taxRateId The tax rate's `id`, as returned when it was created or listed.
  @return ApiDeleteTaxRateRequest
 */
 func (a *TaxRatesAPIService) DeleteTaxRate(ctx context.Context, taxRateId string) ApiDeleteTaxRateRequest {
@@ -276,7 +276,7 @@ GetTaxRate Get Tax Rate
 One stored tax rate.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param taxRateId
+ @param taxRateId The tax rate's `id`, as returned when it was created or listed.
  @return ApiGetTaxRateRequest
 */
 func (a *TaxRatesAPIService) GetTaxRate(ctx context.Context, taxRateId string) ApiGetTaxRateRequest {
@@ -380,11 +380,13 @@ type ApiListTaxRatesRequest struct {
 	cursor *string
 }
 
+// How many items to return in this page. Fewer come back on the last page.
 func (r ApiListTaxRatesRequest) Limit(limit int32) ApiListTaxRatesRequest {
 	r.limit = &limit
 	return r
 }
 
+// Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
 func (r ApiListTaxRatesRequest) Cursor(cursor string) ApiListTaxRatesRequest {
 	r.cursor = &cursor
 	return r
@@ -531,7 +533,7 @@ Documents already issued keep the rate they were calculated with. This
 affects future documents only.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param taxRateId
+ @param taxRateId The tax rate's `id`, as returned when it was created or listed.
  @return ApiUpdateTaxRateRequest
 */
 func (a *TaxRatesAPIService) UpdateTaxRate(ctx context.Context, taxRateId string) ApiUpdateTaxRateRequest {

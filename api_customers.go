@@ -35,6 +35,7 @@ func (r ApiCreateCustomerRequest) CustomerCreate(customerCreate CustomerCreate) 
 	return r
 }
 
+// Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
 func (r ApiCreateCustomerRequest) IdempotencyKey(idempotencyKey string) ApiCreateCustomerRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
@@ -47,11 +48,20 @@ func (r ApiCreateCustomerRequest) Execute() (*CustomerResponse, *http.Response, 
 /*
 CreateCustomer Create Customer
 
-Store a customer you can bill repeatedly.
+Store a new customer you can bill repeatedly, and return it with its `id`.
 
-`tax_id` and `electronic_address` are what e-invoicing needs: a buyer VAT
-number and the Peppol identifier a receiver is addressed by. Neither is
-required for a plain PDF.
+Use it before creating a stored document or a recurring schedule, which take
+a `customer_id`. Stateless rendering does not need one — it takes the buyer
+inline. Every call creates a new customer; nothing is matched on name or
+email, so check `list_customers` first, and send an `Idempotency-Key` to make
+a retry safe. To change a customer use `update_customer`.
+
+Only `name` is required. `tax_id` and `electronic_address` are what
+e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver
+is addressed by — and neither is needed for a plain PDF.
+
+Returns `data`, the stored customer, whose `id` (starts `cus_`) is the
+`customer_id` to pass on.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiCreateCustomerRequest
@@ -175,7 +185,7 @@ Remove a customer.
 kept rather than rewritten.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param customerId
+ @param customerId The customer's `id` (starts `cus_`), as returned when it was created or listed.
  @return ApiDeleteCustomerRequest
 */
 func (a *CustomersAPIService) DeleteCustomer(ctx context.Context, customerId string) ApiDeleteCustomerRequest {
@@ -296,10 +306,20 @@ func (r ApiGetCustomerRequest) Execute() (*CustomerResponse, *http.Response, err
 /*
 GetCustomer Get Customer
 
-One stored customer.
+Fetch one stored customer by its id.
+
+Use it to read a customer's current details — for example the email to send
+a document to. To find an id, use `list_customers`; to change a customer, use
+`update_customer`.
+
+Returns `data`, the customer as stored: `name`, `contact_name`, `email`,
+`phone`, `tax_id`, `billing_address`, `shipping_address`,
+`electronic_address` and `metadata`, with its `id`, `created_at` and
+`updated_at`. An id that does not exist, or belongs to another account, is a
+404 `not_found`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param customerId
+ @param customerId The customer's `id` (starts `cus_`), as returned when it was created or listed.
  @return ApiGetCustomerRequest
 */
 func (a *CustomersAPIService) GetCustomer(ctx context.Context, customerId string) ApiGetCustomerRequest {
@@ -403,11 +423,13 @@ type ApiListCustomersRequest struct {
 	cursor *string
 }
 
+// How many items to return in this page. Fewer come back on the last page.
 func (r ApiListCustomersRequest) Limit(limit int32) ApiListCustomersRequest {
 	r.limit = &limit
 	return r
 }
 
+// Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
 func (r ApiListCustomersRequest) Cursor(cursor string) ApiListCustomersRequest {
 	r.cursor = &cursor
 	return r
@@ -420,10 +442,15 @@ func (r ApiListCustomersRequest) Execute() (*CustomersListResponse, *http.Respon
 /*
 ListCustomers List Customers
 
-The people and companies you bill, newest first.
+List the people and companies you bill, newest first.
 
-Cursor-paginated. A customer is optional — the stateless render endpoints take
-a buyer inline — but storing one lets a document reference it by id.
+Use it to find a customer's `id` before creating a document or schedule for
+them, or to check whether a customer already exists before creating one. For
+a single customer whose id you know, `get_customer` is cheaper.
+
+Returns `data`, a page of full customer records — the same shape
+`get_customer` returns — and `pagination`; while `pagination.has_more` is
+true, pass `pagination.next_cursor` as `cursor` for the next page.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiListCustomersRequest
@@ -542,6 +569,7 @@ func (r ApiUpdateCustomerRequest) CustomerPatch(customerPatch CustomerPatch) Api
 	return r
 }
 
+// Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
 func (r ApiUpdateCustomerRequest) IdempotencyKey(idempotencyKey string) ApiUpdateCustomerRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
@@ -554,14 +582,19 @@ func (r ApiUpdateCustomerRequest) Execute() (*CustomerResponse, *http.Response, 
 /*
 UpdateCustomer Update Customer
 
-Change a stored customer.
+Change the details of a stored customer.
 
-Only the fields you send are changed — omit one to leave it alone, send
-`null` to clear it. Documents already issued keep the details they were
-issued with; this does not rewrite them.
+Use it to correct or complete a customer — an address, a VAT number, a
+Peppol address — rather than creating a second one. Only the fields you send
+change: omit one to leave it alone, send `null` to clear it. An address or
+other object you send replaces the stored one whole. Documents already
+created keep the details they were issued with; this does not rewrite them.
+
+Returns `data`, the customer as it now stands. An unknown id is a 404
+`not_found`. Send an `Idempotency-Key` to make a retry safe.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param customerId
+ @param customerId The customer's `id` (starts `cus_`), as returned when it was created or listed.
  @return ApiUpdateCustomerRequest
 */
 func (a *CustomersAPIService) UpdateCustomer(ctx context.Context, customerId string) ApiUpdateCustomerRequest {

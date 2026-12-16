@@ -21,6 +21,7 @@ var _ MappedNullable = &DocumentTemplateRef{}
 
 // DocumentTemplateRef struct for DocumentTemplateRef
 type DocumentTemplateRef struct {
+	// Which design to print with: a built-in template such as `tpl_modern` or `tpl_classic`, or the `id` of a custom template.
 	Id string `json:"id"`
 	Version NullableInt32 `json:"version,omitempty"`
 }

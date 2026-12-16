@@ -4,26 +4,26 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DocumentType** | Pointer to **string** |  | [optional] [default to "invoice"]
-**Number** | **string** |  | 
-**IssueDate** | **string** |  | 
+**DocumentType** | Pointer to **string** | Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title, numbering and lifecycle, not in the shape of the data. | [optional] [default to "invoice"]
+**Number** | **string** | The document number as printed, such as &#x60;INV-2026-001&#x60;. Unique within your account: a number another document already holds is refused with 409. | 
+**IssueDate** | **string** | The date the document is issued, &#x60;YYYY-MM-DD&#x60;. | 
 **DueDate** | Pointer to **NullableString** |  | [optional] 
-**Currency** | **string** |  | 
+**Currency** | **string** | Three-letter ISO 4217 code, such as &#x60;USD&#x60; or &#x60;EUR&#x60;. Every amount on the document is in this currency. | 
 **Locale** | Pointer to **NullableString** |  | [optional] 
-**BusinessProfileId** | **string** |  | 
-**CustomerId** | **string** |  | 
+**BusinessProfileId** | **string** | The &#x60;id&#x60; of the business profile to issue as (starts &#x60;biz_&#x60;): the seller printed on the document. An id not on your account is refused with 404. | 
+**CustomerId** | **string** | The &#x60;id&#x60; of the stored customer to bill (starts &#x60;cus_&#x60;): the buyer printed on the document, with their billing address. An id not on your account is refused with 404. | 
 **SourceDocumentId** | Pointer to **NullableString** |  | [optional] 
 **Reason** | Pointer to **NullableString** |  | [optional] 
 **ShipTo** | Pointer to [**NullablePostalAddress**](PostalAddress.md) |  | [optional] 
 **BuyerReference** | Pointer to **NullableString** |  | [optional] 
 **TaxScheme** | Pointer to **NullableString** |  | [optional] 
 **DeliveryDate** | Pointer to **NullableString** |  | [optional] 
-**LineItems** | [**[]StandardLineItemInput**](StandardLineItemInput.md) |  | 
-**Discounts** | Pointer to [**[]LineItemDiscountInput**](LineItemDiscountInput.md) |  | [optional] 
+**LineItems** | [**[]StandardLineItemInput**](StandardLineItemInput.md) | What is being billed, one entry per line: &#x60;name&#x60;, &#x60;quantity&#x60; and &#x60;unit_price&#x60; as decimal strings, with optional per-line taxes and discounts. Send prices only — every total is computed from these. | 
+**Discounts** | Pointer to [**[]LineItemDiscountInput**](LineItemDiscountInput.md) | Discounts on the whole document, each &#x60;percentage&#x60; or a &#x60;fixed&#x60; amount. They reduce the taxable value, spread across the lines in proportion, before tax. A discount on one line goes on that line item instead. | [optional] 
 **Shipping** | Pointer to [**NullableInvoiceShippingInput**](InvoiceShippingInput.md) |  | [optional] 
-**Notes** | Pointer to [**[]InvoiceNoteInput**](InvoiceNoteInput.md) |  | [optional] 
-**Terms** | Pointer to [**[]InvoiceTermInput**](InvoiceTermInput.md) |  | [optional] 
-**CustomFields** | Pointer to [**[]InvoiceCustomFieldInput**](InvoiceCustomFieldInput.md) |  | [optional] 
+**Notes** | Pointer to [**[]InvoiceNoteInput**](InvoiceNoteInput.md) | Free-text notes printed on the document, such as a thank-you. | [optional] 
+**Terms** | Pointer to [**[]InvoiceTermInput**](InvoiceTermInput.md) | Terms printed on the document, such as payment terms. | [optional] 
+**CustomFields** | Pointer to [**[]InvoiceCustomFieldInput**](InvoiceCustomFieldInput.md) | Extra labelled values printed on the document, such as a PO number. | [optional] 
 **Payment** | Pointer to [**NullableInvoicePaymentInput**](InvoicePaymentInput.md) |  | [optional] 
 **Branding** | Pointer to [**NullableInvoiceBrandingInput**](InvoiceBrandingInput.md) |  | [optional] 
 **BrandingProfileId** | Pointer to **NullableString** |  | [optional] 

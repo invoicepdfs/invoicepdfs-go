@@ -35,6 +35,7 @@ func (r ApiCreateBusinessProfileRequest) BusinessProfileCreate(businessProfileCr
 	return r
 }
 
+// Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
 func (r ApiCreateBusinessProfileRequest) IdempotencyKey(idempotencyKey string) ApiCreateBusinessProfileRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
@@ -47,11 +48,20 @@ func (r ApiCreateBusinessProfileRequest) Execute() (*BusinessProfileResponse, *h
 /*
 CreateBusinessProfile Create Business Profile
 
-Create an identity to issue documents as: the seller side.
+Create an identity to issue documents as — the seller — and return it with its `id`.
 
-`legal_name`, `tax_id`, address and bank details are what appears as the
-issuer, and what an e-invoicing ruleset checks. Distinct from a branding
-profile, which sets colours and a logo and says nothing about who you are.
+Do this once, before the first stored document: creating a document or a
+recurring schedule needs a `business_profile_id`. Check
+`list_business_profiles` first; every call creates a new profile. Stateless
+rendering does not need one — it takes the seller inline.
+
+Only `legal_name` is required. `legal_name`, `tax_id`, address and bank
+details are what prints as the issuer and what an e-invoicing ruleset checks.
+Every field can be changed later with `update_business_profile`. Send an
+`Idempotency-Key` to make a retry safe.
+
+Returns `data`, the stored profile, whose `id` (starts `biz_`) is the
+`business_profile_id` to pass on.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiCreateBusinessProfileRequest
@@ -174,7 +184,7 @@ Remove a business profile.
 `409` if any document was issued under it, naming what still points at it.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param businessProfileId
+ @param businessProfileId The business profile's `id` (starts `biz_`), as returned when it was created or listed.
  @return ApiDeleteBusinessProfileRequest
 */
 func (a *BusinessProfilesAPIService) DeleteBusinessProfile(ctx context.Context, businessProfileId string) ApiDeleteBusinessProfileRequest {
@@ -298,7 +308,7 @@ GetBusinessProfile Get Business Profile
 One business profile.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param businessProfileId
+ @param businessProfileId The business profile's `id` (starts `biz_`), as returned when it was created or listed.
  @return ApiGetBusinessProfileRequest
 */
 func (a *BusinessProfilesAPIService) GetBusinessProfile(ctx context.Context, businessProfileId string) ApiGetBusinessProfileRequest {
@@ -402,11 +412,13 @@ type ApiListBusinessProfilesRequest struct {
 	cursor *string
 }
 
+// How many items to return in this page. Fewer come back on the last page.
 func (r ApiListBusinessProfilesRequest) Limit(limit int32) ApiListBusinessProfilesRequest {
 	r.limit = &limit
 	return r
 }
 
+// Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
 func (r ApiListBusinessProfilesRequest) Cursor(cursor string) ApiListBusinessProfilesRequest {
 	r.cursor = &cursor
 	return r
@@ -419,11 +431,17 @@ func (r ApiListBusinessProfilesRequest) Execute() (*BusinessProfilesListResponse
 /*
 ListBusinessProfiles List Business Profiles
 
-The identities you issue documents *as*, newest first.
+List the identities you issue documents as — the seller side — newest first.
 
-One per entity you bill from — a business with two trading names or two tax
-registrations needs two. For how documents *look* rather than who issues
-them, see the branding profiles.
+Use it to find the `business_profile_id` that creating a document or a
+recurring schedule needs; create one with `create_business_profile` if the
+list is empty. One profile per entity you bill from: two trading names or two
+tax registrations need two. How documents look is a branding profile, not
+this.
+
+Returns `data`, a page of full profiles (legal name, tax id, address, bank
+account, electronic address), and `pagination`; while `pagination.has_more`
+is true, pass `pagination.next_cursor` as `cursor` for the next page.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiListBusinessProfilesRequest
@@ -542,6 +560,7 @@ func (r ApiUpdateBusinessProfileRequest) BusinessProfilePatch(businessProfilePat
 	return r
 }
 
+// Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
 func (r ApiUpdateBusinessProfileRequest) IdempotencyKey(idempotencyKey string) ApiUpdateBusinessProfileRequest {
 	r.idempotencyKey = &idempotencyKey
 	return r
@@ -560,7 +579,7 @@ Only the fields you send are changed. Documents already issued keep the
 issuer details they carried at the time.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param businessProfileId
+ @param businessProfileId The business profile's `id` (starts `biz_`), as returned when it was created or listed.
  @return ApiUpdateBusinessProfileRequest
 */
 func (a *BusinessProfilesAPIService) UpdateBusinessProfile(ctx context.Context, businessProfileId string) ApiUpdateBusinessProfileRequest {

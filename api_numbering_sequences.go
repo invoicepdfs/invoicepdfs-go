@@ -39,7 +39,7 @@ ConsumeSequenceNumber Consume Sequence Number
 Consume and return the next number, incrementing the counter.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param sequenceId
+ @param sequenceId The numbering sequence's `id`, as returned when it was created or listed.
  @return ApiConsumeSequenceNumberRequest
 */
 func (a *NumberingSequencesAPIService) ConsumeSequenceNumber(ctx context.Context, sequenceId string) ApiConsumeSequenceNumberRequest {
@@ -277,7 +277,7 @@ Remove a numbering scheme.
 Documents of that type then need their number supplied explicitly.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param sequenceId
+ @param sequenceId The numbering sequence's `id`, as returned when it was created or listed.
  @return ApiDeleteSequenceRequest
 */
 func (a *NumberingSequencesAPIService) DeleteSequence(ctx context.Context, sequenceId string) ApiDeleteSequenceRequest {
@@ -390,7 +390,7 @@ GetSequence Get Sequence
 One numbering sequence, including the number it will issue next.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param sequenceId
+ @param sequenceId The numbering sequence's `id`, as returned when it was created or listed.
  @return ApiGetSequenceRequest
 */
 func (a *NumberingSequencesAPIService) GetSequence(ctx context.Context, sequenceId string) ApiGetSequenceRequest {
@@ -494,11 +494,13 @@ type ApiListSequencesRequest struct {
 	cursor *string
 }
 
+// How many items to return in this page. Fewer come back on the last page.
 func (r ApiListSequencesRequest) Limit(limit int32) ApiListSequencesRequest {
 	r.limit = &limit
 	return r
 }
 
+// Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
 func (r ApiListSequencesRequest) Cursor(cursor string) ApiListSequencesRequest {
 	r.cursor = &cursor
 	return r
@@ -639,7 +641,7 @@ Nothing is claimed, so calling this twice returns the same number and the
 number stays available. Use `consume_sequence_number` to take it.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param sequenceId
+ @param sequenceId The numbering sequence's `id`, as returned when it was created or listed.
  @return ApiPreviewSequenceRequest
 */
 func (a *NumberingSequencesAPIService) PreviewSequence(ctx context.Context, sequenceId string) ApiPreviewSequenceRequest {
@@ -762,7 +764,7 @@ next document. Moving the counter backwards can collide with a number already
 used.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param sequenceId
+ @param sequenceId The numbering sequence's `id`, as returned when it was created or listed.
  @return ApiUpdateSequenceRequest
 */
 func (a *NumberingSequencesAPIService) UpdateSequence(ctx context.Context, sequenceId string) ApiUpdateSequenceRequest {

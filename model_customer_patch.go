@@ -19,6 +19,7 @@ var _ MappedNullable = &CustomerPatch{}
 
 // CustomerPatch struct for CustomerPatch
 type CustomerPatch struct {
+	// The customer's name as it prints on documents: a person or a company.
 	Name *string `json:"name,omitempty"`
 	ContactName NullableString `json:"contact_name,omitempty"`
 	Email NullableString `json:"email,omitempty"`
