@@ -171,7 +171,7 @@ func (r ApiRenderDocumentXmlRequest) Execute() (string, *http.Response, error) {
 /*
 RenderDocumentXml Render Document Xml
 
-Produce the e-invoicing XML for a document supplied inline, storing nothing.
+Produce the e-invoicing XML for a document supplied inline, without saving a document.
 
 Use it to get the file to send through a Peppol access point or to a
 German public buyer. Takes the same body as `validate_compliance`, and the
@@ -307,12 +307,13 @@ func (r ApiValidateComplianceRequest) Execute() (*DocumentComplianceResponse, *h
 /*
 ValidateCompliance Validate Compliance
 
-Check a document against an e-invoicing ruleset, without rendering or storing it.
+Check a document against an e-invoicing ruleset, without rendering it or saving a document.
 
 Use it before sending an e-invoice — Peppol, XRechnung, Factur-X — and
 before `render_document` with `format: facturx_pdf`, which refuses a
-document that fails. It costs no render and stores nothing, so check every
-document. Takes the same body as `render_document_xml`, which produces the
+document that fails. It costs no render and creates no document, so check
+every document. Like every API call, the request and response are kept in
+your account's API log. Takes the same body as `render_document_xml`, which produces the
 XML once this passes. For structure only, `validate_document` is cheaper.
 
 Two tiers run. The mandatory-field check names a field of the request to

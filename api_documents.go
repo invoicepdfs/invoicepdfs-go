@@ -157,11 +157,12 @@ func (r ApiCalculateDocumentRequest) Execute() (*DocumentCalculateResponse, *htt
 /*
 CalculateDocument Calculate Document
 
-Compute a document's totals without storing or rendering it.
+Compute a document's totals without saving or rendering it.
 
 Use it to show or check a figure before committing to a document — a
 checkout total, or a sanity check of tax and discounts. It costs no render
-and stores nothing. Takes the same body as `render_document`, minus the
+and creates no document. Like every API call, the request and response are kept in
+your account's API log. Takes the same body as `render_document`, minus the
 template and output options.
 
 Returns `data.calculation`: `subtotal`, `discount_total`,
@@ -444,7 +445,7 @@ CreateDocumentRender Create Document Render
 Render a stored document to a PDF, and return a link to download it.
 
 Use it for a document that lives here (created with `create_document`); to
-render one you hold yourself, without storing it, use `render_document`. A
+render one you hold yourself, without saving it here, use `render_document`. A
 render is also what `send_document` attaches. Each call produces a new PDF
 and counts one render against the monthly quota; at the limit it is refused
 with 429 `quota_exceeded`. `format: facturx_pdf` makes a Factur-X / ZUGFeRD
@@ -1720,7 +1721,7 @@ func (r ApiRenderDocumentRequest) Execute() (*RenderResponse, *http.Response, er
 /*
 RenderDocument Render Document
 
-Render a document supplied inline to a PDF, storing nothing but the PDF.
+Render a document supplied inline to a PDF, without saving the document.
 
 Use it when you hold the document yourself: pass the whole document — seller,
 buyer, line items — in `data` and the design in `template`, with no
@@ -2239,7 +2240,7 @@ func (r ApiValidateDocumentRequest) Execute() (*DocumentValidateResponse, *http.
 /*
 ValidateDocument Validate Document
 
-Check that a document body is well-formed, without pricing, storing or rendering it.
+Check that a document body is well-formed, without pricing, saving or rendering it.
 
 Use it to test a payload before `render_document` — it is the cheapest of
 the three stateless operations and costs no render. It checks structure and
