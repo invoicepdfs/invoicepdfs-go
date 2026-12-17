@@ -407,7 +407,7 @@ func (r ApiListGeneratedInvoicesRequest) Cursor(cursor string) ApiListGeneratedI
 	return r
 }
 
-func (r ApiListGeneratedInvoicesRequest) Execute() (*InvoicesListResponse, *http.Response, error) {
+func (r ApiListGeneratedInvoicesRequest) Execute() (*DocumentsListResponse, *http.Response, error) {
 	return r.ApiService.ListGeneratedInvoicesExecute(r)
 }
 
@@ -438,13 +438,13 @@ func (a *RecurringInvoicesAPIService) ListGeneratedInvoices(ctx context.Context,
 }
 
 // Execute executes the request
-//  @return InvoicesListResponse
-func (a *RecurringInvoicesAPIService) ListGeneratedInvoicesExecute(r ApiListGeneratedInvoicesRequest) (*InvoicesListResponse, *http.Response, error) {
+//  @return DocumentsListResponse
+func (a *RecurringInvoicesAPIService) ListGeneratedInvoicesExecute(r ApiListGeneratedInvoicesRequest) (*DocumentsListResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *InvoicesListResponse
+		localVarReturnValue  *DocumentsListResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RecurringInvoicesAPIService.ListGeneratedInvoices")

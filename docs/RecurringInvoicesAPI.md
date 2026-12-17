@@ -224,7 +224,7 @@ Name | Type | Description  | Notes
 
 ## ListGeneratedInvoices
 
-> InvoicesListResponse ListGeneratedInvoices(ctx, recurringId).Limit(limit).Cursor(cursor).Execute()
+> DocumentsListResponse ListGeneratedInvoices(ctx, recurringId).Limit(limit).Cursor(cursor).Execute()
 
 List Generated Invoices
 
@@ -254,7 +254,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `RecurringInvoicesAPI.ListGeneratedInvoices``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ListGeneratedInvoices`: InvoicesListResponse
+	// response from `ListGeneratedInvoices`: DocumentsListResponse
 	fmt.Fprintf(os.Stdout, "Response from `RecurringInvoicesAPI.ListGeneratedInvoices`: %v\n", resp)
 }
 ```
@@ -280,7 +280,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InvoicesListResponse**](InvoicesListResponse.md)
+[**DocumentsListResponse**](DocumentsListResponse.md)
 
 ### Authorization
 
