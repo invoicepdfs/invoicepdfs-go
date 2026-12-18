@@ -21,7 +21,7 @@ var _ MappedNullable = &DeliverySendRequest{}
 
 // DeliverySendRequest struct for DeliverySendRequest
 type DeliverySendRequest struct {
-	// Recipient email addresses. Not taken from the customer record, so pass the customer's email here.
+	// Recipient email addresses. Not taken from the customer record, so pass the customer's email here. `to`, `cc` and `bcc` together hold at most 10 addresses.
 	To []string `json:"to"`
 	// Addresses to copy.
 	Cc []string `json:"cc,omitempty"`

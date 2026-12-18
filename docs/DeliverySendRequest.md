@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**To** | **[]string** | Recipient email addresses. Not taken from the customer record, so pass the customer&#39;s email here. | 
+**To** | **[]string** | Recipient email addresses. Not taken from the customer record, so pass the customer&#39;s email here. &#x60;to&#x60;, &#x60;cc&#x60; and &#x60;bcc&#x60; together hold at most 10 addresses. | 
 **Cc** | Pointer to **[]string** | Addresses to copy. | [optional] 
 **Bcc** | Pointer to **[]string** | Addresses to copy unseen. | [optional] 
 **Subject** | Pointer to **NullableString** |  | [optional] 
