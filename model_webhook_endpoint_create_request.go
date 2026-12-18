@@ -21,6 +21,7 @@ var _ MappedNullable = &WebhookEndpointCreateRequest{}
 
 // WebhookEndpointCreateRequest struct for WebhookEndpointCreateRequest
 type WebhookEndpointCreateRequest struct {
+	// A public https:// URL. Private and local addresses are refused.
 	Url string `json:"url"`
 	Description NullableString `json:"description,omitempty"`
 	Events []string `json:"events"`

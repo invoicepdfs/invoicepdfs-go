@@ -15088,6 +15088,7 @@ components:
         - invoice.paid
       properties:
         url:
+          description: A public https:// URL. Private and local addresses are refused.
           example: https://example.com/webhooks
           title: Url
           type: string
