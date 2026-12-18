@@ -1852,7 +1852,10 @@ func (r ApiRestoreDocumentRequest) Execute() (*DocumentResponse, *http.Response,
 /*
 RestoreDocument Restore Document
 
-Bring an archived document back to `finalized`.
+Bring an archived document back to the status it was archived from.
+
+A voided document comes back `void` and a paid one `paid`: archiving files a
+document away, it does not change what happened to it.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param documentId The document's `id`, as returned when it was created or listed.
