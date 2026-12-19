@@ -39,7 +39,9 @@ ConsumeSequenceNumber Consume Sequence Number
 Consume and return the next number, incrementing the counter.
 
 The sequence row is locked while the number is taken, so concurrent calls
-each get a different number.
+each get a different number. A number a document already holds is skipped,
+as when a document is numbered automatically, so the number returned is
+free to use.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param sequenceId The numbering sequence's `id`, as returned when it was created or listed.

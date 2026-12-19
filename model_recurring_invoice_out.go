@@ -23,6 +23,7 @@ var _ MappedNullable = &RecurringInvoiceOut{}
 type RecurringInvoiceOut struct {
 	Id string `json:"id"`
 	Status RecurringInvoiceStatus `json:"status"`
+	StatusReason NullableString `json:"status_reason,omitempty"`
 	BusinessProfileId string `json:"business_profile_id"`
 	CustomerId string `json:"customer_id"`
 	Frequency string `json:"frequency"`
@@ -116,6 +117,48 @@ func (o *RecurringInvoiceOut) GetStatusOk() (*RecurringInvoiceStatus, bool) {
 // SetStatus sets field value
 func (o *RecurringInvoiceOut) SetStatus(v RecurringInvoiceStatus) {
 	o.Status = v
+}
+
+// GetStatusReason returns the StatusReason field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RecurringInvoiceOut) GetStatusReason() string {
+	if o == nil || IsNil(o.StatusReason.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.StatusReason.Get()
+}
+
+// GetStatusReasonOk returns a tuple with the StatusReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RecurringInvoiceOut) GetStatusReasonOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.StatusReason.Get(), o.StatusReason.IsSet()
+}
+
+// HasStatusReason returns a boolean if a field has been set.
+func (o *RecurringInvoiceOut) HasStatusReason() bool {
+	if o != nil && o.StatusReason.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStatusReason gets a reference to the given NullableString and assigns it to the StatusReason field.
+func (o *RecurringInvoiceOut) SetStatusReason(v string) {
+	o.StatusReason.Set(&v)
+}
+// SetStatusReasonNil sets the value for StatusReason to be an explicit nil
+func (o *RecurringInvoiceOut) SetStatusReasonNil() {
+	o.StatusReason.Set(nil)
+}
+
+// UnsetStatusReason ensures that no value is present for StatusReason, not even an explicit nil
+func (o *RecurringInvoiceOut) UnsetStatusReason() {
+	o.StatusReason.Unset()
 }
 
 // GetBusinessProfileId returns the BusinessProfileId field value
@@ -426,6 +469,9 @@ func (o RecurringInvoiceOut) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	toSerialize["status"] = o.Status
+	if o.StatusReason.IsSet() {
+		toSerialize["status_reason"] = o.StatusReason.Get()
+	}
 	toSerialize["business_profile_id"] = o.BusinessProfileId
 	toSerialize["customer_id"] = o.CustomerId
 	toSerialize["frequency"] = o.Frequency

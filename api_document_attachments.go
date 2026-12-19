@@ -45,7 +45,10 @@ CreateDocumentAttachment Create Document Attachment
 Attach an already-uploaded file to a document.
 
 Takes the `file_id` from `upload_file` rather than the bytes, so one upload
-can be attached to several documents.
+can be attached to several documents. The file goes out with every email
+the document is sent in (`send_document`, `issue_document`), after its PDF;
+it is not merged into the PDF. Up to 20 MB of attachments per document can
+be emailed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param documentId The document's `id`, as returned when it was created or listed.

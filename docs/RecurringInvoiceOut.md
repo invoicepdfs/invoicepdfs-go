@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | 
 **Status** | [**RecurringInvoiceStatus**](RecurringInvoiceStatus.md) |  | 
+**StatusReason** | Pointer to **NullableString** |  | [optional] 
 **BusinessProfileId** | **string** |  | 
 **CustomerId** | **string** |  | 
 **Frequency** | **string** |  | 
@@ -78,6 +79,41 @@ and a boolean to check if the value has been set.
 SetStatus sets Status field to given value.
 
 
+### GetStatusReason
+
+`func (o *RecurringInvoiceOut) GetStatusReason() string`
+
+GetStatusReason returns the StatusReason field if non-nil, zero value otherwise.
+
+### GetStatusReasonOk
+
+`func (o *RecurringInvoiceOut) GetStatusReasonOk() (*string, bool)`
+
+GetStatusReasonOk returns a tuple with the StatusReason field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStatusReason
+
+`func (o *RecurringInvoiceOut) SetStatusReason(v string)`
+
+SetStatusReason sets StatusReason field to given value.
+
+### HasStatusReason
+
+`func (o *RecurringInvoiceOut) HasStatusReason() bool`
+
+HasStatusReason returns a boolean if a field has been set.
+
+### SetStatusReasonNil
+
+`func (o *RecurringInvoiceOut) SetStatusReasonNil(b bool)`
+
+ SetStatusReasonNil sets the value for StatusReason to be an explicit nil
+
+### UnsetStatusReason
+`func (o *RecurringInvoiceOut) UnsetStatusReason()`
+
+UnsetStatusReason ensures that no value is present for StatusReason, not even an explicit nil
 ### GetBusinessProfileId
 
 `func (o *RecurringInvoiceOut) GetBusinessProfileId() string`

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Format** | Pointer to **string** |  | [optional] [default to "pdf"]
-**Combine** | Pointer to **bool** |  | [optional] [default to false]
+**Combine** | Pointer to **bool** | Must be false: combining the PDFs into one file is not supported, and true is refused with 422. Each item is its own PDF in the batch&#39;s ZIP. | [optional] [default to false]
 **ArchiveFormat** | Pointer to **string** |  | [optional] [default to "zip"]
 
 ## Methods

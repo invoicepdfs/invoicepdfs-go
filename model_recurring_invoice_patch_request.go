@@ -19,9 +19,9 @@ var _ MappedNullable = &RecurringInvoicePatchRequest{}
 
 // RecurringInvoicePatchRequest struct for RecurringInvoicePatchRequest
 type RecurringInvoicePatchRequest struct {
-	// How often an invoice is issued: `daily`, `weekly`, `monthly`, `quarterly` or `yearly`. The occurrence already scheduled is not moved; the new rhythm counts from it.
+	// How often an invoice is issued: `daily`, `weekly`, `monthly`, `quarterly` or `yearly`. Changing it moves `next_occurrence_date` to the next date on the new rhythm, counted from the last invoice issued and never before today. A schedule that has issued nothing keeps its start date.
 	Frequency *string `json:"frequency,omitempty"`
-	// Issue every N periods of the frequency: 2 with `monthly` is every other month. Counts from the occurrence already scheduled, which is not moved.
+	// Issue every N periods of the frequency: 2 with `monthly` is every other month. Changing it moves `next_occurrence_date` as a new `frequency` does.
 	Interval *int32 `json:"interval,omitempty"`
 	EndDate NullableString `json:"end_date,omitempty"`
 	MaxOccurrences NullableInt32 `json:"max_occurrences,omitempty"`

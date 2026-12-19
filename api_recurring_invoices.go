@@ -816,7 +816,10 @@ ResumeRecurringInvoice Resume Recurring Invoice
 Start a paused schedule issuing again.
 
 Only a `paused` schedule can be resumed; anything else is refused with 409.
-A cancelled schedule cannot be brought back — create a new one.
+A cancelled schedule cannot be brought back — create a new one. Resuming
+clears `status_reason`; if the schedule was paused because its invoice
+could not be made, fix that first (with `update_recurring_invoice`), or the
+next attempt pauses it again.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param recurringId The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.
@@ -939,6 +942,13 @@ Change a recurring schedule.
 
 Only the fields you send are changed. Refused with 409 once the schedule is
 cancelled, which is terminal. Invoices already issued are not revisited.
+
+A new `frequency` or `interval` moves `next_occurrence_date`: it is counted
+from the last invoice issued, on the new rhythm, and never falls before
+today. An `end_date` before the scheduled occurrence, or a
+`max_occurrences` already reached, completes the schedule. A
+`numbering_sequence_id` must name one of your invoice sequences, or it is
+a 404 (unknown) or 422 (another document type).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param recurringId The recurring schedule's `id` (starts `rinv_`), as returned when it was created or listed.

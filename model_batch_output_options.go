@@ -20,6 +20,7 @@ var _ MappedNullable = &BatchOutputOptions{}
 // BatchOutputOptions struct for BatchOutputOptions
 type BatchOutputOptions struct {
 	Format *string `json:"format,omitempty"`
+	// Must be false: combining the PDFs into one file is not supported, and true is refused with 422. Each item is its own PDF in the batch's ZIP.
 	Combine *bool `json:"combine,omitempty"`
 	ArchiveFormat *string `json:"archive_format,omitempty"`
 }

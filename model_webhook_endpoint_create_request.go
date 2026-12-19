@@ -24,7 +24,7 @@ type WebhookEndpointCreateRequest struct {
 	// A public https:// URL. Private and local addresses are refused.
 	Url string `json:"url"`
 	Description NullableString `json:"description,omitempty"`
-	// Event types this endpoint receives, or `*` for all of them. Valid names: `document.created`, `document.finalized`, `document.sent`, `document.paid`, `document.unpaid`, `document.voided`, `document.archived`, `document.restored`, `render.queued`, `render.completed`, `render.failed`, `batch.completed`, `batch.failed`, `delivery.sent`, `delivery.failed`, `recurring_invoice.invoice_generated`. An unknown name is refused with 422. Names from before the current list are accepted and stored as their current form (`invoice.paid` becomes `document.paid`, `document.void` becomes `document.voided`).
+	// Event types this endpoint receives, or `*` for all of them. Valid names: `document.created`, `document.finalized`, `document.sent`, `document.paid`, `document.unpaid`, `document.voided`, `document.archived`, `document.restored`, `render.queued`, `render.completed`, `render.failed`, `batch.completed`, `batch.failed`, `delivery.sent`, `delivery.failed`, `recurring_invoice.invoice_generated`. At least one is required: an empty list, an endpoint that would never receive anything, is refused with 422, as is an unknown name. To stop deliveries for a while, set `is_active` to false. Names from before the current list are accepted and stored as their current form (`invoice.paid` becomes `document.paid`, `document.void` becomes `document.voided`).
 	Events []string `json:"events"`
 }
 

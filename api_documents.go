@@ -1092,7 +1092,8 @@ cannot be recalled.
 All of it happens or none of it does: if the render fails (a Factur-X that
 breaks the e-invoicing rules, say) the document stays as it was. A fresh PDF
 is rendered every time and counts one render against the monthly quota, and
-the email attaches exactly that PDF. Document types with no sent state
+the email attaches exactly that PDF, followed by any files attached to the
+document (more than 20 MB of them is refused with 422). Document types with no sent state
 (credit note, quote, receipt, purchase order, delivery note) are emailed
 but not marked sent; `steps` says what was done and what was skipped.
 
@@ -2145,9 +2146,11 @@ Use it once a document is finalized. To finalize and send in one call, use
 newest render made since the document was finalized, or, when there is
 none (only a draft preview, or no render at all), a fresh one made now,
 which counts one render against the monthly quota. A draft preview is
-never emailed. Send `attach_pdf: false` to email without a PDF. Recipients are
-the `to` addresses you pass, not looked up from the customer. This emails
-a real person and cannot be recalled.
+never emailed. Send `attach_pdf: false` to email without a PDF. Files
+attached to the document (`create_document_attachment`) go with the email
+either way, after the PDF; more than 20 MB of them is refused with 422.
+Recipients are the `to` addresses you pass, not looked up from the
+customer. This emails a real person and cannot be recalled.
 
 Returns 202 with `data`, the delivery in `queued`: the mail goes out in the
 background and is retried on a transient failure. Check the outcome later

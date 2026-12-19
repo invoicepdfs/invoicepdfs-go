@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Bcc** | Pointer to **[]string** | Addresses to copy unseen. | [optional] 
 **Subject** | Pointer to **NullableString** |  | [optional] 
 **Message** | Pointer to **NullableString** |  | [optional] 
-**AttachPdf** | Pointer to **bool** | Attach the document&#39;s most recent render as a PDF. True needs a render to exist already; false sends the email without one. | [optional] [default to true]
+**AttachPdf** | Pointer to **bool** | Attach the document&#39;s final PDF: the newest render since it was finalized, or one made now. false sends the email without it. Files attached to the document go with the email either way. | [optional] [default to true]
 
 ## Methods
 
