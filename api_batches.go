@@ -271,6 +271,13 @@ type ApiDownloadBatchRequest struct {
 	ctx context.Context
 	ApiService *BatchesAPIService
 	batchId string
+	token *string
+}
+
+// The signature from this batch&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally.
+func (r ApiDownloadBatchRequest) Token(token string) ApiDownloadBatchRequest {
+	r.token = &token
+	return r
 }
 
 func (r ApiDownloadBatchRequest) Execute() (*os.File, *http.Response, error) {
@@ -280,10 +287,13 @@ func (r ApiDownloadBatchRequest) Execute() (*os.File, *http.Response, error) {
 /*
 DownloadBatch Download Batch
 
-Every completed render in the batch, as a ZIP.
+Every completed render in the batch, as a ZIP, by signature or by API key.
 
 `409` until the batch is `completed`. Items that failed are simply absent, so
-check `failed_items` rather than counting files.
+check `failed_items` rather than counting files. The signed `download_url`
+on a completed batch reaches this without an API key; as with a render, the
+signature is checked before the batch is looked up, so a forged link cannot
+tell a real batch id from an invented one.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param batchId The batch's `id`, as returned when the batch was submitted.
@@ -319,6 +329,9 @@ func (a *BatchesAPIService) DownloadBatchExecute(r ApiDownloadBatchRequest) (*os
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.token != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "token", r.token, "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -399,7 +412,9 @@ GetBatch Get Batch
 A batch's status and its per-item counts.
 
 The poll surface: `total_items`, `completed_items` and `failed_items` say how
-far it has got without listing every item.
+far it has got without listing every item. Once `completed`, `download_url`
+is a signed link to the ZIP of its PDFs that needs no API key — something to
+hand to a person — valid until `expires_at`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param batchId The batch's `id`, as returned when the batch was submitted.

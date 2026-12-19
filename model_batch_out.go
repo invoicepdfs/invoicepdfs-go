@@ -32,6 +32,8 @@ type BatchOut struct {
 	CreatedAt string `json:"created_at"`
 	UpdatedAt string `json:"updated_at"`
 	CompletedAt NullableString `json:"completed_at,omitempty"`
+	DownloadUrl NullableString `json:"download_url,omitempty"`
+	ExpiresAt NullableString `json:"expires_at,omitempty"`
 }
 
 type _BatchOut BatchOut
@@ -362,6 +364,90 @@ func (o *BatchOut) UnsetCompletedAt() {
 	o.CompletedAt.Unset()
 }
 
+// GetDownloadUrl returns the DownloadUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BatchOut) GetDownloadUrl() string {
+	if o == nil || IsNil(o.DownloadUrl.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.DownloadUrl.Get()
+}
+
+// GetDownloadUrlOk returns a tuple with the DownloadUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BatchOut) GetDownloadUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DownloadUrl.Get(), o.DownloadUrl.IsSet()
+}
+
+// HasDownloadUrl returns a boolean if a field has been set.
+func (o *BatchOut) HasDownloadUrl() bool {
+	if o != nil && o.DownloadUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDownloadUrl gets a reference to the given NullableString and assigns it to the DownloadUrl field.
+func (o *BatchOut) SetDownloadUrl(v string) {
+	o.DownloadUrl.Set(&v)
+}
+// SetDownloadUrlNil sets the value for DownloadUrl to be an explicit nil
+func (o *BatchOut) SetDownloadUrlNil() {
+	o.DownloadUrl.Set(nil)
+}
+
+// UnsetDownloadUrl ensures that no value is present for DownloadUrl, not even an explicit nil
+func (o *BatchOut) UnsetDownloadUrl() {
+	o.DownloadUrl.Unset()
+}
+
+// GetExpiresAt returns the ExpiresAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BatchOut) GetExpiresAt() string {
+	if o == nil || IsNil(o.ExpiresAt.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ExpiresAt.Get()
+}
+
+// GetExpiresAtOk returns a tuple with the ExpiresAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BatchOut) GetExpiresAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExpiresAt.Get(), o.ExpiresAt.IsSet()
+}
+
+// HasExpiresAt returns a boolean if a field has been set.
+func (o *BatchOut) HasExpiresAt() bool {
+	if o != nil && o.ExpiresAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExpiresAt gets a reference to the given NullableString and assigns it to the ExpiresAt field.
+func (o *BatchOut) SetExpiresAt(v string) {
+	o.ExpiresAt.Set(&v)
+}
+// SetExpiresAtNil sets the value for ExpiresAt to be an explicit nil
+func (o *BatchOut) SetExpiresAtNil() {
+	o.ExpiresAt.Set(nil)
+}
+
+// UnsetExpiresAt ensures that no value is present for ExpiresAt, not even an explicit nil
+func (o *BatchOut) UnsetExpiresAt() {
+	o.ExpiresAt.Unset()
+}
+
 func (o BatchOut) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -386,6 +472,12 @@ func (o BatchOut) ToMap() (map[string]interface{}, error) {
 	toSerialize["updated_at"] = o.UpdatedAt
 	if o.CompletedAt.IsSet() {
 		toSerialize["completed_at"] = o.CompletedAt.Get()
+	}
+	if o.DownloadUrl.IsSet() {
+		toSerialize["download_url"] = o.DownloadUrl.Get()
+	}
+	if o.ExpiresAt.IsSet() {
+		toSerialize["expires_at"] = o.ExpiresAt.Get()
 	}
 	return toSerialize, nil
 }

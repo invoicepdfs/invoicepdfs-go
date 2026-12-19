@@ -220,7 +220,7 @@ Name | Type | Description  | Notes
 
 ## ListTaxRates
 
-> TaxRatesListResponse ListTaxRates(ctx).Limit(limit).Cursor(cursor).Execute()
+> TaxRatesListResponse ListTaxRates(ctx).Limit(limit).Cursor(cursor).Search(search).Execute()
 
 List Tax Rates
 
@@ -241,10 +241,11 @@ import (
 func main() {
 	limit := int32(56) // int32 | How many items to return in this page. Fewer come back on the last page. (optional) (default to 50)
 	cursor := "cursor_example" // string | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages. (optional)
+	search := "search_example" // string | Only tax rates whose name or jurisdiction contains this text, ignoring case — `vat` finds `UK VAT 20%`. Omit it to list every rate. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TaxRatesAPI.ListTaxRates(context.Background()).Limit(limit).Cursor(cursor).Execute()
+	resp, r, err := apiClient.TaxRatesAPI.ListTaxRates(context.Background()).Limit(limit).Cursor(cursor).Search(search).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TaxRatesAPI.ListTaxRates``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -267,6 +268,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **limit** | **int32** | How many items to return in this page. Fewer come back on the last page. | [default to 50]
  **cursor** | **string** | Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | 
+ **search** | **string** | Only tax rates whose name or jurisdiction contains this text, ignoring case — &#x60;vat&#x60; finds &#x60;UK VAT 20%&#x60;. Omit it to list every rate. | 
 
 ### Return type
 

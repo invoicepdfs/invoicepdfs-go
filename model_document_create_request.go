@@ -23,8 +23,7 @@ var _ MappedNullable = &DocumentCreateRequest{}
 type DocumentCreateRequest struct {
 	// Which kind of document: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`. Types differ in title, numbering and lifecycle, not in the shape of the data.
 	DocumentType *string `json:"document_type,omitempty"`
-	// The document number as printed, such as `INV-2026-001`. Unique within your account: a number another document already holds is refused with 409.
-	Number string `json:"number"`
+	Number NullableString `json:"number,omitempty"`
 	// The date the document is issued, `YYYY-MM-DD`.
 	IssueDate string `json:"issue_date"`
 	DueDate NullableString `json:"due_date,omitempty"`
@@ -63,11 +62,10 @@ type _DocumentCreateRequest DocumentCreateRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDocumentCreateRequest(number string, issueDate string, currency string, businessProfileId string, customerId string, lineItems []StandardLineItemInput) *DocumentCreateRequest {
+func NewDocumentCreateRequest(issueDate string, currency string, businessProfileId string, customerId string, lineItems []StandardLineItemInput) *DocumentCreateRequest {
 	this := DocumentCreateRequest{}
 	var documentType string = "invoice"
 	this.DocumentType = &documentType
-	this.Number = number
 	this.IssueDate = issueDate
 	this.Currency = currency
 	this.BusinessProfileId = businessProfileId
@@ -118,28 +116,46 @@ func (o *DocumentCreateRequest) SetDocumentType(v string) {
 	o.DocumentType = &v
 }
 
-// GetNumber returns the Number field value
+// GetNumber returns the Number field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *DocumentCreateRequest) GetNumber() string {
-	if o == nil {
+	if o == nil || IsNil(o.Number.Get()) {
 		var ret string
 		return ret
 	}
-
-	return o.Number
+	return *o.Number.Get()
 }
 
-// GetNumberOk returns a tuple with the Number field value
+// GetNumberOk returns a tuple with the Number field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *DocumentCreateRequest) GetNumberOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Number, true
+	return o.Number.Get(), o.Number.IsSet()
 }
 
-// SetNumber sets field value
+// HasNumber returns a boolean if a field has been set.
+func (o *DocumentCreateRequest) HasNumber() bool {
+	if o != nil && o.Number.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNumber gets a reference to the given NullableString and assigns it to the Number field.
 func (o *DocumentCreateRequest) SetNumber(v string) {
-	o.Number = v
+	o.Number.Set(&v)
+}
+// SetNumberNil sets the value for Number to be an explicit nil
+func (o *DocumentCreateRequest) SetNumberNil() {
+	o.Number.Set(nil)
+}
+
+// UnsetNumber ensures that no value is present for Number, not even an explicit nil
+func (o *DocumentCreateRequest) UnsetNumber() {
+	o.Number.Unset()
 }
 
 // GetIssueDate returns the IssueDate field value
@@ -907,7 +923,9 @@ func (o DocumentCreateRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DocumentType) {
 		toSerialize["document_type"] = o.DocumentType
 	}
-	toSerialize["number"] = o.Number
+	if o.Number.IsSet() {
+		toSerialize["number"] = o.Number.Get()
+	}
 	toSerialize["issue_date"] = o.IssueDate
 	if o.DueDate.IsSet() {
 		toSerialize["due_date"] = o.DueDate.Get()
@@ -969,7 +987,6 @@ func (o *DocumentCreateRequest) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"number",
 		"issue_date",
 		"currency",
 		"business_profile_id",

@@ -48,7 +48,8 @@ The endpoint starts active and begins receiving the events you list.
 The response carries the signing secret, and is the only one that ever
 will — store it now. Reading or listing endpoints never returns it, and
 the only way to get another is `rotate_webhook_secret`, which stops this
-one working.
+one working. Through a connector sign-in the endpoint is created but the
+secret is withheld: `secret` is null and `secret_note` says where to get it.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiCreateWebhookEndpointRequest
@@ -903,6 +904,9 @@ Issue a new signing secret and return it.
 This is the only response that contains the secret, so it is also how you
 obtain the first one after creating an endpoint. The previous secret stops
 being accepted immediately: signatures computed with it will not verify.
+
+Refused with 403 for a connector sign-in: it would never be shown the new
+secret, and the old one stops working at once.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param endpointId The webhook endpoint's `id`, as returned when it was created or listed.

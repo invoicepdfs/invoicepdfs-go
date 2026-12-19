@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DocumentType** | Pointer to **string** | Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title, numbering and lifecycle, not in the shape of the data. | [optional] [default to "invoice"]
-**Number** | **string** | The document number as printed, such as &#x60;INV-2026-001&#x60;. Unique within your account: a number another document already holds is refused with 409. | 
+**Number** | Pointer to **NullableString** |  | [optional] 
 **IssueDate** | **string** | The date the document is issued, &#x60;YYYY-MM-DD&#x60;. | 
 **DueDate** | Pointer to **NullableString** |  | [optional] 
 **Currency** | **string** | Three-letter ISO 4217 code, such as &#x60;USD&#x60; or &#x60;EUR&#x60;. Every amount on the document is in this currency. | 
@@ -32,7 +32,7 @@ Name | Type | Description | Notes
 
 ### NewDocumentCreateRequest
 
-`func NewDocumentCreateRequest(number string, issueDate string, currency string, businessProfileId string, customerId string, lineItems []StandardLineItemInput, ) *DocumentCreateRequest`
+`func NewDocumentCreateRequest(issueDate string, currency string, businessProfileId string, customerId string, lineItems []StandardLineItemInput, ) *DocumentCreateRequest`
 
 NewDocumentCreateRequest instantiates a new DocumentCreateRequest object
 This constructor will assign default values to properties that have it defined,
@@ -91,7 +91,22 @@ and a boolean to check if the value has been set.
 
 SetNumber sets Number field to given value.
 
+### HasNumber
 
+`func (o *DocumentCreateRequest) HasNumber() bool`
+
+HasNumber returns a boolean if a field has been set.
+
+### SetNumberNil
+
+`func (o *DocumentCreateRequest) SetNumberNil(b bool)`
+
+ SetNumberNil sets the value for Number to be an explicit nil
+
+### UnsetNumber
+`func (o *DocumentCreateRequest) UnsetNumber()`
+
+UnsetNumber ensures that no value is present for Number, not even an explicit nil
 ### GetIssueDate
 
 `func (o *DocumentCreateRequest) GetIssueDate() string`

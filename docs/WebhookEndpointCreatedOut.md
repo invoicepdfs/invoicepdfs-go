@@ -11,13 +11,15 @@ Name | Type | Description | Notes
 **IsActive** | **bool** |  | 
 **CreatedAt** | **string** |  | 
 **UpdatedAt** | **string** |  | 
-**Secret** | **string** |  | 
+**Secret** | **NullableString** |  | 
+**SecretDelivery** | Pointer to **string** | Where the signing secret is: &#x60;response&#x60; — in &#x60;secret&#x60;, above; &#x60;dashboard&#x60; — withheld from a connector sign-in, and shown by rotating the secret on the dashboard&#39;s Webhooks page; &#x60;api_key&#x60; — withheld, and obtained by rotating it with an API key. | [optional] [default to "response"]
+**SecretNote** | Pointer to **NullableString** |  | [optional] 
 
 ## Methods
 
 ### NewWebhookEndpointCreatedOut
 
-`func NewWebhookEndpointCreatedOut(id string, url string, events []string, isActive bool, createdAt string, updatedAt string, secret string, ) *WebhookEndpointCreatedOut`
+`func NewWebhookEndpointCreatedOut(id string, url string, events []string, isActive bool, createdAt string, updatedAt string, secret NullableString, ) *WebhookEndpointCreatedOut`
 
 NewWebhookEndpointCreatedOut instantiates a new WebhookEndpointCreatedOut object
 This constructor will assign default values to properties that have it defined,
@@ -207,6 +209,76 @@ and a boolean to check if the value has been set.
 SetSecret sets Secret field to given value.
 
 
+### SetSecretNil
+
+`func (o *WebhookEndpointCreatedOut) SetSecretNil(b bool)`
+
+ SetSecretNil sets the value for Secret to be an explicit nil
+
+### UnsetSecret
+`func (o *WebhookEndpointCreatedOut) UnsetSecret()`
+
+UnsetSecret ensures that no value is present for Secret, not even an explicit nil
+### GetSecretDelivery
+
+`func (o *WebhookEndpointCreatedOut) GetSecretDelivery() string`
+
+GetSecretDelivery returns the SecretDelivery field if non-nil, zero value otherwise.
+
+### GetSecretDeliveryOk
+
+`func (o *WebhookEndpointCreatedOut) GetSecretDeliveryOk() (*string, bool)`
+
+GetSecretDeliveryOk returns a tuple with the SecretDelivery field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSecretDelivery
+
+`func (o *WebhookEndpointCreatedOut) SetSecretDelivery(v string)`
+
+SetSecretDelivery sets SecretDelivery field to given value.
+
+### HasSecretDelivery
+
+`func (o *WebhookEndpointCreatedOut) HasSecretDelivery() bool`
+
+HasSecretDelivery returns a boolean if a field has been set.
+
+### GetSecretNote
+
+`func (o *WebhookEndpointCreatedOut) GetSecretNote() string`
+
+GetSecretNote returns the SecretNote field if non-nil, zero value otherwise.
+
+### GetSecretNoteOk
+
+`func (o *WebhookEndpointCreatedOut) GetSecretNoteOk() (*string, bool)`
+
+GetSecretNoteOk returns a tuple with the SecretNote field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSecretNote
+
+`func (o *WebhookEndpointCreatedOut) SetSecretNote(v string)`
+
+SetSecretNote sets SecretNote field to given value.
+
+### HasSecretNote
+
+`func (o *WebhookEndpointCreatedOut) HasSecretNote() bool`
+
+HasSecretNote returns a boolean if a field has been set.
+
+### SetSecretNoteNil
+
+`func (o *WebhookEndpointCreatedOut) SetSecretNoteNil(b bool)`
+
+ SetSecretNoteNil sets the value for SecretNote to be an explicit nil
+
+### UnsetSecretNote
+`func (o *WebhookEndpointCreatedOut) UnsetSecretNote()`
+
+UnsetSecretNote ensures that no value is present for SecretNote, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

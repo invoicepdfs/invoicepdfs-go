@@ -186,7 +186,7 @@ import (
 )
 
 func main() {
-	documentCreateRequest := *openapiclient.NewDocumentCreateRequest("INV-2026-001", time.Now(), "USD", "biz_01ABC", "cus_01XYZ", []openapiclient.StandardLineItemInput{*openapiclient.NewStandardLineItemInput("Web Development", "2")}) // DocumentCreateRequest | 
+	documentCreateRequest := *openapiclient.NewDocumentCreateRequest(time.Now(), "USD", "biz_01ABC", "cus_01XYZ", []openapiclient.StandardLineItemInput{*openapiclient.NewStandardLineItemInput("Web Development", "2")}) // DocumentCreateRequest | 
 	idempotencyKey := "idempotencyKey_example" // string | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
 
 	configuration := openapiclient.NewConfiguration()

@@ -421,6 +421,7 @@ type ApiListCustomersRequest struct {
 	ApiService *CustomersAPIService
 	limit *int32
 	cursor *string
+	search *string
 }
 
 // How many items to return in this page. Fewer come back on the last page.
@@ -435,6 +436,12 @@ func (r ApiListCustomersRequest) Cursor(cursor string) ApiListCustomersRequest {
 	return r
 }
 
+// Only customers whose name, contact name, email or tax id contains this text, ignoring case — &#x60;acme&#x60; finds &#x60;Acme Corp&#x60; and &#x60;billing@acme.com&#x60;. Use it to check whether a customer exists before creating one. Omit it to list every customer.
+func (r ApiListCustomersRequest) Search(search string) ApiListCustomersRequest {
+	r.search = &search
+	return r
+}
+
 func (r ApiListCustomersRequest) Execute() (*CustomersListResponse, *http.Response, error) {
 	return r.ApiService.ListCustomersExecute(r)
 }
@@ -445,8 +452,9 @@ ListCustomers List Customers
 List the people and companies you bill, newest first.
 
 Use it to find a customer's `id` before creating a document or schedule for
-them, or to check whether a customer already exists before creating one. For
-a single customer whose id you know, `get_customer` is cheaper.
+them, or to check whether a customer already exists before creating one —
+pass `search` with their name or email rather than paging through them all.
+For a single customer whose id you know, `get_customer` is cheaper.
 
 Returns `data`, a page of full customer records — the same shape
 `get_customer` returns — and `pagination`; while `pagination.has_more` is
@@ -491,6 +499,9 @@ func (a *CustomersAPIService) ListCustomersExecute(r ApiListCustomersRequest) (*
 	}
 	if r.cursor != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "")
+	}
+	if r.search != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

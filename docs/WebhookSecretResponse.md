@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Data** | **map[string]interface{}** |  | 
+**Data** | [**WebhookSecretOut**](WebhookSecretOut.md) |  | 
 
 ## Methods
 
 ### NewWebhookSecretResponse
 
-`func NewWebhookSecretResponse(data map[string]interface{}, ) *WebhookSecretResponse`
+`func NewWebhookSecretResponse(data WebhookSecretOut, ) *WebhookSecretResponse`
 
 NewWebhookSecretResponse instantiates a new WebhookSecretResponse object
 This constructor will assign default values to properties that have it defined,
@@ -27,20 +27,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetData
 
-`func (o *WebhookSecretResponse) GetData() map[string]interface{}`
+`func (o *WebhookSecretResponse) GetData() WebhookSecretOut`
 
 GetData returns the Data field if non-nil, zero value otherwise.
 
 ### GetDataOk
 
-`func (o *WebhookSecretResponse) GetDataOk() (*map[string]interface{}, bool)`
+`func (o *WebhookSecretResponse) GetDataOk() (*WebhookSecretOut, bool)`
 
 GetDataOk returns a tuple with the Data field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetData
 
-`func (o *WebhookSecretResponse) SetData(v map[string]interface{})`
+`func (o *WebhookSecretResponse) SetData(v WebhookSecretOut)`
 
 SetData sets Data field to given value.
 

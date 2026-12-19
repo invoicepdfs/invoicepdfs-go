@@ -22,6 +22,7 @@ var _ MappedNullable = &NumberingSequenceCreateRequest{}
 // NumberingSequenceCreateRequest struct for NumberingSequenceCreateRequest
 type NumberingSequenceCreateRequest struct {
 	Name string `json:"name"`
+	// The document type this sequence numbers. A document created without a `number` takes its number from the oldest sequence of its type.
 	DocumentType *string `json:"document_type,omitempty"`
 	Prefix *string `json:"prefix,omitempty"`
 	DatePattern *string `json:"date_pattern,omitempty"`

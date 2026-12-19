@@ -28,7 +28,10 @@ type WebhookEndpointCreatedOut struct {
 	IsActive bool `json:"is_active"`
 	CreatedAt string `json:"created_at"`
 	UpdatedAt string `json:"updated_at"`
-	Secret string `json:"secret"`
+	Secret NullableString `json:"secret"`
+	// Where the signing secret is: `response` — in `secret`, above; `dashboard` — withheld from a connector sign-in, and shown by rotating the secret on the dashboard's Webhooks page; `api_key` — withheld, and obtained by rotating it with an API key.
+	SecretDelivery *string `json:"secret_delivery,omitempty"`
+	SecretNote NullableString `json:"secret_note,omitempty"`
 }
 
 type _WebhookEndpointCreatedOut WebhookEndpointCreatedOut
@@ -37,7 +40,7 @@ type _WebhookEndpointCreatedOut WebhookEndpointCreatedOut
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWebhookEndpointCreatedOut(id string, url string, events []string, isActive bool, createdAt string, updatedAt string, secret string) *WebhookEndpointCreatedOut {
+func NewWebhookEndpointCreatedOut(id string, url string, events []string, isActive bool, createdAt string, updatedAt string, secret NullableString) *WebhookEndpointCreatedOut {
 	this := WebhookEndpointCreatedOut{}
 	this.Id = id
 	this.Url = url
@@ -46,6 +49,8 @@ func NewWebhookEndpointCreatedOut(id string, url string, events []string, isActi
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
 	this.Secret = secret
+	var secretDelivery string = "response"
+	this.SecretDelivery = &secretDelivery
 	return &this
 }
 
@@ -54,6 +59,8 @@ func NewWebhookEndpointCreatedOut(id string, url string, events []string, isActi
 // but it doesn't guarantee that properties required by API are set
 func NewWebhookEndpointCreatedOutWithDefaults() *WebhookEndpointCreatedOut {
 	this := WebhookEndpointCreatedOut{}
+	var secretDelivery string = "response"
+	this.SecretDelivery = &secretDelivery
 	return &this
 }
 
@@ -244,27 +251,103 @@ func (o *WebhookEndpointCreatedOut) SetUpdatedAt(v string) {
 }
 
 // GetSecret returns the Secret field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *WebhookEndpointCreatedOut) GetSecret() string {
-	if o == nil {
+	if o == nil || o.Secret.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Secret
+	return *o.Secret.Get()
 }
 
 // GetSecretOk returns a tuple with the Secret field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *WebhookEndpointCreatedOut) GetSecretOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Secret, true
+	return o.Secret.Get(), o.Secret.IsSet()
 }
 
 // SetSecret sets field value
 func (o *WebhookEndpointCreatedOut) SetSecret(v string) {
-	o.Secret = v
+	o.Secret.Set(&v)
+}
+
+// GetSecretDelivery returns the SecretDelivery field value if set, zero value otherwise.
+func (o *WebhookEndpointCreatedOut) GetSecretDelivery() string {
+	if o == nil || IsNil(o.SecretDelivery) {
+		var ret string
+		return ret
+	}
+	return *o.SecretDelivery
+}
+
+// GetSecretDeliveryOk returns a tuple with the SecretDelivery field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebhookEndpointCreatedOut) GetSecretDeliveryOk() (*string, bool) {
+	if o == nil || IsNil(o.SecretDelivery) {
+		return nil, false
+	}
+	return o.SecretDelivery, true
+}
+
+// HasSecretDelivery returns a boolean if a field has been set.
+func (o *WebhookEndpointCreatedOut) HasSecretDelivery() bool {
+	if o != nil && !IsNil(o.SecretDelivery) {
+		return true
+	}
+
+	return false
+}
+
+// SetSecretDelivery gets a reference to the given string and assigns it to the SecretDelivery field.
+func (o *WebhookEndpointCreatedOut) SetSecretDelivery(v string) {
+	o.SecretDelivery = &v
+}
+
+// GetSecretNote returns the SecretNote field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WebhookEndpointCreatedOut) GetSecretNote() string {
+	if o == nil || IsNil(o.SecretNote.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.SecretNote.Get()
+}
+
+// GetSecretNoteOk returns a tuple with the SecretNote field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WebhookEndpointCreatedOut) GetSecretNoteOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SecretNote.Get(), o.SecretNote.IsSet()
+}
+
+// HasSecretNote returns a boolean if a field has been set.
+func (o *WebhookEndpointCreatedOut) HasSecretNote() bool {
+	if o != nil && o.SecretNote.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSecretNote gets a reference to the given NullableString and assigns it to the SecretNote field.
+func (o *WebhookEndpointCreatedOut) SetSecretNote(v string) {
+	o.SecretNote.Set(&v)
+}
+// SetSecretNoteNil sets the value for SecretNote to be an explicit nil
+func (o *WebhookEndpointCreatedOut) SetSecretNoteNil() {
+	o.SecretNote.Set(nil)
+}
+
+// UnsetSecretNote ensures that no value is present for SecretNote, not even an explicit nil
+func (o *WebhookEndpointCreatedOut) UnsetSecretNote() {
+	o.SecretNote.Unset()
 }
 
 func (o WebhookEndpointCreatedOut) MarshalJSON() ([]byte, error) {
@@ -286,7 +369,13 @@ func (o WebhookEndpointCreatedOut) ToMap() (map[string]interface{}, error) {
 	toSerialize["is_active"] = o.IsActive
 	toSerialize["created_at"] = o.CreatedAt
 	toSerialize["updated_at"] = o.UpdatedAt
-	toSerialize["secret"] = o.Secret
+	toSerialize["secret"] = o.Secret.Get()
+	if !IsNil(o.SecretDelivery) {
+		toSerialize["secret_delivery"] = o.SecretDelivery
+	}
+	if o.SecretNote.IsSet() {
+		toSerialize["secret_note"] = o.SecretNote.Get()
+	}
 	return toSerialize, nil
 }
 

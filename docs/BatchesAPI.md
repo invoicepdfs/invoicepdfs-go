@@ -151,7 +151,7 @@ Name | Type | Description  | Notes
 
 ## DownloadBatch
 
-> *os.File DownloadBatch(ctx, batchId).Execute()
+> *os.File DownloadBatch(ctx, batchId).Token(token).Execute()
 
 Download Batch
 
@@ -171,10 +171,11 @@ import (
 
 func main() {
 	batchId := "batchId_example" // string | The batch's `id`, as returned when the batch was submitted.
+	token := "token_example" // string | The signature from this batch's `download_url`. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BatchesAPI.DownloadBatch(context.Background(), batchId).Execute()
+	resp, r, err := apiClient.BatchesAPI.DownloadBatch(context.Background(), batchId).Token(token).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `BatchesAPI.DownloadBatch``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -200,6 +201,7 @@ Other parameters are passed through a pointer to a apiDownloadBatchRequest struc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **token** | **string** | The signature from this batch&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. | 
 
 ### Return type
 

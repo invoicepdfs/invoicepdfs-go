@@ -21,7 +21,7 @@ var _ MappedNullable = &WebhookSecretResponse{}
 
 // WebhookSecretResponse struct for WebhookSecretResponse
 type WebhookSecretResponse struct {
-	Data map[string]interface{} `json:"data"`
+	Data WebhookSecretOut `json:"data"`
 }
 
 type _WebhookSecretResponse WebhookSecretResponse
@@ -30,7 +30,7 @@ type _WebhookSecretResponse WebhookSecretResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWebhookSecretResponse(data map[string]interface{}) *WebhookSecretResponse {
+func NewWebhookSecretResponse(data WebhookSecretOut) *WebhookSecretResponse {
 	this := WebhookSecretResponse{}
 	this.Data = data
 	return &this
@@ -45,9 +45,9 @@ func NewWebhookSecretResponseWithDefaults() *WebhookSecretResponse {
 }
 
 // GetData returns the Data field value
-func (o *WebhookSecretResponse) GetData() map[string]interface{} {
+func (o *WebhookSecretResponse) GetData() WebhookSecretOut {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret WebhookSecretOut
 		return ret
 	}
 
@@ -56,15 +56,15 @@ func (o *WebhookSecretResponse) GetData() map[string]interface{} {
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *WebhookSecretResponse) GetDataOk() (map[string]interface{}, bool) {
+func (o *WebhookSecretResponse) GetDataOk() (*WebhookSecretOut, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Data, true
+	return &o.Data, true
 }
 
 // SetData sets field value
-func (o *WebhookSecretResponse) SetData(v map[string]interface{}) {
+func (o *WebhookSecretResponse) SetData(v WebhookSecretOut) {
 	o.Data = v
 }
 

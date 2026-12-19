@@ -378,6 +378,7 @@ type ApiListTaxRatesRequest struct {
 	ApiService *TaxRatesAPIService
 	limit *int32
 	cursor *string
+	search *string
 }
 
 // How many items to return in this page. Fewer come back on the last page.
@@ -389,6 +390,12 @@ func (r ApiListTaxRatesRequest) Limit(limit int32) ApiListTaxRatesRequest {
 // Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages.
 func (r ApiListTaxRatesRequest) Cursor(cursor string) ApiListTaxRatesRequest {
 	r.cursor = &cursor
+	return r
+}
+
+// Only tax rates whose name or jurisdiction contains this text, ignoring case — &#x60;vat&#x60; finds &#x60;UK VAT 20%&#x60;. Omit it to list every rate.
+func (r ApiListTaxRatesRequest) Search(search string) ApiListTaxRatesRequest {
+	r.search = &search
 	return r
 }
 
@@ -443,6 +450,9 @@ func (a *TaxRatesAPIService) ListTaxRatesExecute(r ApiListTaxRatesRequest) (*Tax
 	}
 	if r.cursor != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "")
+	}
+	if r.search != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

@@ -410,6 +410,7 @@ type ApiListBusinessProfilesRequest struct {
 	ApiService *BusinessProfilesAPIService
 	limit *int32
 	cursor *string
+	search *string
 }
 
 // How many items to return in this page. Fewer come back on the last page.
@@ -424,6 +425,12 @@ func (r ApiListBusinessProfilesRequest) Cursor(cursor string) ApiListBusinessPro
 	return r
 }
 
+// Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile.
+func (r ApiListBusinessProfilesRequest) Search(search string) ApiListBusinessProfilesRequest {
+	r.search = &search
+	return r
+}
+
 func (r ApiListBusinessProfilesRequest) Execute() (*BusinessProfilesListResponse, *http.Response, error) {
 	return r.ApiService.ListBusinessProfilesExecute(r)
 }
@@ -435,9 +442,9 @@ List the identities you issue documents as — the seller side — newest first.
 
 Use it to find the `business_profile_id` that creating a document or a
 recurring schedule needs; create one with `create_business_profile` if the
-list is empty. One profile per entity you bill from: two trading names or two
-tax registrations need two. How documents look is a branding profile, not
-this.
+list is empty, and `search` by name to find a particular one. One profile
+per entity you bill from: two trading names or two tax registrations need
+two. How documents look is a branding profile, not this.
 
 Returns `data`, a page of full profiles (legal name, tax id, address, bank
 account, electronic address), and `pagination`; while `pagination.has_more`
@@ -482,6 +489,9 @@ func (a *BusinessProfilesAPIService) ListBusinessProfilesExecute(r ApiListBusine
 	}
 	if r.cursor != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "")
+	}
+	if r.search != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
