@@ -19,6 +19,7 @@ var _ MappedNullable = &TemplatePatchRequest{}
 
 // TemplatePatchRequest struct for TemplatePatchRequest
 type TemplatePatchRequest struct {
+	// A name for the template, shown when templates are listed; it is not printed on documents.
 	Name *string `json:"name,omitempty"`
 	Description NullableString `json:"description,omitempty"`
 	Config *TemplateConfig `json:"config,omitempty"`

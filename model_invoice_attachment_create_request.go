@@ -21,6 +21,7 @@ var _ MappedNullable = &InvoiceAttachmentCreateRequest{}
 
 // InvoiceAttachmentCreateRequest struct for InvoiceAttachmentCreateRequest
 type InvoiceAttachmentCreateRequest struct {
+	// The `id` of a file already uploaded to this account (starts `fil_`). The attachment is a record kept with the document; the file is not added to its PDF or to emails.
 	FileId string `json:"file_id"`
 	Label NullableString `json:"label,omitempty"`
 }

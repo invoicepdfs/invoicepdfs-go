@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | **string** |  | 
-**Rate** | **string** |  | 
-**Inclusive** | Pointer to **bool** |  | [optional] [default to false]
+**Name** | **string** | The tax name a document line takes from this rate unless the line gives its own, such as &#x60;UK VAT 20%&#x60;. | 
+**Rate** | **string** | The rate as a percent in a decimal string: &#x60;20&#x60; is 20% and &#x60;8.375&#x60; is 8.375%, never &#x60;0.2&#x60;. A line that states its own rate uses that instead. | 
+**Inclusive** | Pointer to **bool** | Whether the rate is already inside the unit price (true) or added on top of it (false). A line that states its own rate decides this itself. | [optional] [default to false]
 **Jurisdiction** | Pointer to **NullableString** |  | [optional] 
 **Category** | Pointer to [**NullableTaxCategory**](TaxCategory.md) |  | [optional] 
 

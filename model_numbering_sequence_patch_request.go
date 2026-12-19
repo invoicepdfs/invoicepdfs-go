@@ -19,11 +19,17 @@ var _ MappedNullable = &NumberingSequencePatchRequest{}
 
 // NumberingSequencePatchRequest struct for NumberingSequencePatchRequest
 type NumberingSequencePatchRequest struct {
+	// A label for the sequence, shown when sequences are listed; it is not part of the numbers.
 	Name *string `json:"name,omitempty"`
+	// Text at the start of every number, before the date part and counter, such as `INV-`.
 	Prefix *string `json:"prefix,omitempty"`
+	// Text between the prefix and the counter, in which `{YYYY}`, `{YY}` and `{MM}` (braces optional) become the UTC year or month the number is issued in; empty for no date part.
 	DatePattern *string `json:"date_pattern,omitempty"`
+	// The counter's minimum number of digits, padded with leading zeros: 5 prints 13 as `00013`.
 	Padding *int32 `json:"padding,omitempty"`
+	// The counter the next number uses; moving it backwards can reissue a number already used. A `yearly` or `monthly` sequence that has not yet issued a number in the current period still restarts at 1 when it does.
 	NextNumber *int32 `json:"next_number,omitempty"`
+	// When the counter restarts at 1: `never`, `yearly` at the first number of each UTC calendar year, or `monthly` at the first number of each UTC month.
 	Reset *string `json:"reset,omitempty"`
 }
 

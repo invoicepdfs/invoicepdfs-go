@@ -21,8 +21,11 @@ var _ MappedNullable = &TaxRateCreateRequest{}
 
 // TaxRateCreateRequest struct for TaxRateCreateRequest
 type TaxRateCreateRequest struct {
+	// The tax name a document line takes from this rate unless the line gives its own, such as `UK VAT 20%`.
 	Name string `json:"name"`
+	// The rate as a percent in a decimal string: `20` is 20% and `8.375` is 8.375%, never `0.2`. A line that states its own rate uses that instead.
 	Rate string `json:"rate"`
+	// Whether the rate is already inside the unit price (true) or added on top of it (false). A line that states its own rate decides this itself.
 	Inclusive *bool `json:"inclusive,omitempty"`
 	Jurisdiction NullableString `json:"jurisdiction,omitempty"`
 	Category NullableTaxCategory `json:"category,omitempty"`

@@ -19,10 +19,14 @@ var _ MappedNullable = &TaxRatePatchRequest{}
 
 // TaxRatePatchRequest struct for TaxRatePatchRequest
 type TaxRatePatchRequest struct {
+	// The tax name a document line takes from this rate unless the line gives its own, such as `UK VAT 20%`.
 	Name *string `json:"name,omitempty"`
+	// The rate as a percent in a decimal string: `20` is 20% and `8.375` is 8.375%, never `0.2`. A line that states its own rate uses that instead.
 	Rate *string `json:"rate,omitempty"`
+	// Whether the rate is already inside the unit price (true) or added on top of it (false). A line that states its own rate decides this itself.
 	Inclusive *bool `json:"inclusive,omitempty"`
 	Jurisdiction NullableString `json:"jurisdiction,omitempty"`
+	// false retires the rate: a document line that references it is then refused with 409. Documents already stored are unaffected.
 	IsActive *bool `json:"is_active,omitempty"`
 	Category NullableTaxCategory `json:"category,omitempty"`
 }

@@ -168,7 +168,8 @@ every issued invoice copies. The schedule starts `active`: the first
 invoice is issued on `start_date` and then every `interval` periods of
 `frequency`, until `end_date` or `max_occurrences`. With `auto_finalize`
 each one is finalized as it is issued; otherwise it waits as a `draft`.
-Pause, resume or cancel it with `recurring_transition`.
+Pause, resume or cancel it with `pause_recurring_invoice`,
+`resume_recurring_invoice` or `cancel_recurring_invoice`.
 
 Returns `data`, the schedule with its `id` (starts `rinv_`) and
 `next_occurrence_date`. The invoices it issues are ordinary documents; read

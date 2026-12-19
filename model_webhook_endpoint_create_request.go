@@ -24,6 +24,7 @@ type WebhookEndpointCreateRequest struct {
 	// A public https:// URL. Private and local addresses are refused.
 	Url string `json:"url"`
 	Description NullableString `json:"description,omitempty"`
+	// Event types to deliver here, each matched exactly against an event's `type`, or `*` for every event. Names are not checked; the types sent are `document.created`, `document.finalize`, `document.sent`, `document.paid`, `document.unpaid`, `document.void`, `document.archive`, `document.restore`, `render.queued`, `render.completed`, `render.failed`, `delivery.sent`, `delivery.failed`, `batch.completed`, `batch.failed` and `recurring_invoice.invoice_generated`.
 	Events []string `json:"events"`
 }
 

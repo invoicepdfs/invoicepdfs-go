@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **string** |  | [optional] [default to "default"]
+**Name** | Pointer to **string** | A label to tell keys apart in lists, up to 128 characters; it grants nothing. Defaults to &#x60;default&#x60;. | [optional] [default to "default"]
 
 ## Methods
 

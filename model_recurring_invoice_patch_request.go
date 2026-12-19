@@ -19,11 +19,14 @@ var _ MappedNullable = &RecurringInvoicePatchRequest{}
 
 // RecurringInvoicePatchRequest struct for RecurringInvoicePatchRequest
 type RecurringInvoicePatchRequest struct {
+	// How often an invoice is issued: `daily`, `weekly`, `monthly`, `quarterly` or `yearly`. The occurrence already scheduled is not moved; the new rhythm counts from it.
 	Frequency *string `json:"frequency,omitempty"`
+	// Issue every N periods of the frequency: 2 with `monthly` is every other month. Counts from the occurrence already scheduled, which is not moved.
 	Interval *int32 `json:"interval,omitempty"`
 	EndDate NullableString `json:"end_date,omitempty"`
 	MaxOccurrences NullableInt32 `json:"max_occurrences,omitempty"`
 	NumberingSequenceId NullableString `json:"numbering_sequence_id,omitempty"`
+	// true creates each generated invoice as `finalized` rather than `draft`. Nothing is emailed either way.
 	AutoFinalize *bool `json:"auto_finalize,omitempty"`
 	InvoiceTemplate *InvoiceDraftRequest `json:"invoice_template,omitempty"`
 }

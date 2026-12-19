@@ -21,6 +21,7 @@ var _ MappedNullable = &ApiKeyPatchRequest{}
 
 // ApiKeyPatchRequest struct for ApiKeyPatchRequest
 type ApiKeyPatchRequest struct {
+	// The key's new label, up to 128 characters. The key itself is unchanged and keeps working.
 	Name string `json:"name"`
 }
 

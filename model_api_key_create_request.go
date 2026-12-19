@@ -19,6 +19,7 @@ var _ MappedNullable = &ApiKeyCreateRequest{}
 
 // ApiKeyCreateRequest struct for ApiKeyCreateRequest
 type ApiKeyCreateRequest struct {
+	// A label to tell keys apart in lists, up to 128 characters; it grants nothing. Defaults to `default`.
 	Name *string `json:"name,omitempty"`
 }
 

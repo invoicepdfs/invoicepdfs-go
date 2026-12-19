@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Frequency** | Pointer to **string** |  | [optional] 
-**Interval** | Pointer to **int32** |  | [optional] 
+**Frequency** | Pointer to **string** | How often an invoice is issued: &#x60;daily&#x60;, &#x60;weekly&#x60;, &#x60;monthly&#x60;, &#x60;quarterly&#x60; or &#x60;yearly&#x60;. The occurrence already scheduled is not moved; the new rhythm counts from it. | [optional] 
+**Interval** | Pointer to **int32** | Issue every N periods of the frequency: 2 with &#x60;monthly&#x60; is every other month. Counts from the occurrence already scheduled, which is not moved. | [optional] 
 **EndDate** | Pointer to **NullableString** |  | [optional] 
 **MaxOccurrences** | Pointer to **NullableInt32** |  | [optional] 
 **NumberingSequenceId** | Pointer to **NullableString** |  | [optional] 
-**AutoFinalize** | Pointer to **bool** |  | [optional] 
+**AutoFinalize** | Pointer to **bool** | true creates each generated invoice as &#x60;finalized&#x60; rather than &#x60;draft&#x60;. Nothing is emailed either way. | [optional] 
 **InvoiceTemplate** | Pointer to [**InvoiceDraftRequest**](InvoiceDraftRequest.md) |  | [optional] 
 
 ## Methods

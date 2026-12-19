@@ -19,9 +19,12 @@ var _ MappedNullable = &WebhookEndpointPatchRequest{}
 
 // WebhookEndpointPatchRequest struct for WebhookEndpointPatchRequest
 type WebhookEndpointPatchRequest struct {
+	// A public https:// URL to deliver to. Private and local addresses are refused.
 	Url *string `json:"url,omitempty"`
 	Description NullableString `json:"description,omitempty"`
+	// Event types to deliver here, each matched exactly against an event's `type`, or `*` for every event. Names are not checked; the types sent are `document.created`, `document.finalize`, `document.sent`, `document.paid`, `document.unpaid`, `document.void`, `document.archive`, `document.restore`, `render.queued`, `render.completed`, `render.failed`, `delivery.sent`, `delivery.failed`, `batch.completed`, `batch.failed` and `recurring_invoice.invoice_generated`. Replaces the stored list whole.
 	Events []string `json:"events,omitempty"`
+	// false stops new events being delivered here while keeping the endpoint and its history; true resumes.
 	IsActive *bool `json:"is_active,omitempty"`
 }
 

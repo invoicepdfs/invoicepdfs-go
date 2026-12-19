@@ -22,7 +22,9 @@ var _ MappedNullable = &PaymentCreateRequest{}
 
 // PaymentCreateRequest struct for PaymentCreateRequest
 type PaymentCreateRequest struct {
+	// The amount received, as a decimal string in major units such as `53.10`. Its currency is always the invoice's, so none is sent.
 	Amount string `json:"amount"`
+	// When the payment was received, as an ISO 8601 date-time. Send it in UTC: a UTC offset is dropped rather than converted.
 	PaidAt time.Time `json:"paid_at"`
 	Method NullableString `json:"method,omitempty"`
 	Reference NullableString `json:"reference,omitempty"`

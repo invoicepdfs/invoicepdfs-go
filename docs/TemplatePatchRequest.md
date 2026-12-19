@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **string** |  | [optional] 
+**Name** | Pointer to **string** | A name for the template, shown when templates are listed; it is not printed on documents. | [optional] 
 **Description** | Pointer to **NullableString** |  | [optional] 
 **Config** | Pointer to [**TemplateConfig**](TemplateConfig.md) |  | [optional] 
 

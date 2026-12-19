@@ -21,13 +21,19 @@ var _ MappedNullable = &NumberingSequenceCreateRequest{}
 
 // NumberingSequenceCreateRequest struct for NumberingSequenceCreateRequest
 type NumberingSequenceCreateRequest struct {
+	// A label for the sequence, shown when sequences are listed; it is not part of the numbers.
 	Name string `json:"name"`
 	// The document type this sequence numbers. A document created without a `number` takes its number from the oldest sequence of its type.
 	DocumentType *string `json:"document_type,omitempty"`
+	// Text at the start of every number, before the date part and counter, such as `INV-`.
 	Prefix *string `json:"prefix,omitempty"`
+	// Text between the prefix and the counter, in which `{YYYY}`, `{YY}` and `{MM}` (braces optional) become the UTC year or month the number is issued in; empty for no date part.
 	DatePattern *string `json:"date_pattern,omitempty"`
+	// The counter's minimum number of digits, padded with leading zeros: 5 prints 13 as `00013`.
 	Padding *int32 `json:"padding,omitempty"`
+	// The counter the next number uses. A `yearly` or `monthly` sequence restarts at 1 at its first number in each new period, and that includes its very first number, so a start other than 1 holds only with `reset` set to `never`.
 	NextNumber *int32 `json:"next_number,omitempty"`
+	// When the counter restarts at 1: `never`, `yearly` at the first number of each UTC calendar year, or `monthly` at the first number of each UTC month.
 	Reset *string `json:"reset,omitempty"`
 }
 
