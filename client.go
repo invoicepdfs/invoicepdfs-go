@@ -77,8 +77,6 @@ type APIClient struct {
 
 	HealthAPI *HealthAPIService
 
-	ImportsAPI *ImportsAPIService
-
 	JobsAPI *JobsAPIService
 
 	LogsAPI *LogsAPIService
@@ -136,7 +134,6 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.DocumentsAPI = (*DocumentsAPIService)(&c.common)
 	c.FilesAPI = (*FilesAPIService)(&c.common)
 	c.HealthAPI = (*HealthAPIService)(&c.common)
-	c.ImportsAPI = (*ImportsAPIService)(&c.common)
 	c.JobsAPI = (*JobsAPIService)(&c.common)
 	c.LogsAPI = (*LogsAPIService)(&c.common)
 	c.NumberingSequencesAPI = (*NumberingSequencesAPIService)(&c.common)

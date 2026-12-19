@@ -15,7 +15,6 @@ api_document_attachments.go
 api_documents.go
 api_files.go
 api_health.go
-api_imports.go
 api_jobs.go
 api_logs.go
 api_numbering_sequences.go
@@ -169,11 +168,6 @@ docs/FileResponse.md
 docs/FilesAPI.md
 docs/HealthAPI.md
 docs/HealthResponse.md
-docs/ImportCreateRequest.md
-docs/ImportOut.md
-docs/ImportResponse.md
-docs/ImportStatus.md
-docs/ImportsAPI.md
 docs/InvoiceAttachmentCreateRequest.md
 docs/InvoiceAttachmentOut.md
 docs/InvoiceAttachmentResponse.md
@@ -419,10 +413,6 @@ model_electronic_address.go
 model_file_out.go
 model_file_response.go
 model_health_response.go
-model_import_create_request.go
-model_import_out.go
-model_import_response.go
-model_import_status.go
 model_invoice_attachment_create_request.go
 model_invoice_attachment_out.go
 model_invoice_attachment_response.go
@@ -543,7 +533,6 @@ test/api_document_attachments_test.go
 test/api_documents_test.go
 test/api_files_test.go
 test/api_health_test.go
-test/api_imports_test.go
 test/api_jobs_test.go
 test/api_logs_test.go
 test/api_numbering_sequences_test.go
