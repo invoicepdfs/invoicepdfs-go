@@ -29,7 +29,6 @@ api_template_versions.go
 api_templates.go
 api_usage.go
 api_webhooks.go
-api_workspaces.go
 client.go
 configuration.go
 docs/ApiErrorResponse.md
@@ -293,16 +292,6 @@ docs/WebhookEndpointsListResponse.md
 docs/WebhookSecretOut.md
 docs/WebhookSecretResponse.md
 docs/WebhooksAPI.md
-docs/WorkspaceCreateRequest.md
-docs/WorkspaceMemberCreateRequest.md
-docs/WorkspaceMemberOut.md
-docs/WorkspaceMemberPatchRequest.md
-docs/WorkspaceMembersListResponse.md
-docs/WorkspaceOut.md
-docs/WorkspacePatchRequest.md
-docs/WorkspaceResponse.md
-docs/WorkspacesAPI.md
-docs/WorkspacesListResponse.md
 git_push.sh
 go.mod
 go.sum
@@ -539,15 +528,6 @@ model_webhook_endpoint_response.go
 model_webhook_endpoints_list_response.go
 model_webhook_secret_out.go
 model_webhook_secret_response.go
-model_workspace_create_request.go
-model_workspace_member_create_request.go
-model_workspace_member_out.go
-model_workspace_member_patch_request.go
-model_workspace_members_list_response.go
-model_workspace_out.go
-model_workspace_patch_request.go
-model_workspace_response.go
-model_workspaces_list_response.go
 response.go
 test/api_api_keys_test.go
 test/api_audit_log_test.go
@@ -577,5 +557,4 @@ test/api_template_versions_test.go
 test/api_templates_test.go
 test/api_usage_test.go
 test/api_webhooks_test.go
-test/api_workspaces_test.go
 utils.go

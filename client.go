@@ -104,8 +104,6 @@ type APIClient struct {
 	UsageAPI *UsageAPIService
 
 	WebhooksAPI *WebhooksAPIService
-
-	WorkspacesAPI *WorkspacesAPIService
 }
 
 type service struct {
@@ -152,7 +150,6 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.TemplatesAPI = (*TemplatesAPIService)(&c.common)
 	c.UsageAPI = (*UsageAPIService)(&c.common)
 	c.WebhooksAPI = (*WebhooksAPIService)(&c.common)
-	c.WorkspacesAPI = (*WorkspacesAPIService)(&c.common)
 
 	return c
 }
