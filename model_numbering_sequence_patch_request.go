@@ -27,9 +27,9 @@ type NumberingSequencePatchRequest struct {
 	DatePattern *string `json:"date_pattern,omitempty"`
 	// The counter's minimum number of digits, padded with leading zeros: 5 prints 13 as `00013`.
 	Padding *int32 `json:"padding,omitempty"`
-	// The counter the next number uses; moving it backwards can reissue a number already used. A `yearly` or `monthly` sequence that has not yet issued a number in the current period still restarts at 1 when it does.
+	// The counter value the next number is built from. The first number a sequence issues uses it as given, whatever `reset` is, so a sequence can continue another system's numbering (`1001`). Moving it backwards can reissue a number already used.
 	NextNumber *int32 `json:"next_number,omitempty"`
-	// When the counter restarts at 1: `never`, `yearly` at the first number of each UTC calendar year, or `monthly` at the first number of each UTC month.
+	// When the counter returns to 1: `never`, `yearly` or `monthly`. A reset happens on the first number of a new year or month after a number was issued in an earlier one; it never overrides the `next_number` a sequence starts from.
 	Reset *string `json:"reset,omitempty"`
 }
 
