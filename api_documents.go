@@ -1050,6 +1050,166 @@ func (a *DocumentsAPIService) GetDocumentExecute(r ApiGetDocumentRequest) (*Docu
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiIssueDocumentRequest struct {
+	ctx context.Context
+	ApiService *DocumentsAPIService
+	documentId string
+	documentIssueRequest *DocumentIssueRequest
+	idempotencyKey *string
+}
+
+func (r ApiIssueDocumentRequest) DocumentIssueRequest(documentIssueRequest DocumentIssueRequest) ApiIssueDocumentRequest {
+	r.documentIssueRequest = &documentIssueRequest
+	return r
+}
+
+// Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
+func (r ApiIssueDocumentRequest) IdempotencyKey(idempotencyKey string) ApiIssueDocumentRequest {
+	r.idempotencyKey = &idempotencyKey
+	return r
+}
+
+func (r ApiIssueDocumentRequest) Execute() (*DocumentIssueResponse, *http.Response, error) {
+	return r.ApiService.IssueDocumentExecute(r)
+}
+
+/*
+IssueDocument Issue Document
+
+Finalize, render and email a document in one call, and mark it sent.
+
+The one-step way to issue an invoice; the separate steps are
+`finalize_document`, `create_document_render`, `send_document` and
+`mark_sent`. Takes a `draft` or `finalized` document. `email` is
+required: pass the recipients (`to`, optional `cc`, `bcc`, `subject`,
+`message`) to email it, or `null` to finalize and render only. Recipients
+are not looked up from the customer. Emailing reaches a real person and
+cannot be recalled.
+
+All of it happens or none of it does: if the render fails (a Factur-X that
+breaks the e-invoicing rules, say) the document stays as it was. A fresh PDF
+is rendered every time and counts one render against the monthly quota, and
+the email attaches exactly that PDF. Document types with no sent state
+(credit note, quote, receipt, purchase order, delivery note) are emailed
+but not marked sent; `steps` says what was done and what was skipped.
+
+Refused with 409 for a document already sent (use `send_document` to email
+it again), already emailed, paid, void or archived, one whose number is a
+copy's placeholder (`-COPY`), or one another request is issuing right now.
+Send an `Idempotency-Key` to retry safely: the same key replays the first
+answer rather than emailing twice.
+
+Returns `data`: the `document` as it now stands, the `render` with its
+signed `download_url`, the queued `delivery` (or null), `emailed`, the
+`payee` the PDF tells the customer to pay, and `steps`. Read `payee` and
+the recipients back to whoever asked for this before relying on it.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param documentId The document's `id`, as returned when it was created or listed.
+ @return ApiIssueDocumentRequest
+*/
+func (a *DocumentsAPIService) IssueDocument(ctx context.Context, documentId string) ApiIssueDocumentRequest {
+	return ApiIssueDocumentRequest{
+		ApiService: a,
+		ctx: ctx,
+		documentId: documentId,
+	}
+}
+
+// Execute executes the request
+//  @return DocumentIssueResponse
+func (a *DocumentsAPIService) IssueDocumentExecute(r ApiIssueDocumentRequest) (*DocumentIssueResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *DocumentIssueResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DocumentsAPIService.IssueDocument")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v1/documents/{document_id}/issue"
+	localVarPath = strings.Replace(localVarPath, "{"+"document_id"+"}", url.PathEscape(parameterValueToString(r.documentId, "documentId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.documentIssueRequest == nil {
+		return localVarReturnValue, nil, reportError("documentIssueRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.idempotencyKey != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Idempotency-Key", r.idempotencyKey, "")
+	}
+	// body params
+	localVarPostBody = r.documentIssueRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v ApiErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiListDocumentDeliveriesRequest struct {
 	ctx context.Context
 	ApiService *DocumentsAPIService
@@ -1978,11 +2138,13 @@ Email a finalized document to its recipients, with its PDF attached.
 
 Use it once a document is finalized and rendered: the sequence is create,
 finalize (`finalize_document`), render (`create_document_render`), send.
-A `draft` is refused with 409. With `attach_pdf` true (the default) the most
-recent render is attached, and with no render yet the call is refused with
-409 `No render exists for this document`; send `attach_pdf: false` to email
-without one. Recipients are the `to` addresses you pass, not looked up from
-the customer. This emails a real person and cannot be recalled.
+To do all of that in one call, use `issue_document`. A `draft`, `void` or
+`archived` document is refused with 409. With `attach_pdf` true (the default)
+the most recent render at the time of this call is attached, and with no
+render yet the call is refused with 409 `No render exists for this
+document`; send `attach_pdf: false` to email without one. Recipients are
+the `to` addresses you pass, not looked up from the customer. This emails
+a real person and cannot be recalled.
 
 Returns 202 with `data`, the delivery in `queued`: the mail goes out in the
 background and is retried on a transient failure. Check the outcome later

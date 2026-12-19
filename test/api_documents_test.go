@@ -130,6 +130,20 @@ func Test_invoicepdfs_DocumentsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test DocumentsAPIService IssueDocument", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var documentId string
+
+		resp, httpRes, err := apiClient.DocumentsAPI.IssueDocument(context.Background(), documentId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test DocumentsAPIService ListDocumentDeliveries", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

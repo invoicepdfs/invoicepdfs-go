@@ -125,6 +125,7 @@ docs/CustomersAPI.md
 docs/CustomersListResponse.md
 docs/DeliveriesAPI.md
 docs/DeliveriesListResponse.md
+docs/DeliveryEmail.md
 docs/DeliveryOut.md
 docs/DeliveryResponse.md
 docs/DeliverySendRequest.md
@@ -139,6 +140,11 @@ docs/DocumentCreateRequest.md
 docs/DocumentCustomFieldInput.md
 docs/DocumentDiscountInput.md
 docs/DocumentInvoiceDataInput.md
+docs/DocumentIssueOut.md
+docs/DocumentIssuePayee.md
+docs/DocumentIssueRequest.md
+docs/DocumentIssueResponse.md
+docs/DocumentIssueStep.md
 docs/DocumentLineItemInput.md
 docs/DocumentLineItemTaxInput.md
 docs/DocumentOut.md
@@ -382,6 +388,7 @@ model_customer_patch.go
 model_customer_response.go
 model_customers_list_response.go
 model_deliveries_list_response.go
+model_delivery_email.go
 model_delivery_out.go
 model_delivery_response.go
 model_delivery_send_request.go
@@ -395,6 +402,11 @@ model_document_create_request.go
 model_document_custom_field_input.go
 model_document_discount_input.go
 model_document_invoice_data_input.go
+model_document_issue_out.go
+model_document_issue_payee.go
+model_document_issue_request.go
+model_document_issue_response.go
+model_document_issue_step.go
 model_document_line_item_input.go
 model_document_line_item_tax_input.go
 model_document_out.go

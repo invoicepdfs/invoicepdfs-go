@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**DuplicateDocument**](DocumentsAPI.md#DuplicateDocument) | **Post** /api/v1/documents/{document_id}/duplicate | Duplicate Document
 [**FinalizeDocument**](DocumentsAPI.md#FinalizeDocument) | **Post** /api/v1/documents/{document_id}/finalize | Finalize Document
 [**GetDocument**](DocumentsAPI.md#GetDocument) | **Get** /api/v1/documents/{document_id} | Get Document
+[**IssueDocument**](DocumentsAPI.md#IssueDocument) | **Post** /api/v1/documents/{document_id}/issue | Issue Document
 [**ListDocumentDeliveries**](DocumentsAPI.md#ListDocumentDeliveries) | **Get** /api/v1/documents/{document_id}/deliveries | List Document Deliveries
 [**ListDocuments**](DocumentsAPI.md#ListDocuments) | **Get** /api/v1/documents | List Documents
 [**MarkPaid**](DocumentsAPI.md#MarkPaid) | **Post** /api/v1/documents/{document_id}/mark-paid | Mark Paid
@@ -579,6 +580,80 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## IssueDocument
+
+> DocumentIssueResponse IssueDocument(ctx, documentId).DocumentIssueRequest(documentIssueRequest).IdempotencyKey(idempotencyKey).Execute()
+
+Issue Document
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/invoicepdfs/invoicepdfs-go"
+)
+
+func main() {
+	documentId := "documentId_example" // string | The document's `id`, as returned when it was created or listed.
+	documentIssueRequest := *openapiclient.NewDocumentIssueRequest("TODO") // DocumentIssueRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DocumentsAPI.IssueDocument(context.Background(), documentId).DocumentIssueRequest(documentIssueRequest).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DocumentsAPI.IssueDocument``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `IssueDocument`: DocumentIssueResponse
+	fmt.Fprintf(os.Stdout, "Response from `DocumentsAPI.IssueDocument`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**documentId** | **string** | The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiIssueDocumentRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **documentIssueRequest** | [**DocumentIssueRequest**](DocumentIssueRequest.md) |  | 
+ **idempotencyKey** | **string** | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | 
+
+### Return type
+
+[**DocumentIssueResponse**](DocumentIssueResponse.md)
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
