@@ -32,6 +32,7 @@ type DeliveryOut struct {
 	Status DeliveryStatus `json:"status"`
 	CreatedAt string `json:"created_at"`
 	SentAt NullableString `json:"sent_at,omitempty"`
+	ErrorMessage NullableString `json:"error_message,omitempty"`
 }
 
 type _DeliveryOut DeliveryOut
@@ -362,6 +363,48 @@ func (o *DeliveryOut) UnsetSentAt() {
 	o.SentAt.Unset()
 }
 
+// GetErrorMessage returns the ErrorMessage field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DeliveryOut) GetErrorMessage() string {
+	if o == nil || IsNil(o.ErrorMessage.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ErrorMessage.Get()
+}
+
+// GetErrorMessageOk returns a tuple with the ErrorMessage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DeliveryOut) GetErrorMessageOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ErrorMessage.Get(), o.ErrorMessage.IsSet()
+}
+
+// HasErrorMessage returns a boolean if a field has been set.
+func (o *DeliveryOut) HasErrorMessage() bool {
+	if o != nil && o.ErrorMessage.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetErrorMessage gets a reference to the given NullableString and assigns it to the ErrorMessage field.
+func (o *DeliveryOut) SetErrorMessage(v string) {
+	o.ErrorMessage.Set(&v)
+}
+// SetErrorMessageNil sets the value for ErrorMessage to be an explicit nil
+func (o *DeliveryOut) SetErrorMessageNil() {
+	o.ErrorMessage.Set(nil)
+}
+
+// UnsetErrorMessage ensures that no value is present for ErrorMessage, not even an explicit nil
+func (o *DeliveryOut) UnsetErrorMessage() {
+	o.ErrorMessage.Unset()
+}
+
 func (o DeliveryOut) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -386,6 +429,9 @@ func (o DeliveryOut) ToMap() (map[string]interface{}, error) {
 	toSerialize["created_at"] = o.CreatedAt
 	if o.SentAt.IsSet() {
 		toSerialize["sent_at"] = o.SentAt.Get()
+	}
+	if o.ErrorMessage.IsSet() {
+		toSerialize["error_message"] = o.ErrorMessage.Get()
 	}
 	return toSerialize, nil
 }

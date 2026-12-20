@@ -1079,7 +1079,7 @@ func (r ApiIssueDocumentRequest) Execute() (*DocumentIssueResponse, *http.Respon
 /*
 IssueDocument Issue Document
 
-Finalize, render and email a document in one call, and mark it sent.
+Finalize, render and email a document in one call, and mark it sent once the email goes.
 
 The one-step way to issue an invoice; the separate steps are
 `finalize_document`, `create_document_render`, `send_document` and
@@ -1093,9 +1093,14 @@ All of it happens or none of it does: if the render fails (a Factur-X that
 breaks the e-invoicing rules, say) the document stays as it was. A fresh PDF
 is rendered every time and counts one render against the monthly quota, and
 the email attaches exactly that PDF, followed by any files attached to the
-document (more than 20 MB of them is refused with 422). Document types with no sent state
-(credit note, quote, receipt, purchase order, delivery note) are emailed
-but not marked sent; `steps` says what was done and what was skipped.
+document (more than 20 MB of them is refused with 422). The email is queued
+and sent in the background, and the document is marked `sent` (firing
+`document.sent`) only once it has gone, so the answer shows it `finalized`
+and its last step `pending`. If the email fails for good, the
+document stays `finalized` and the delivery's `error_message` says why.
+Document types with no sent state (credit note, quote, receipt, purchase
+order, delivery note) are emailed but never marked sent; `steps` says what
+was done, what is pending and what was skipped.
 
 Refused with 409 for a document already sent (use `send_document` to email
 it again), already emailed, paid, void or archived, one whose number is a

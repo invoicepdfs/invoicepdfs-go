@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **Status** | [**DeliveryStatus**](DeliveryStatus.md) |  | 
 **CreatedAt** | **string** |  | 
 **SentAt** | Pointer to **NullableString** |  | [optional] 
+**ErrorMessage** | Pointer to **NullableString** |  | [optional] 
 
 ## Methods
 
@@ -285,6 +286,41 @@ HasSentAt returns a boolean if a field has been set.
 `func (o *DeliveryOut) UnsetSentAt()`
 
 UnsetSentAt ensures that no value is present for SentAt, not even an explicit nil
+### GetErrorMessage
+
+`func (o *DeliveryOut) GetErrorMessage() string`
+
+GetErrorMessage returns the ErrorMessage field if non-nil, zero value otherwise.
+
+### GetErrorMessageOk
+
+`func (o *DeliveryOut) GetErrorMessageOk() (*string, bool)`
+
+GetErrorMessageOk returns a tuple with the ErrorMessage field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetErrorMessage
+
+`func (o *DeliveryOut) SetErrorMessage(v string)`
+
+SetErrorMessage sets ErrorMessage field to given value.
+
+### HasErrorMessage
+
+`func (o *DeliveryOut) HasErrorMessage() bool`
+
+HasErrorMessage returns a boolean if a field has been set.
+
+### SetErrorMessageNil
+
+`func (o *DeliveryOut) SetErrorMessageNil(b bool)`
+
+ SetErrorMessageNil sets the value for ErrorMessage to be an explicit nil
+
+### UnsetErrorMessage
+`func (o *DeliveryOut) UnsetErrorMessage()`
+
+UnsetErrorMessage ensures that no value is present for ErrorMessage, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
