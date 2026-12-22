@@ -7813,13 +7813,25 @@ components:
         total:
           amount: amount
           currency: currency
+        gross_subtotal:
+          amount: amount
+          currency: currency
         tax_total:
           amount: amount
           currency: currency
         shipping_total:
           amount: amount
           currency: currency
+        exclusive_tax_total:
+          amount: amount
+          currency: currency
         subtotal:
+          amount: amount
+          currency: currency
+        printed_discount_total:
+          amount: amount
+          currency: currency
+        inclusive_tax_total:
           amount: amount
           currency: currency
       properties:
@@ -7834,6 +7846,14 @@ components:
         shipping_total:
           $ref: '#/components/schemas/Money'
         total:
+          $ref: '#/components/schemas/Money'
+        gross_subtotal:
+          $ref: '#/components/schemas/Money'
+        printed_discount_total:
+          $ref: '#/components/schemas/Money'
+        exclusive_tax_total:
+          $ref: '#/components/schemas/Money'
+        inclusive_tax_total:
           $ref: '#/components/schemas/Money'
       required:
       - discount_total
@@ -9108,13 +9128,25 @@ components:
             total:
               amount: amount
               currency: currency
+            gross_subtotal:
+              amount: amount
+              currency: currency
             tax_total:
               amount: amount
               currency: currency
             shipping_total:
               amount: amount
               currency: currency
+            exclusive_tax_total:
+              amount: amount
+              currency: currency
             subtotal:
+              amount: amount
+              currency: currency
+            printed_discount_total:
+              amount: amount
+              currency: currency
+            inclusive_tax_total:
               amount: amount
               currency: currency
       properties:
@@ -9650,6 +9682,7 @@ components:
       title: DocumentCustomFieldInput
       type: object
     DocumentDiscountInput:
+      additionalProperties: false
       example:
         reason: reason
         type: percentage
@@ -9973,13 +10006,22 @@ components:
             shipping_total:
               amount: amount
               currency: currency
+            exclusive_tax_total:
+              amount: amount
+              currency: currency
             totals_drift:
               amount: amount
               currency: currency
             subtotal:
               amount: amount
               currency: currency
+            printed_discount_total:
+              amount: amount
+              currency: currency
             recomputed_total:
+              amount: amount
+              currency: currency
+            inclusive_tax_total:
               amount: amount
               currency: currency
           locale: locale
@@ -10004,13 +10046,25 @@ components:
             total:
               amount: amount
               currency: currency
+            gross_subtotal:
+              amount: amount
+              currency: currency
             tax_total:
               amount: amount
               currency: currency
             shipping_total:
               amount: amount
               currency: currency
+            exclusive_tax_total:
+              amount: amount
+              currency: currency
             subtotal:
+              amount: amount
+              currency: currency
+            printed_discount_total:
+              amount: amount
+              currency: currency
+            inclusive_tax_total:
               amount: amount
               currency: currency
           template_version: 0
@@ -10193,13 +10247,22 @@ components:
               shipping_total:
                 amount: amount
                 currency: currency
+              exclusive_tax_total:
+                amount: amount
+                currency: currency
               totals_drift:
                 amount: amount
                 currency: currency
               subtotal:
                 amount: amount
                 currency: currency
+              printed_discount_total:
+                amount: amount
+                currency: currency
               recomputed_total:
+                amount: amount
+                currency: currency
+              inclusive_tax_total:
                 amount: amount
                 currency: currency
             locale: locale
@@ -10224,13 +10287,25 @@ components:
               total:
                 amount: amount
                 currency: currency
+              gross_subtotal:
+                amount: amount
+                currency: currency
               tax_total:
                 amount: amount
                 currency: currency
               shipping_total:
                 amount: amount
                 currency: currency
+              exclusive_tax_total:
+                amount: amount
+                currency: currency
               subtotal:
+                amount: amount
+                currency: currency
+              printed_discount_total:
+                amount: amount
+                currency: currency
+              inclusive_tax_total:
                 amount: amount
                 currency: currency
             template_version: 0
@@ -10306,6 +10381,7 @@ components:
       title: DocumentIssueStep
       type: object
     DocumentLineItemInput:
+      additionalProperties: false
       example:
         unit: unit
         quantity: "2"
@@ -10373,6 +10449,7 @@ components:
       title: DocumentLineItemInput
       type: object
     DocumentLineItemTaxInput:
+      additionalProperties: false
       example:
         inclusive: false
         rate: "8.875"
@@ -10428,13 +10505,22 @@ components:
           shipping_total:
             amount: amount
             currency: currency
+          exclusive_tax_total:
+            amount: amount
+            currency: currency
           totals_drift:
             amount: amount
             currency: currency
           subtotal:
             amount: amount
             currency: currency
+          printed_discount_total:
+            amount: amount
+            currency: currency
           recomputed_total:
+            amount: amount
+            currency: currency
+          inclusive_tax_total:
             amount: amount
             currency: currency
         locale: locale
@@ -11183,13 +11269,22 @@ components:
             shipping_total:
               amount: amount
               currency: currency
+            exclusive_tax_total:
+              amount: amount
+              currency: currency
             totals_drift:
               amount: amount
               currency: currency
             subtotal:
               amount: amount
               currency: currency
+            printed_discount_total:
+              amount: amount
+              currency: currency
             recomputed_total:
+              amount: amount
+              currency: currency
+            inclusive_tax_total:
               amount: amount
               currency: currency
           locale: locale
@@ -11595,13 +11690,22 @@ components:
             shipping_total:
               amount: amount
               currency: currency
+            exclusive_tax_total:
+              amount: amount
+              currency: currency
             totals_drift:
               amount: amount
               currency: currency
             subtotal:
               amount: amount
               currency: currency
+            printed_discount_total:
+              amount: amount
+              currency: currency
             recomputed_total:
+              amount: amount
+              currency: currency
+            inclusive_tax_total:
               amount: amount
               currency: currency
           locale: locale
@@ -11640,13 +11744,22 @@ components:
             shipping_total:
               amount: amount
               currency: currency
+            exclusive_tax_total:
+              amount: amount
+              currency: currency
             totals_drift:
               amount: amount
               currency: currency
             subtotal:
               amount: amount
               currency: currency
+            printed_discount_total:
+              amount: amount
+              currency: currency
             recomputed_total:
+              amount: amount
+              currency: currency
+            inclusive_tax_total:
               amount: amount
               currency: currency
           locale: locale
@@ -11944,6 +12057,7 @@ components:
       title: InvoiceCustomFieldInput
       type: object
     InvoiceDiscountInput:
+      additionalProperties: false
       example:
         reason: reason
         type: percentage
@@ -12190,6 +12304,7 @@ components:
       title: InvoiceDraftRequest
       type: object
     InvoiceLineItemInput:
+      additionalProperties: false
       example:
         unit: unit
         quantity: "2"
@@ -12260,6 +12375,7 @@ components:
       title: InvoiceLineItemInput
       type: object
     InvoiceLineItemTaxInput:
+      additionalProperties: false
       example:
         tax_rate_id: tax_rate_id
         inclusive: false
@@ -12398,13 +12514,22 @@ components:
         shipping_total:
           amount: amount
           currency: currency
+        exclusive_tax_total:
+          amount: amount
+          currency: currency
         totals_drift:
           amount: amount
           currency: currency
         subtotal:
           amount: amount
           currency: currency
+        printed_discount_total:
+          amount: amount
+          currency: currency
         recomputed_total:
+          amount: amount
+          currency: currency
+        inclusive_tax_total:
           amount: amount
           currency: currency
       properties:
@@ -12425,6 +12550,12 @@ components:
         recomputed_total:
           $ref: '#/components/schemas/MoneyOut'
         totals_drift:
+          $ref: '#/components/schemas/MoneyOut'
+        printed_discount_total:
+          $ref: '#/components/schemas/MoneyOut'
+        exclusive_tax_total:
+          $ref: '#/components/schemas/MoneyOut'
+        inclusive_tax_total:
           $ref: '#/components/schemas/MoneyOut'
       required:
       - discount_total
@@ -12582,6 +12713,7 @@ components:
       title: JobsListResponse
       type: object
     LineItemDiscountInput:
+      additionalProperties: false
       example:
         reason: reason
         type: percentage
@@ -12606,6 +12738,7 @@ components:
       title: LineItemDiscountInput
       type: object
     LineItemTaxInput:
+      additionalProperties: false
       example:
         tax_rate_id: tax_rate_id
         inclusive: false
@@ -13932,13 +14065,25 @@ components:
           total:
             amount: amount
             currency: currency
+          gross_subtotal:
+            amount: amount
+            currency: currency
           tax_total:
             amount: amount
             currency: currency
           shipping_total:
             amount: amount
             currency: currency
+          exclusive_tax_total:
+            amount: amount
+            currency: currency
           subtotal:
+            amount: amount
+            currency: currency
+          printed_discount_total:
+            amount: amount
+            currency: currency
+          inclusive_tax_total:
             amount: amount
             currency: currency
         template_version: 0
@@ -14037,13 +14182,25 @@ components:
             total:
               amount: amount
               currency: currency
+            gross_subtotal:
+              amount: amount
+              currency: currency
             tax_total:
               amount: amount
               currency: currency
             shipping_total:
               amount: amount
               currency: currency
+            exclusive_tax_total:
+              amount: amount
+              currency: currency
             subtotal:
+              amount: amount
+              currency: currency
+            printed_discount_total:
+              amount: amount
+              currency: currency
+            inclusive_tax_total:
               amount: amount
               currency: currency
           template_version: 0
@@ -14110,6 +14267,7 @@ components:
       title: SimpleBoolResponse
       type: object
     StandardLineItemInput:
+      additionalProperties: false
       description: "A fully priced line: unit, price, tax, discount and SKU."
       example:
         unit: unit
@@ -14316,6 +14474,7 @@ components:
       title: StatsResponse
       type: object
     TaxCategory:
+      additionalProperties: false
       description: |-
         How a tax is treated, as opposed to what it is called.
 

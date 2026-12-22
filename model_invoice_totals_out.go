@@ -30,6 +30,9 @@ type InvoiceTotalsOut struct {
 	Total MoneyOut `json:"total"`
 	RecomputedTotal NullableMoneyOut `json:"recomputed_total,omitempty"`
 	TotalsDrift NullableMoneyOut `json:"totals_drift,omitempty"`
+	PrintedDiscountTotal NullableMoneyOut `json:"printed_discount_total,omitempty"`
+	ExclusiveTaxTotal NullableMoneyOut `json:"exclusive_tax_total,omitempty"`
+	InclusiveTaxTotal NullableMoneyOut `json:"inclusive_tax_total,omitempty"`
 }
 
 type _InvoiceTotalsOut InvoiceTotalsOut
@@ -324,6 +327,132 @@ func (o *InvoiceTotalsOut) UnsetTotalsDrift() {
 	o.TotalsDrift.Unset()
 }
 
+// GetPrintedDiscountTotal returns the PrintedDiscountTotal field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InvoiceTotalsOut) GetPrintedDiscountTotal() MoneyOut {
+	if o == nil || IsNil(o.PrintedDiscountTotal.Get()) {
+		var ret MoneyOut
+		return ret
+	}
+	return *o.PrintedDiscountTotal.Get()
+}
+
+// GetPrintedDiscountTotalOk returns a tuple with the PrintedDiscountTotal field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InvoiceTotalsOut) GetPrintedDiscountTotalOk() (*MoneyOut, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PrintedDiscountTotal.Get(), o.PrintedDiscountTotal.IsSet()
+}
+
+// HasPrintedDiscountTotal returns a boolean if a field has been set.
+func (o *InvoiceTotalsOut) HasPrintedDiscountTotal() bool {
+	if o != nil && o.PrintedDiscountTotal.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrintedDiscountTotal gets a reference to the given NullableMoneyOut and assigns it to the PrintedDiscountTotal field.
+func (o *InvoiceTotalsOut) SetPrintedDiscountTotal(v MoneyOut) {
+	o.PrintedDiscountTotal.Set(&v)
+}
+// SetPrintedDiscountTotalNil sets the value for PrintedDiscountTotal to be an explicit nil
+func (o *InvoiceTotalsOut) SetPrintedDiscountTotalNil() {
+	o.PrintedDiscountTotal.Set(nil)
+}
+
+// UnsetPrintedDiscountTotal ensures that no value is present for PrintedDiscountTotal, not even an explicit nil
+func (o *InvoiceTotalsOut) UnsetPrintedDiscountTotal() {
+	o.PrintedDiscountTotal.Unset()
+}
+
+// GetExclusiveTaxTotal returns the ExclusiveTaxTotal field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InvoiceTotalsOut) GetExclusiveTaxTotal() MoneyOut {
+	if o == nil || IsNil(o.ExclusiveTaxTotal.Get()) {
+		var ret MoneyOut
+		return ret
+	}
+	return *o.ExclusiveTaxTotal.Get()
+}
+
+// GetExclusiveTaxTotalOk returns a tuple with the ExclusiveTaxTotal field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InvoiceTotalsOut) GetExclusiveTaxTotalOk() (*MoneyOut, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExclusiveTaxTotal.Get(), o.ExclusiveTaxTotal.IsSet()
+}
+
+// HasExclusiveTaxTotal returns a boolean if a field has been set.
+func (o *InvoiceTotalsOut) HasExclusiveTaxTotal() bool {
+	if o != nil && o.ExclusiveTaxTotal.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExclusiveTaxTotal gets a reference to the given NullableMoneyOut and assigns it to the ExclusiveTaxTotal field.
+func (o *InvoiceTotalsOut) SetExclusiveTaxTotal(v MoneyOut) {
+	o.ExclusiveTaxTotal.Set(&v)
+}
+// SetExclusiveTaxTotalNil sets the value for ExclusiveTaxTotal to be an explicit nil
+func (o *InvoiceTotalsOut) SetExclusiveTaxTotalNil() {
+	o.ExclusiveTaxTotal.Set(nil)
+}
+
+// UnsetExclusiveTaxTotal ensures that no value is present for ExclusiveTaxTotal, not even an explicit nil
+func (o *InvoiceTotalsOut) UnsetExclusiveTaxTotal() {
+	o.ExclusiveTaxTotal.Unset()
+}
+
+// GetInclusiveTaxTotal returns the InclusiveTaxTotal field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InvoiceTotalsOut) GetInclusiveTaxTotal() MoneyOut {
+	if o == nil || IsNil(o.InclusiveTaxTotal.Get()) {
+		var ret MoneyOut
+		return ret
+	}
+	return *o.InclusiveTaxTotal.Get()
+}
+
+// GetInclusiveTaxTotalOk returns a tuple with the InclusiveTaxTotal field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InvoiceTotalsOut) GetInclusiveTaxTotalOk() (*MoneyOut, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.InclusiveTaxTotal.Get(), o.InclusiveTaxTotal.IsSet()
+}
+
+// HasInclusiveTaxTotal returns a boolean if a field has been set.
+func (o *InvoiceTotalsOut) HasInclusiveTaxTotal() bool {
+	if o != nil && o.InclusiveTaxTotal.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInclusiveTaxTotal gets a reference to the given NullableMoneyOut and assigns it to the InclusiveTaxTotal field.
+func (o *InvoiceTotalsOut) SetInclusiveTaxTotal(v MoneyOut) {
+	o.InclusiveTaxTotal.Set(&v)
+}
+// SetInclusiveTaxTotalNil sets the value for InclusiveTaxTotal to be an explicit nil
+func (o *InvoiceTotalsOut) SetInclusiveTaxTotalNil() {
+	o.InclusiveTaxTotal.Set(nil)
+}
+
+// UnsetInclusiveTaxTotal ensures that no value is present for InclusiveTaxTotal, not even an explicit nil
+func (o *InvoiceTotalsOut) UnsetInclusiveTaxTotal() {
+	o.InclusiveTaxTotal.Unset()
+}
+
 func (o InvoiceTotalsOut) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -350,6 +479,15 @@ func (o InvoiceTotalsOut) ToMap() (map[string]interface{}, error) {
 	}
 	if o.TotalsDrift.IsSet() {
 		toSerialize["totals_drift"] = o.TotalsDrift.Get()
+	}
+	if o.PrintedDiscountTotal.IsSet() {
+		toSerialize["printed_discount_total"] = o.PrintedDiscountTotal.Get()
+	}
+	if o.ExclusiveTaxTotal.IsSet() {
+		toSerialize["exclusive_tax_total"] = o.ExclusiveTaxTotal.Get()
+	}
+	if o.InclusiveTaxTotal.IsSet() {
+		toSerialize["inclusive_tax_total"] = o.InclusiveTaxTotal.Get()
 	}
 	return toSerialize, nil
 }

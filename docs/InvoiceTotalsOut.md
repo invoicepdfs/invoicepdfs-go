@@ -13,6 +13,9 @@ Name | Type | Description | Notes
 **Total** | [**MoneyOut**](MoneyOut.md) |  | 
 **RecomputedTotal** | Pointer to [**NullableMoneyOut**](MoneyOut.md) |  | [optional] 
 **TotalsDrift** | Pointer to [**NullableMoneyOut**](MoneyOut.md) |  | [optional] 
+**PrintedDiscountTotal** | Pointer to [**NullableMoneyOut**](MoneyOut.md) |  | [optional] 
+**ExclusiveTaxTotal** | Pointer to [**NullableMoneyOut**](MoneyOut.md) |  | [optional] 
+**InclusiveTaxTotal** | Pointer to [**NullableMoneyOut**](MoneyOut.md) |  | [optional] 
 
 ## Methods
 
@@ -253,6 +256,111 @@ HasTotalsDrift returns a boolean if a field has been set.
 `func (o *InvoiceTotalsOut) UnsetTotalsDrift()`
 
 UnsetTotalsDrift ensures that no value is present for TotalsDrift, not even an explicit nil
+### GetPrintedDiscountTotal
+
+`func (o *InvoiceTotalsOut) GetPrintedDiscountTotal() MoneyOut`
+
+GetPrintedDiscountTotal returns the PrintedDiscountTotal field if non-nil, zero value otherwise.
+
+### GetPrintedDiscountTotalOk
+
+`func (o *InvoiceTotalsOut) GetPrintedDiscountTotalOk() (*MoneyOut, bool)`
+
+GetPrintedDiscountTotalOk returns a tuple with the PrintedDiscountTotal field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrintedDiscountTotal
+
+`func (o *InvoiceTotalsOut) SetPrintedDiscountTotal(v MoneyOut)`
+
+SetPrintedDiscountTotal sets PrintedDiscountTotal field to given value.
+
+### HasPrintedDiscountTotal
+
+`func (o *InvoiceTotalsOut) HasPrintedDiscountTotal() bool`
+
+HasPrintedDiscountTotal returns a boolean if a field has been set.
+
+### SetPrintedDiscountTotalNil
+
+`func (o *InvoiceTotalsOut) SetPrintedDiscountTotalNil(b bool)`
+
+ SetPrintedDiscountTotalNil sets the value for PrintedDiscountTotal to be an explicit nil
+
+### UnsetPrintedDiscountTotal
+`func (o *InvoiceTotalsOut) UnsetPrintedDiscountTotal()`
+
+UnsetPrintedDiscountTotal ensures that no value is present for PrintedDiscountTotal, not even an explicit nil
+### GetExclusiveTaxTotal
+
+`func (o *InvoiceTotalsOut) GetExclusiveTaxTotal() MoneyOut`
+
+GetExclusiveTaxTotal returns the ExclusiveTaxTotal field if non-nil, zero value otherwise.
+
+### GetExclusiveTaxTotalOk
+
+`func (o *InvoiceTotalsOut) GetExclusiveTaxTotalOk() (*MoneyOut, bool)`
+
+GetExclusiveTaxTotalOk returns a tuple with the ExclusiveTaxTotal field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExclusiveTaxTotal
+
+`func (o *InvoiceTotalsOut) SetExclusiveTaxTotal(v MoneyOut)`
+
+SetExclusiveTaxTotal sets ExclusiveTaxTotal field to given value.
+
+### HasExclusiveTaxTotal
+
+`func (o *InvoiceTotalsOut) HasExclusiveTaxTotal() bool`
+
+HasExclusiveTaxTotal returns a boolean if a field has been set.
+
+### SetExclusiveTaxTotalNil
+
+`func (o *InvoiceTotalsOut) SetExclusiveTaxTotalNil(b bool)`
+
+ SetExclusiveTaxTotalNil sets the value for ExclusiveTaxTotal to be an explicit nil
+
+### UnsetExclusiveTaxTotal
+`func (o *InvoiceTotalsOut) UnsetExclusiveTaxTotal()`
+
+UnsetExclusiveTaxTotal ensures that no value is present for ExclusiveTaxTotal, not even an explicit nil
+### GetInclusiveTaxTotal
+
+`func (o *InvoiceTotalsOut) GetInclusiveTaxTotal() MoneyOut`
+
+GetInclusiveTaxTotal returns the InclusiveTaxTotal field if non-nil, zero value otherwise.
+
+### GetInclusiveTaxTotalOk
+
+`func (o *InvoiceTotalsOut) GetInclusiveTaxTotalOk() (*MoneyOut, bool)`
+
+GetInclusiveTaxTotalOk returns a tuple with the InclusiveTaxTotal field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInclusiveTaxTotal
+
+`func (o *InvoiceTotalsOut) SetInclusiveTaxTotal(v MoneyOut)`
+
+SetInclusiveTaxTotal sets InclusiveTaxTotal field to given value.
+
+### HasInclusiveTaxTotal
+
+`func (o *InvoiceTotalsOut) HasInclusiveTaxTotal() bool`
+
+HasInclusiveTaxTotal returns a boolean if a field has been set.
+
+### SetInclusiveTaxTotalNil
+
+`func (o *InvoiceTotalsOut) SetInclusiveTaxTotalNil(b bool)`
+
+ SetInclusiveTaxTotalNil sets the value for InclusiveTaxTotal to be an explicit nil
+
+### UnsetInclusiveTaxTotal
+`func (o *InvoiceTotalsOut) UnsetInclusiveTaxTotal()`
+
+UnsetInclusiveTaxTotal ensures that no value is present for InclusiveTaxTotal, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
