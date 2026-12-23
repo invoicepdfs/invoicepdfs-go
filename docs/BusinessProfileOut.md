@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **Phone** | Pointer to **NullableString** |  | [optional] 
 **Website** | Pointer to **NullableString** |  | [optional] 
 **TaxId** | Pointer to **NullableString** |  | [optional] 
-**Address** | Pointer to [**NullablePostalAddress**](PostalAddress.md) |  | [optional] 
+**Address** | Pointer to [**NullableStoredPostalAddress**](StoredPostalAddress.md) |  | [optional] 
 **BankAccount** | Pointer to [**NullableInvoiceBankAccountInput**](InvoiceBankAccountInput.md) |  | [optional] 
 **ElectronicAddress** | Pointer to [**NullableElectronicAddress**](ElectronicAddress.md) |  | [optional] 
 **DefaultCurrency** | Pointer to **NullableString** |  | [optional] 
@@ -273,20 +273,20 @@ HasTaxId returns a boolean if a field has been set.
 UnsetTaxId ensures that no value is present for TaxId, not even an explicit nil
 ### GetAddress
 
-`func (o *BusinessProfileOut) GetAddress() PostalAddress`
+`func (o *BusinessProfileOut) GetAddress() StoredPostalAddress`
 
 GetAddress returns the Address field if non-nil, zero value otherwise.
 
 ### GetAddressOk
 
-`func (o *BusinessProfileOut) GetAddressOk() (*PostalAddress, bool)`
+`func (o *BusinessProfileOut) GetAddressOk() (*StoredPostalAddress, bool)`
 
 GetAddressOk returns a tuple with the Address field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAddress
 
-`func (o *BusinessProfileOut) SetAddress(v PostalAddress)`
+`func (o *BusinessProfileOut) SetAddress(v StoredPostalAddress)`
 
 SetAddress sets Address field to given value.
 

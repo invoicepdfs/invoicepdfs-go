@@ -237,6 +237,7 @@ docs/StatsCounts.md
 docs/StatsOverview.md
 docs/StatsRecentInvoice.md
 docs/StatsResponse.md
+docs/StoredPostalAddress.md
 docs/TaxCategory.md
 docs/TaxRateCreateRequest.md
 docs/TaxRateOut.md
@@ -474,6 +475,7 @@ model_stats_counts.go
 model_stats_overview.go
 model_stats_recent_invoice.go
 model_stats_response.go
+model_stored_postal_address.go
 model_tax_category.go
 model_tax_rate_create_request.go
 model_tax_rate_out.go

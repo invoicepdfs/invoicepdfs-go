@@ -29,7 +29,7 @@ type BusinessProfileOut struct {
 	Phone NullableString `json:"phone,omitempty"`
 	Website NullableString `json:"website,omitempty"`
 	TaxId NullableString `json:"tax_id,omitempty"`
-	Address NullablePostalAddress `json:"address,omitempty"`
+	Address NullableStoredPostalAddress `json:"address,omitempty"`
 	BankAccount NullableInvoiceBankAccountInput `json:"bank_account,omitempty"`
 	ElectronicAddress NullableElectronicAddress `json:"electronic_address,omitempty"`
 	DefaultCurrency NullableString `json:"default_currency,omitempty"`
@@ -341,9 +341,9 @@ func (o *BusinessProfileOut) UnsetTaxId() {
 }
 
 // GetAddress returns the Address field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BusinessProfileOut) GetAddress() PostalAddress {
+func (o *BusinessProfileOut) GetAddress() StoredPostalAddress {
 	if o == nil || IsNil(o.Address.Get()) {
-		var ret PostalAddress
+		var ret StoredPostalAddress
 		return ret
 	}
 	return *o.Address.Get()
@@ -352,7 +352,7 @@ func (o *BusinessProfileOut) GetAddress() PostalAddress {
 // GetAddressOk returns a tuple with the Address field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BusinessProfileOut) GetAddressOk() (*PostalAddress, bool) {
+func (o *BusinessProfileOut) GetAddressOk() (*StoredPostalAddress, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -368,8 +368,8 @@ func (o *BusinessProfileOut) HasAddress() bool {
 	return false
 }
 
-// SetAddress gets a reference to the given NullablePostalAddress and assigns it to the Address field.
-func (o *BusinessProfileOut) SetAddress(v PostalAddress) {
+// SetAddress gets a reference to the given NullableStoredPostalAddress and assigns it to the Address field.
+func (o *BusinessProfileOut) SetAddress(v StoredPostalAddress) {
 	o.Address.Set(&v)
 }
 // SetAddressNil sets the value for Address to be an explicit nil

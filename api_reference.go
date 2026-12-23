@@ -36,7 +36,8 @@ ListCountries List Countries
 
 The country codes accepted anywhere an address is given.
 
-ISO 3166-1 alpha-2.
+All 249 ISO 3166-1 alpha-2 codes, with their ISO short names. Any other
+value in an address's `country` is refused with a 422.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiListCountriesRequest

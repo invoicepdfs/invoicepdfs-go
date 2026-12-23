@@ -27,8 +27,8 @@ type CustomerOut struct {
 	Email NullableString `json:"email,omitempty"`
 	Phone NullableString `json:"phone,omitempty"`
 	TaxId NullableString `json:"tax_id,omitempty"`
-	BillingAddress NullablePostalAddress `json:"billing_address,omitempty"`
-	ShippingAddress NullablePostalAddress `json:"shipping_address,omitempty"`
+	BillingAddress NullableStoredPostalAddress `json:"billing_address,omitempty"`
+	ShippingAddress NullableStoredPostalAddress `json:"shipping_address,omitempty"`
 	ElectronicAddress NullableElectronicAddress `json:"electronic_address,omitempty"`
 	Metadata map[string]interface{} `json:"metadata,omitempty"`
 	Id string `json:"id"`
@@ -252,9 +252,9 @@ func (o *CustomerOut) UnsetTaxId() {
 }
 
 // GetBillingAddress returns the BillingAddress field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CustomerOut) GetBillingAddress() PostalAddress {
+func (o *CustomerOut) GetBillingAddress() StoredPostalAddress {
 	if o == nil || IsNil(o.BillingAddress.Get()) {
-		var ret PostalAddress
+		var ret StoredPostalAddress
 		return ret
 	}
 	return *o.BillingAddress.Get()
@@ -263,7 +263,7 @@ func (o *CustomerOut) GetBillingAddress() PostalAddress {
 // GetBillingAddressOk returns a tuple with the BillingAddress field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CustomerOut) GetBillingAddressOk() (*PostalAddress, bool) {
+func (o *CustomerOut) GetBillingAddressOk() (*StoredPostalAddress, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -279,8 +279,8 @@ func (o *CustomerOut) HasBillingAddress() bool {
 	return false
 }
 
-// SetBillingAddress gets a reference to the given NullablePostalAddress and assigns it to the BillingAddress field.
-func (o *CustomerOut) SetBillingAddress(v PostalAddress) {
+// SetBillingAddress gets a reference to the given NullableStoredPostalAddress and assigns it to the BillingAddress field.
+func (o *CustomerOut) SetBillingAddress(v StoredPostalAddress) {
 	o.BillingAddress.Set(&v)
 }
 // SetBillingAddressNil sets the value for BillingAddress to be an explicit nil
@@ -294,9 +294,9 @@ func (o *CustomerOut) UnsetBillingAddress() {
 }
 
 // GetShippingAddress returns the ShippingAddress field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CustomerOut) GetShippingAddress() PostalAddress {
+func (o *CustomerOut) GetShippingAddress() StoredPostalAddress {
 	if o == nil || IsNil(o.ShippingAddress.Get()) {
-		var ret PostalAddress
+		var ret StoredPostalAddress
 		return ret
 	}
 	return *o.ShippingAddress.Get()
@@ -305,7 +305,7 @@ func (o *CustomerOut) GetShippingAddress() PostalAddress {
 // GetShippingAddressOk returns a tuple with the ShippingAddress field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CustomerOut) GetShippingAddressOk() (*PostalAddress, bool) {
+func (o *CustomerOut) GetShippingAddressOk() (*StoredPostalAddress, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -321,8 +321,8 @@ func (o *CustomerOut) HasShippingAddress() bool {
 	return false
 }
 
-// SetShippingAddress gets a reference to the given NullablePostalAddress and assigns it to the ShippingAddress field.
-func (o *CustomerOut) SetShippingAddress(v PostalAddress) {
+// SetShippingAddress gets a reference to the given NullableStoredPostalAddress and assigns it to the ShippingAddress field.
+func (o *CustomerOut) SetShippingAddress(v StoredPostalAddress) {
 	o.ShippingAddress.Set(&v)
 }
 // SetShippingAddressNil sets the value for ShippingAddress to be an explicit nil

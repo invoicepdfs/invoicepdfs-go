@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **Email** | Pointer to **NullableString** |  | [optional] 
 **Phone** | Pointer to **NullableString** |  | [optional] 
 **TaxId** | Pointer to **NullableString** |  | [optional] 
-**BillingAddress** | Pointer to [**NullablePostalAddress**](PostalAddress.md) |  | [optional] 
-**ShippingAddress** | Pointer to [**NullablePostalAddress**](PostalAddress.md) |  | [optional] 
+**BillingAddress** | Pointer to [**NullableStoredPostalAddress**](StoredPostalAddress.md) |  | [optional] 
+**ShippingAddress** | Pointer to [**NullableStoredPostalAddress**](StoredPostalAddress.md) |  | [optional] 
 **ElectronicAddress** | Pointer to [**NullableElectronicAddress**](ElectronicAddress.md) |  | [optional] 
 **Metadata** | Pointer to **map[string]interface{}** |  | [optional] 
 **Id** | **string** |  | 
@@ -198,20 +198,20 @@ HasTaxId returns a boolean if a field has been set.
 UnsetTaxId ensures that no value is present for TaxId, not even an explicit nil
 ### GetBillingAddress
 
-`func (o *CustomerOut) GetBillingAddress() PostalAddress`
+`func (o *CustomerOut) GetBillingAddress() StoredPostalAddress`
 
 GetBillingAddress returns the BillingAddress field if non-nil, zero value otherwise.
 
 ### GetBillingAddressOk
 
-`func (o *CustomerOut) GetBillingAddressOk() (*PostalAddress, bool)`
+`func (o *CustomerOut) GetBillingAddressOk() (*StoredPostalAddress, bool)`
 
 GetBillingAddressOk returns a tuple with the BillingAddress field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBillingAddress
 
-`func (o *CustomerOut) SetBillingAddress(v PostalAddress)`
+`func (o *CustomerOut) SetBillingAddress(v StoredPostalAddress)`
 
 SetBillingAddress sets BillingAddress field to given value.
 
@@ -233,20 +233,20 @@ HasBillingAddress returns a boolean if a field has been set.
 UnsetBillingAddress ensures that no value is present for BillingAddress, not even an explicit nil
 ### GetShippingAddress
 
-`func (o *CustomerOut) GetShippingAddress() PostalAddress`
+`func (o *CustomerOut) GetShippingAddress() StoredPostalAddress`
 
 GetShippingAddress returns the ShippingAddress field if non-nil, zero value otherwise.
 
 ### GetShippingAddressOk
 
-`func (o *CustomerOut) GetShippingAddressOk() (*PostalAddress, bool)`
+`func (o *CustomerOut) GetShippingAddressOk() (*StoredPostalAddress, bool)`
 
 GetShippingAddressOk returns a tuple with the ShippingAddress field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetShippingAddress
 
-`func (o *CustomerOut) SetShippingAddress(v PostalAddress)`
+`func (o *CustomerOut) SetShippingAddress(v StoredPostalAddress)`
 
 SetShippingAddress sets ShippingAddress field to given value.
 
