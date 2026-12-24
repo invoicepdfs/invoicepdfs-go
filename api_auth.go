@@ -851,7 +851,10 @@ func (r ApiUpdateCurrentUserRequest) Execute() (*AuthMeResponse, *http.Response,
 /*
 UpdateCurrentUser Update Current User
 
-Update the authenticated account's name or email.
+Update the authenticated account's name.
+
+The email is the sign-in address: a request that carries `email` is refused
+whole with 422, and nothing in it is applied.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiUpdateCurrentUserRequest

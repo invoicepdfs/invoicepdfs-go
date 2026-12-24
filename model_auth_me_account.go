@@ -23,6 +23,10 @@ var _ MappedNullable = &AuthMeAccount{}
 type AuthMeAccount struct {
 	Id string `json:"id"`
 	Name string `json:"name"`
+	Email NullableString `json:"email,omitempty"`
+	// Whether a Google or password sign-in has shown this account's email verified.
+	EmailVerified *bool `json:"email_verified,omitempty"`
+	CreatedAt string `json:"created_at"`
 	PlanId string `json:"plan_id"`
 	PlanName string `json:"plan_name"`
 }
@@ -33,10 +37,13 @@ type _AuthMeAccount AuthMeAccount
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAuthMeAccount(id string, name string, planId string, planName string) *AuthMeAccount {
+func NewAuthMeAccount(id string, name string, createdAt string, planId string, planName string) *AuthMeAccount {
 	this := AuthMeAccount{}
 	this.Id = id
 	this.Name = name
+	var emailVerified bool = false
+	this.EmailVerified = &emailVerified
+	this.CreatedAt = createdAt
 	this.PlanId = planId
 	this.PlanName = planName
 	return &this
@@ -47,6 +54,8 @@ func NewAuthMeAccount(id string, name string, planId string, planName string) *A
 // but it doesn't guarantee that properties required by API are set
 func NewAuthMeAccountWithDefaults() *AuthMeAccount {
 	this := AuthMeAccount{}
+	var emailVerified bool = false
+	this.EmailVerified = &emailVerified
 	return &this
 }
 
@@ -96,6 +105,104 @@ func (o *AuthMeAccount) GetNameOk() (*string, bool) {
 // SetName sets field value
 func (o *AuthMeAccount) SetName(v string) {
 	o.Name = v
+}
+
+// GetEmail returns the Email field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AuthMeAccount) GetEmail() string {
+	if o == nil || IsNil(o.Email.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Email.Get()
+}
+
+// GetEmailOk returns a tuple with the Email field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AuthMeAccount) GetEmailOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Email.Get(), o.Email.IsSet()
+}
+
+// HasEmail returns a boolean if a field has been set.
+func (o *AuthMeAccount) HasEmail() bool {
+	if o != nil && o.Email.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEmail gets a reference to the given NullableString and assigns it to the Email field.
+func (o *AuthMeAccount) SetEmail(v string) {
+	o.Email.Set(&v)
+}
+// SetEmailNil sets the value for Email to be an explicit nil
+func (o *AuthMeAccount) SetEmailNil() {
+	o.Email.Set(nil)
+}
+
+// UnsetEmail ensures that no value is present for Email, not even an explicit nil
+func (o *AuthMeAccount) UnsetEmail() {
+	o.Email.Unset()
+}
+
+// GetEmailVerified returns the EmailVerified field value if set, zero value otherwise.
+func (o *AuthMeAccount) GetEmailVerified() bool {
+	if o == nil || IsNil(o.EmailVerified) {
+		var ret bool
+		return ret
+	}
+	return *o.EmailVerified
+}
+
+// GetEmailVerifiedOk returns a tuple with the EmailVerified field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AuthMeAccount) GetEmailVerifiedOk() (*bool, bool) {
+	if o == nil || IsNil(o.EmailVerified) {
+		return nil, false
+	}
+	return o.EmailVerified, true
+}
+
+// HasEmailVerified returns a boolean if a field has been set.
+func (o *AuthMeAccount) HasEmailVerified() bool {
+	if o != nil && !IsNil(o.EmailVerified) {
+		return true
+	}
+
+	return false
+}
+
+// SetEmailVerified gets a reference to the given bool and assigns it to the EmailVerified field.
+func (o *AuthMeAccount) SetEmailVerified(v bool) {
+	o.EmailVerified = &v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *AuthMeAccount) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *AuthMeAccount) GetCreatedAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *AuthMeAccount) SetCreatedAt(v string) {
+	o.CreatedAt = v
 }
 
 // GetPlanId returns the PlanId field value
@@ -158,6 +265,13 @@ func (o AuthMeAccount) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	toSerialize["name"] = o.Name
+	if o.Email.IsSet() {
+		toSerialize["email"] = o.Email.Get()
+	}
+	if !IsNil(o.EmailVerified) {
+		toSerialize["email_verified"] = o.EmailVerified
+	}
+	toSerialize["created_at"] = o.CreatedAt
 	toSerialize["plan_id"] = o.PlanId
 	toSerialize["plan_name"] = o.PlanName
 	return toSerialize, nil
@@ -170,6 +284,7 @@ func (o *AuthMeAccount) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"id",
 		"name",
+		"created_at",
 		"plan_id",
 		"plan_name",
 	}

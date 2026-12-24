@@ -6,6 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | 
 **Name** | **string** |  | 
+**Email** | Pointer to **NullableString** |  | [optional] 
+**EmailVerified** | Pointer to **bool** | Whether a Google or password sign-in has shown this account&#39;s email verified. | [optional] [default to false]
+**CreatedAt** | **string** |  | 
 **PlanId** | **string** |  | 
 **PlanName** | **string** |  | 
 
@@ -13,7 +16,7 @@ Name | Type | Description | Notes
 
 ### NewAuthMeAccount
 
-`func NewAuthMeAccount(id string, name string, planId string, planName string, ) *AuthMeAccount`
+`func NewAuthMeAccount(id string, name string, createdAt string, planId string, planName string, ) *AuthMeAccount`
 
 NewAuthMeAccount instantiates a new AuthMeAccount object
 This constructor will assign default values to properties that have it defined,
@@ -66,6 +69,86 @@ and a boolean to check if the value has been set.
 `func (o *AuthMeAccount) SetName(v string)`
 
 SetName sets Name field to given value.
+
+
+### GetEmail
+
+`func (o *AuthMeAccount) GetEmail() string`
+
+GetEmail returns the Email field if non-nil, zero value otherwise.
+
+### GetEmailOk
+
+`func (o *AuthMeAccount) GetEmailOk() (*string, bool)`
+
+GetEmailOk returns a tuple with the Email field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEmail
+
+`func (o *AuthMeAccount) SetEmail(v string)`
+
+SetEmail sets Email field to given value.
+
+### HasEmail
+
+`func (o *AuthMeAccount) HasEmail() bool`
+
+HasEmail returns a boolean if a field has been set.
+
+### SetEmailNil
+
+`func (o *AuthMeAccount) SetEmailNil(b bool)`
+
+ SetEmailNil sets the value for Email to be an explicit nil
+
+### UnsetEmail
+`func (o *AuthMeAccount) UnsetEmail()`
+
+UnsetEmail ensures that no value is present for Email, not even an explicit nil
+### GetEmailVerified
+
+`func (o *AuthMeAccount) GetEmailVerified() bool`
+
+GetEmailVerified returns the EmailVerified field if non-nil, zero value otherwise.
+
+### GetEmailVerifiedOk
+
+`func (o *AuthMeAccount) GetEmailVerifiedOk() (*bool, bool)`
+
+GetEmailVerifiedOk returns a tuple with the EmailVerified field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEmailVerified
+
+`func (o *AuthMeAccount) SetEmailVerified(v bool)`
+
+SetEmailVerified sets EmailVerified field to given value.
+
+### HasEmailVerified
+
+`func (o *AuthMeAccount) HasEmailVerified() bool`
+
+HasEmailVerified returns a boolean if a field has been set.
+
+### GetCreatedAt
+
+`func (o *AuthMeAccount) GetCreatedAt() string`
+
+GetCreatedAt returns the CreatedAt field if non-nil, zero value otherwise.
+
+### GetCreatedAtOk
+
+`func (o *AuthMeAccount) GetCreatedAtOk() (*string, bool)`
+
+GetCreatedAtOk returns a tuple with the CreatedAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCreatedAt
+
+`func (o *AuthMeAccount) SetCreatedAt(v string)`
+
+SetCreatedAt sets CreatedAt field to given value.
 
 
 ### GetPlanId
