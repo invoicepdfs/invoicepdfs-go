@@ -611,7 +611,13 @@ func (r ApiRequestPasswordResetRequest) Execute() (*AuthMessageResponse, *http.R
 /*
 RequestPasswordReset Request Password Reset
 
-Send a password reset email via Firebase.
+Email a password reset link to the address, if it has an account.
+
+The answer is the same `200` whether or not an account exists, so this
+cannot be used to find out which addresses are registered. Each client
+may ask 5 times per 10 minutes (`429` after that), and an address is sent
+at most one link a minute and 3 an hour; a request over that cap still
+gets the same `200` and sends nothing.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiRequestPasswordResetRequest
@@ -689,6 +695,17 @@ func (a *AuthAPIService) RequestPasswordResetExecute(r ApiRequestPasswordResetRe
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 422 {
+			var v ApiErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
 			var v ApiErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
