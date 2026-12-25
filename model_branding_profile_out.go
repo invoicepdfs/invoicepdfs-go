@@ -31,6 +31,7 @@ type BrandingProfileOut struct {
 	HeaderText NullableString `json:"header_text,omitempty"`
 	FooterText string `json:"footer_text"`
 	HideInvoicepdfsBranding bool `json:"hide_invoicepdfs_branding"`
+	ShowHeaderTotal *bool `json:"show_header_total,omitempty"`
 	CreatedAt string `json:"created_at"`
 	UpdatedAt string `json:"updated_at"`
 }
@@ -50,6 +51,8 @@ func NewBrandingProfileOut(id string, name string, isDefault bool, primaryColor 
 	this.AccentColor = accentColor
 	this.FooterText = footerText
 	this.HideInvoicepdfsBranding = hideInvoicepdfsBranding
+	var showHeaderTotal bool = true
+	this.ShowHeaderTotal = &showHeaderTotal
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
 	return &this
@@ -60,6 +63,8 @@ func NewBrandingProfileOut(id string, name string, isDefault bool, primaryColor 
 // but it doesn't guarantee that properties required by API are set
 func NewBrandingProfileOutWithDefaults() *BrandingProfileOut {
 	this := BrandingProfileOut{}
+	var showHeaderTotal bool = true
+	this.ShowHeaderTotal = &showHeaderTotal
 	return &this
 }
 
@@ -357,6 +362,38 @@ func (o *BrandingProfileOut) SetHideInvoicepdfsBranding(v bool) {
 	o.HideInvoicepdfsBranding = v
 }
 
+// GetShowHeaderTotal returns the ShowHeaderTotal field value if set, zero value otherwise.
+func (o *BrandingProfileOut) GetShowHeaderTotal() bool {
+	if o == nil || IsNil(o.ShowHeaderTotal) {
+		var ret bool
+		return ret
+	}
+	return *o.ShowHeaderTotal
+}
+
+// GetShowHeaderTotalOk returns a tuple with the ShowHeaderTotal field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BrandingProfileOut) GetShowHeaderTotalOk() (*bool, bool) {
+	if o == nil || IsNil(o.ShowHeaderTotal) {
+		return nil, false
+	}
+	return o.ShowHeaderTotal, true
+}
+
+// HasShowHeaderTotal returns a boolean if a field has been set.
+func (o *BrandingProfileOut) HasShowHeaderTotal() bool {
+	if o != nil && !IsNil(o.ShowHeaderTotal) {
+		return true
+	}
+
+	return false
+}
+
+// SetShowHeaderTotal gets a reference to the given bool and assigns it to the ShowHeaderTotal field.
+func (o *BrandingProfileOut) SetShowHeaderTotal(v bool) {
+	o.ShowHeaderTotal = &v
+}
+
 // GetCreatedAt returns the CreatedAt field value
 func (o *BrandingProfileOut) GetCreatedAt() string {
 	if o == nil {
@@ -431,6 +468,9 @@ func (o BrandingProfileOut) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["footer_text"] = o.FooterText
 	toSerialize["hide_invoicepdfs_branding"] = o.HideInvoicepdfsBranding
+	if !IsNil(o.ShowHeaderTotal) {
+		toSerialize["show_header_total"] = o.ShowHeaderTotal
+	}
 	toSerialize["created_at"] = o.CreatedAt
 	toSerialize["updated_at"] = o.UpdatedAt
 	return toSerialize, nil

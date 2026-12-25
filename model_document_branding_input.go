@@ -25,6 +25,8 @@ type DocumentBrandingInput struct {
 	FontFamily NullableString `json:"font_family,omitempty"`
 	FooterText *string `json:"footer_text,omitempty"`
 	HideInvoicepdfsBranding *bool `json:"hide_invoicepdfs_branding,omitempty"`
+	// Print the total in the header of the first page, beside the document number and dates. false leaves it out; the totals table after the line items always shows the total. Default true. Has no effect on a template without a header total, such as `tpl_refined`, or on a delivery note, which prints no amounts.
+	ShowHeaderTotal *bool `json:"show_header_total,omitempty"`
 }
 
 // NewDocumentBrandingInput instantiates a new DocumentBrandingInput object
@@ -41,6 +43,8 @@ func NewDocumentBrandingInput() *DocumentBrandingInput {
 	this.FooterText = &footerText
 	var hideInvoicepdfsBranding bool = false
 	this.HideInvoicepdfsBranding = &hideInvoicepdfsBranding
+	var showHeaderTotal bool = true
+	this.ShowHeaderTotal = &showHeaderTotal
 	return &this
 }
 
@@ -57,6 +61,8 @@ func NewDocumentBrandingInputWithDefaults() *DocumentBrandingInput {
 	this.FooterText = &footerText
 	var hideInvoicepdfsBranding bool = false
 	this.HideInvoicepdfsBranding = &hideInvoicepdfsBranding
+	var showHeaderTotal bool = true
+	this.ShowHeaderTotal = &showHeaderTotal
 	return &this
 }
 
@@ -272,6 +278,38 @@ func (o *DocumentBrandingInput) SetHideInvoicepdfsBranding(v bool) {
 	o.HideInvoicepdfsBranding = &v
 }
 
+// GetShowHeaderTotal returns the ShowHeaderTotal field value if set, zero value otherwise.
+func (o *DocumentBrandingInput) GetShowHeaderTotal() bool {
+	if o == nil || IsNil(o.ShowHeaderTotal) {
+		var ret bool
+		return ret
+	}
+	return *o.ShowHeaderTotal
+}
+
+// GetShowHeaderTotalOk returns a tuple with the ShowHeaderTotal field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DocumentBrandingInput) GetShowHeaderTotalOk() (*bool, bool) {
+	if o == nil || IsNil(o.ShowHeaderTotal) {
+		return nil, false
+	}
+	return o.ShowHeaderTotal, true
+}
+
+// HasShowHeaderTotal returns a boolean if a field has been set.
+func (o *DocumentBrandingInput) HasShowHeaderTotal() bool {
+	if o != nil && !IsNil(o.ShowHeaderTotal) {
+		return true
+	}
+
+	return false
+}
+
+// SetShowHeaderTotal gets a reference to the given bool and assigns it to the ShowHeaderTotal field.
+func (o *DocumentBrandingInput) SetShowHeaderTotal(v bool) {
+	o.ShowHeaderTotal = &v
+}
+
 func (o DocumentBrandingInput) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -299,6 +337,9 @@ func (o DocumentBrandingInput) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.HideInvoicepdfsBranding) {
 		toSerialize["hide_invoicepdfs_branding"] = o.HideInvoicepdfsBranding
+	}
+	if !IsNil(o.ShowHeaderTotal) {
+		toSerialize["show_header_total"] = o.ShowHeaderTotal
 	}
 	return toSerialize, nil
 }

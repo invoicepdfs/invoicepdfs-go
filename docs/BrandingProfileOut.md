@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **HeaderText** | Pointer to **NullableString** |  | [optional] 
 **FooterText** | **string** |  | 
 **HideInvoicepdfsBranding** | **bool** |  | 
+**ShowHeaderTotal** | Pointer to **bool** |  | [optional] [default to true]
 **CreatedAt** | **string** |  | 
 **UpdatedAt** | **string** |  | 
 
@@ -280,6 +281,31 @@ and a boolean to check if the value has been set.
 
 SetHideInvoicepdfsBranding sets HideInvoicepdfsBranding field to given value.
 
+
+### GetShowHeaderTotal
+
+`func (o *BrandingProfileOut) GetShowHeaderTotal() bool`
+
+GetShowHeaderTotal returns the ShowHeaderTotal field if non-nil, zero value otherwise.
+
+### GetShowHeaderTotalOk
+
+`func (o *BrandingProfileOut) GetShowHeaderTotalOk() (*bool, bool)`
+
+GetShowHeaderTotalOk returns a tuple with the ShowHeaderTotal field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetShowHeaderTotal
+
+`func (o *BrandingProfileOut) SetShowHeaderTotal(v bool)`
+
+SetShowHeaderTotal sets ShowHeaderTotal field to given value.
+
+### HasShowHeaderTotal
+
+`func (o *BrandingProfileOut) HasShowHeaderTotal() bool`
+
+HasShowHeaderTotal returns a boolean if a field has been set.
 
 ### GetCreatedAt
 
