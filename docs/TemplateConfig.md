@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **FontFamily** | Pointer to **NullableString** |  | [optional] 
 **HeaderText** | Pointer to **NullableString** |  | [optional] 
 **FooterText** | Pointer to **NullableString** |  | [optional] 
+**Style** | Pointer to [**NullableTemplateStyle**](TemplateStyle.md) |  | [optional] 
 
 ## Methods
 
@@ -204,6 +205,41 @@ HasFooterText returns a boolean if a field has been set.
 `func (o *TemplateConfig) UnsetFooterText()`
 
 UnsetFooterText ensures that no value is present for FooterText, not even an explicit nil
+### GetStyle
+
+`func (o *TemplateConfig) GetStyle() TemplateStyle`
+
+GetStyle returns the Style field if non-nil, zero value otherwise.
+
+### GetStyleOk
+
+`func (o *TemplateConfig) GetStyleOk() (*TemplateStyle, bool)`
+
+GetStyleOk returns a tuple with the Style field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStyle
+
+`func (o *TemplateConfig) SetStyle(v TemplateStyle)`
+
+SetStyle sets Style field to given value.
+
+### HasStyle
+
+`func (o *TemplateConfig) HasStyle() bool`
+
+HasStyle returns a boolean if a field has been set.
+
+### SetStyleNil
+
+`func (o *TemplateConfig) SetStyleNil(b bool)`
+
+ SetStyleNil sets the value for Style to be an explicit nil
+
+### UnsetStyle
+`func (o *TemplateConfig) UnsetStyle()`
+
+UnsetStyle ensures that no value is present for Style, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

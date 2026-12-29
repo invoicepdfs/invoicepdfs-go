@@ -250,6 +250,7 @@ docs/TemplateCreateRequest.md
 docs/TemplateDetail.md
 docs/TemplateDetailResponse.md
 docs/TemplatePatchRequest.md
+docs/TemplateStyle.md
 docs/TemplateSummary.md
 docs/TemplateVersionCreateRequest.md
 docs/TemplateVersionOut.md
@@ -487,6 +488,7 @@ model_template_create_request.go
 model_template_detail.go
 model_template_detail_response.go
 model_template_patch_request.go
+model_template_style.go
 model_template_summary.go
 model_template_version_create_request.go
 model_template_version_out.go

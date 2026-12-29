@@ -17,6 +17,7 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"os"
 )
 
 
@@ -165,7 +166,7 @@ Remove a custom template.
 `409` if a document or a recurring schedule still names it.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param templateId The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+ @param templateId The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
  @return ApiDeleteTemplateRequest
 */
 func (a *TemplatesAPIService) DeleteTemplate(ctx context.Context, templateId string) ApiDeleteTemplateRequest {
@@ -267,7 +268,7 @@ DuplicateTemplate Duplicate Template
 Copy a custom template into a new `draft`, to change without affecting the original.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param templateId The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+ @param templateId The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
  @return ApiDuplicateTemplateRequest
 */
 func (a *TemplatesAPIService) DuplicateTemplate(ctx context.Context, templateId string) ApiDuplicateTemplateRequest {
@@ -377,10 +378,10 @@ func (r ApiGetBuiltinTemplateRequest) Execute() (*TemplateDetailResponse, *http.
 /*
 GetBuiltinTemplate Get Builtin Template
 
-One built-in template: its id, name and the options it accepts.
+One built-in template: what it looks like and every setting it uses.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param templateId The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+ @param templateId The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
  @return ApiGetBuiltinTemplateRequest
 */
 func (a *TemplatesAPIService) GetBuiltinTemplate(ctx context.Context, templateId string) ApiGetBuiltinTemplateRequest {
@@ -493,7 +494,7 @@ GetCustomTemplate Get Custom Template
 One of this account's templates.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param templateId The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+ @param templateId The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
  @return ApiGetCustomTemplateRequest
 */
 func (a *TemplatesAPIService) GetCustomTemplate(ctx context.Context, templateId string) ApiGetCustomTemplateRequest {
@@ -603,10 +604,14 @@ func (r ApiGetTemplateRequest) Execute() (*TemplateDetailResponse, *http.Respons
 /*
 GetTemplate Get Template
 
-One built-in template: its id, name and the options it accepts.
+One built-in template: what it looks like and every setting it uses.
+
+`data.config` holds the settings. To make a design of your own from it, call
+`create_template` with this `template_id` as `base_template_id` and only the
+settings to change in `config`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param templateId The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+ @param templateId The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
  @return ApiGetTemplateRequest
 */
 func (a *TemplatesAPIService) GetTemplate(ctx context.Context, templateId string) ApiGetTemplateRequest {
@@ -650,6 +655,122 @@ func (a *TemplatesAPIService) GetTemplateExecute(r ApiGetTemplateRequest) (*Temp
 
 	// to determine the Accept header
 	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v ApiErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiGetTemplatePreviewRequest struct {
+	ctx context.Context
+	ApiService *TemplatesAPIService
+	templateId string
+}
+
+func (r ApiGetTemplatePreviewRequest) Execute() (*os.File, *http.Response, error) {
+	return r.ApiService.GetTemplatePreviewExecute(r)
+}
+
+/*
+GetTemplatePreview Get Template Preview
+
+See a built-in template: a picture of a sample invoice printed in it.
+
+The picture is already made, so this is free: it uses no render. To see the
+design with your own data, use `preview_template`, which does.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param templateId The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
+ @return ApiGetTemplatePreviewRequest
+*/
+func (a *TemplatesAPIService) GetTemplatePreview(ctx context.Context, templateId string) ApiGetTemplatePreviewRequest {
+	return ApiGetTemplatePreviewRequest{
+		ApiService: a,
+		ctx: ctx,
+		templateId: templateId,
+	}
+}
+
+// Execute executes the request
+//  @return *os.File
+func (a *TemplatesAPIService) GetTemplatePreviewExecute(r ApiGetTemplatePreviewRequest) (*os.File, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *os.File
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TemplatesAPIService.GetTemplatePreview")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v1/templates/{template_id}/preview"
+	localVarPath = strings.Replace(localVarPath, "{"+"template_id"+"}", url.PathEscape(parameterValueToString(r.templateId, "templateId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"image/webp", "application/json"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -838,6 +959,34 @@ func (a *TemplatesAPIService) ListCustomTemplatesExecute(r ApiListCustomTemplate
 type ApiListTemplatesRequest struct {
 	ctx context.Context
 	ApiService *TemplatesAPIService
+	search *string
+	category *string
+	color *string
+	limit *int32
+}
+
+// Words the design must match, all of them, in its name, description, colours or tags, such as &#x60;navy serif&#x60; or &#x60;striped rows&#x60;.
+func (r ApiListTemplatesRequest) Search(search string) ApiListTemplatesRequest {
+	r.search = &search
+	return r
+}
+
+// &#x60;basic&#x60; (plain, on white paper) or &#x60;colorful&#x60;.
+func (r ApiListTemplatesRequest) Category(category string) ApiListTemplatesRequest {
+	r.category = &category
+	return r
+}
+
+// A colour the design shows.
+func (r ApiListTemplatesRequest) Color(color string) ApiListTemplatesRequest {
+	r.color = &color
+	return r
+}
+
+// The most to return. All of them by default.
+func (r ApiListTemplatesRequest) Limit(limit int32) ApiListTemplatesRequest {
+	r.limit = &limit
+	return r
 }
 
 func (r ApiListTemplatesRequest) Execute() (*TemplatesListResponse, *http.Response, error) {
@@ -850,11 +999,14 @@ ListTemplates List Templates
 List the built-in designs every account can render with.
 
 Use it to find a valid template id before rendering — the `template_id`
-of `create_document_render` or `template.id` of `render_document`. Your own
+of `create_document_render` or `template.id` of `render_document`. There are
+almost 200, so narrow them with `search`, `category` or `color`, and offer
+the user a few. `get_template_preview` shows what one looks like. Your own
 designs are listed separately by `list_custom_templates`.
 
-Returns `data`, every built-in template with its `template_id` (such as
-`tpl_modern`) and `name`. There is no paging; the list is short.
+Returns `data`, each design with its `template_id` (such as `tpl_graphite`),
+`name`, a one-line `description`, `colors`, `tags` and a public `preview_url`
+to show the user. `pagination.has_more` says whether `limit` left some out.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiListTemplatesRequest
@@ -887,6 +1039,18 @@ func (a *TemplatesAPIService) ListTemplatesExecute(r ApiListTemplatesRequest) (*
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.search != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "")
+	}
+	if r.category != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "category", r.category, "")
+	}
+	if r.color != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "color", r.color, "")
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -925,6 +1089,16 @@ func (a *TemplatesAPIService) ListTemplatesExecute(r ApiListTemplatesRequest) (*
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v ApiErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -981,7 +1155,7 @@ like any other, because it does the same work. Use it to check a design, not
 as a way to render documents.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param templateId The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+ @param templateId The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
  @return ApiPreviewTemplateRequest
 */
 func (a *TemplatesAPIService) PreviewTemplate(ctx context.Context, templateId string) ApiPreviewTemplateRequest {
@@ -1108,7 +1282,7 @@ Mark a custom template `published`.
 pinnable, so a document rendered months from now can still be reproduced.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param templateId The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+ @param templateId The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
  @return ApiPublishTemplateRequest
 */
 func (a *TemplatesAPIService) PublishTemplate(ctx context.Context, templateId string) ApiPublishTemplateRequest {
@@ -1227,7 +1401,7 @@ UpdateTemplate Update Template
 Change a custom template. Only the fields you send are changed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param templateId The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+ @param templateId The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
  @return ApiUpdateTemplateRequest
 */
 func (a *TemplatesAPIService) UpdateTemplate(ctx context.Context, templateId string) ApiUpdateTemplateRequest {

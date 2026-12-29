@@ -24,6 +24,7 @@ type TemplateConfig struct {
 	FontFamily NullableString `json:"font_family,omitempty"`
 	HeaderText NullableString `json:"header_text,omitempty"`
 	FooterText NullableString `json:"footer_text,omitempty"`
+	Style NullableTemplateStyle `json:"style,omitempty"`
 }
 
 // NewTemplateConfig instantiates a new TemplateConfig object
@@ -253,6 +254,48 @@ func (o *TemplateConfig) UnsetFooterText() {
 	o.FooterText.Unset()
 }
 
+// GetStyle returns the Style field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *TemplateConfig) GetStyle() TemplateStyle {
+	if o == nil || IsNil(o.Style.Get()) {
+		var ret TemplateStyle
+		return ret
+	}
+	return *o.Style.Get()
+}
+
+// GetStyleOk returns a tuple with the Style field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *TemplateConfig) GetStyleOk() (*TemplateStyle, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Style.Get(), o.Style.IsSet()
+}
+
+// HasStyle returns a boolean if a field has been set.
+func (o *TemplateConfig) HasStyle() bool {
+	if o != nil && o.Style.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStyle gets a reference to the given NullableTemplateStyle and assigns it to the Style field.
+func (o *TemplateConfig) SetStyle(v TemplateStyle) {
+	o.Style.Set(&v)
+}
+// SetStyleNil sets the value for Style to be an explicit nil
+func (o *TemplateConfig) SetStyleNil() {
+	o.Style.Set(nil)
+}
+
+// UnsetStyle ensures that no value is present for Style, not even an explicit nil
+func (o *TemplateConfig) UnsetStyle() {
+	o.Style.Unset()
+}
+
 func (o TemplateConfig) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -277,6 +320,9 @@ func (o TemplateConfig) ToMap() (map[string]interface{}, error) {
 	}
 	if o.FooterText.IsSet() {
 		toSerialize["footer_text"] = o.FooterText.Get()
+	}
+	if o.Style.IsSet() {
+		toSerialize["style"] = o.Style.Get()
 	}
 	return toSerialize, nil
 }

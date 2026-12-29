@@ -25,8 +25,9 @@ type DocumentBrandingInput struct {
 	FontFamily NullableString `json:"font_family,omitempty"`
 	FooterText *string `json:"footer_text,omitempty"`
 	HideInvoicepdfsBranding *bool `json:"hide_invoicepdfs_branding,omitempty"`
-	// Print the total in the header of the first page, beside the document number and dates. false leaves it out; the totals table after the line items always shows the total. Default true. Has no effect on a template without a header total, such as `tpl_refined`, or on a delivery note, which prints no amounts.
+	// Print the total in the header of the first page, beside the document number and dates. false leaves it out; the totals table after the line items always shows the total. Default true. Has no effect on a delivery note, which prints no amounts.
 	ShowHeaderTotal *bool `json:"show_header_total,omitempty"`
+	Style NullableTemplateStyle `json:"style,omitempty"`
 }
 
 // NewDocumentBrandingInput instantiates a new DocumentBrandingInput object
@@ -310,6 +311,48 @@ func (o *DocumentBrandingInput) SetShowHeaderTotal(v bool) {
 	o.ShowHeaderTotal = &v
 }
 
+// GetStyle returns the Style field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DocumentBrandingInput) GetStyle() TemplateStyle {
+	if o == nil || IsNil(o.Style.Get()) {
+		var ret TemplateStyle
+		return ret
+	}
+	return *o.Style.Get()
+}
+
+// GetStyleOk returns a tuple with the Style field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DocumentBrandingInput) GetStyleOk() (*TemplateStyle, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Style.Get(), o.Style.IsSet()
+}
+
+// HasStyle returns a boolean if a field has been set.
+func (o *DocumentBrandingInput) HasStyle() bool {
+	if o != nil && o.Style.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStyle gets a reference to the given NullableTemplateStyle and assigns it to the Style field.
+func (o *DocumentBrandingInput) SetStyle(v TemplateStyle) {
+	o.Style.Set(&v)
+}
+// SetStyleNil sets the value for Style to be an explicit nil
+func (o *DocumentBrandingInput) SetStyleNil() {
+	o.Style.Set(nil)
+}
+
+// UnsetStyle ensures that no value is present for Style, not even an explicit nil
+func (o *DocumentBrandingInput) UnsetStyle() {
+	o.Style.Unset()
+}
+
 func (o DocumentBrandingInput) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -340,6 +383,9 @@ func (o DocumentBrandingInput) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ShowHeaderTotal) {
 		toSerialize["show_header_total"] = o.ShowHeaderTotal
+	}
+	if o.Style.IsSet() {
+		toSerialize["style"] = o.Style.Get()
 	}
 	return toSerialize, nil
 }

@@ -32,7 +32,7 @@ import (
 )
 
 func main() {
-	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
 	templateVersionCreateRequest := *openapiclient.NewTemplateVersionCreateRequest() // TemplateVersionCreateRequest | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -53,7 +53,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
+**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
 
 ### Other Parameters
 
@@ -104,7 +104,7 @@ import (
 )
 
 func main() {
-	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
 	version := int32(56) // int32 | The template version's number, from the template's version list.
 
 	configuration := openapiclient.NewConfiguration()
@@ -125,7 +125,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
+**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
 **version** | **int32** | The template version&#39;s number, from the template&#39;s version list. | 
 
 ### Other Parameters
@@ -177,7 +177,7 @@ import (
 )
 
 func main() {
-	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -197,7 +197,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
+**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
 
 ### Other Parameters
 
@@ -247,7 +247,7 @@ import (
 )
 
 func main() {
-	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
 	version := int32(56) // int32 | The template version's number, from the template's version list.
 
 	configuration := openapiclient.NewConfiguration()
@@ -268,7 +268,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
+**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
 **version** | **int32** | The template version&#39;s number, from the template&#39;s version list. | 
 
 ### Other Parameters

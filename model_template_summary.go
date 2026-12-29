@@ -23,6 +23,18 @@ var _ MappedNullable = &TemplateSummary{}
 type TemplateSummary struct {
 	TemplateId string `json:"template_id"`
 	Name string `json:"name"`
+	// What the design looks like, in one line.
+	Description string `json:"description"`
+	// `basic` is plain on white paper; `colorful` has tinted paper or filled areas.
+	Category string `json:"category"`
+	// The colours it shows, the main one first.
+	Colors []string `json:"colors"`
+	// Its typeface and layout, such as `serif`, `striped rows` or `side column`.
+	Tags []string `json:"tags"`
+	// A picture of a sample invoice in this design (WebP, 1000 pixels wide). Public.
+	PreviewUrl string `json:"preview_url"`
+	// The same picture, 400 pixels wide. Public.
+	ThumbnailUrl string `json:"thumbnail_url"`
 	DocumentType *string `json:"document_type,omitempty"`
 }
 
@@ -32,10 +44,16 @@ type _TemplateSummary TemplateSummary
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTemplateSummary(templateId string, name string) *TemplateSummary {
+func NewTemplateSummary(templateId string, name string, description string, category string, colors []string, tags []string, previewUrl string, thumbnailUrl string) *TemplateSummary {
 	this := TemplateSummary{}
 	this.TemplateId = templateId
 	this.Name = name
+	this.Description = description
+	this.Category = category
+	this.Colors = colors
+	this.Tags = tags
+	this.PreviewUrl = previewUrl
+	this.ThumbnailUrl = thumbnailUrl
 	var documentType string = "invoice"
 	this.DocumentType = &documentType
 	return &this
@@ -99,6 +117,150 @@ func (o *TemplateSummary) SetName(v string) {
 	o.Name = v
 }
 
+// GetDescription returns the Description field value
+func (o *TemplateSummary) GetDescription() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Description
+}
+
+// GetDescriptionOk returns a tuple with the Description field value
+// and a boolean to check if the value has been set.
+func (o *TemplateSummary) GetDescriptionOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Description, true
+}
+
+// SetDescription sets field value
+func (o *TemplateSummary) SetDescription(v string) {
+	o.Description = v
+}
+
+// GetCategory returns the Category field value
+func (o *TemplateSummary) GetCategory() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Category
+}
+
+// GetCategoryOk returns a tuple with the Category field value
+// and a boolean to check if the value has been set.
+func (o *TemplateSummary) GetCategoryOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Category, true
+}
+
+// SetCategory sets field value
+func (o *TemplateSummary) SetCategory(v string) {
+	o.Category = v
+}
+
+// GetColors returns the Colors field value
+func (o *TemplateSummary) GetColors() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Colors
+}
+
+// GetColorsOk returns a tuple with the Colors field value
+// and a boolean to check if the value has been set.
+func (o *TemplateSummary) GetColorsOk() ([]string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Colors, true
+}
+
+// SetColors sets field value
+func (o *TemplateSummary) SetColors(v []string) {
+	o.Colors = v
+}
+
+// GetTags returns the Tags field value
+func (o *TemplateSummary) GetTags() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Tags
+}
+
+// GetTagsOk returns a tuple with the Tags field value
+// and a boolean to check if the value has been set.
+func (o *TemplateSummary) GetTagsOk() ([]string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Tags, true
+}
+
+// SetTags sets field value
+func (o *TemplateSummary) SetTags(v []string) {
+	o.Tags = v
+}
+
+// GetPreviewUrl returns the PreviewUrl field value
+func (o *TemplateSummary) GetPreviewUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PreviewUrl
+}
+
+// GetPreviewUrlOk returns a tuple with the PreviewUrl field value
+// and a boolean to check if the value has been set.
+func (o *TemplateSummary) GetPreviewUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.PreviewUrl, true
+}
+
+// SetPreviewUrl sets field value
+func (o *TemplateSummary) SetPreviewUrl(v string) {
+	o.PreviewUrl = v
+}
+
+// GetThumbnailUrl returns the ThumbnailUrl field value
+func (o *TemplateSummary) GetThumbnailUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ThumbnailUrl
+}
+
+// GetThumbnailUrlOk returns a tuple with the ThumbnailUrl field value
+// and a boolean to check if the value has been set.
+func (o *TemplateSummary) GetThumbnailUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ThumbnailUrl, true
+}
+
+// SetThumbnailUrl sets field value
+func (o *TemplateSummary) SetThumbnailUrl(v string) {
+	o.ThumbnailUrl = v
+}
+
 // GetDocumentType returns the DocumentType field value if set, zero value otherwise.
 func (o *TemplateSummary) GetDocumentType() string {
 	if o == nil || IsNil(o.DocumentType) {
@@ -143,6 +305,12 @@ func (o TemplateSummary) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["template_id"] = o.TemplateId
 	toSerialize["name"] = o.Name
+	toSerialize["description"] = o.Description
+	toSerialize["category"] = o.Category
+	toSerialize["colors"] = o.Colors
+	toSerialize["tags"] = o.Tags
+	toSerialize["preview_url"] = o.PreviewUrl
+	toSerialize["thumbnail_url"] = o.ThumbnailUrl
 	if !IsNil(o.DocumentType) {
 		toSerialize["document_type"] = o.DocumentType
 	}
@@ -156,6 +324,12 @@ func (o *TemplateSummary) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"template_id",
 		"name",
+		"description",
+		"category",
+		"colors",
+		"tags",
+		"preview_url",
+		"thumbnail_url",
 	}
 
 	allProperties := make(map[string]interface{})

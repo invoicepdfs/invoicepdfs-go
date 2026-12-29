@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Operation** | Pointer to **string** | What to do with each item: &#x60;render&#x60;, the only value, makes one PDF per item. | [optional] [default to "render"]
 **Items** | [**[]BatchItemInput**](BatchItemInput.md) | The documents to render, 1 to 500. Each one that renders becomes one PDF in the batch&#39;s ZIP, named after its &#x60;external_id&#x60;, or its item id when it has none. | 
-**TemplateId** | Pointer to **string** | The template every item renders with: a built-in id such as &#x60;tpl_modern&#x60; (the default) or one of your &#x60;ctpl_&#x60; templates. An unknown id refuses the whole batch. | [optional] [default to "tpl_modern"]
+**TemplateId** | Pointer to **string** | The template every item renders with: a built-in id such as &#x60;tpl_graphite&#x60; (the default) or one of your &#x60;ctpl_&#x60; templates. One that does not exist prints with &#x60;tpl_graphite&#x60;, and &#x60;template_id&#x60; in the answer says so. | [optional] [default to "tpl_graphite"]
 **TemplateVersion** | Pointer to **NullableInt32** |  | [optional] 
 **Output** | Pointer to [**BatchOutputOptions**](BatchOutputOptions.md) |  | [optional] 
 

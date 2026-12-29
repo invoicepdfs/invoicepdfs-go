@@ -48,7 +48,7 @@ A document can pin a version, so a render months later reproduces the design
 that was live when it was issued rather than today's.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param templateId The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+ @param templateId The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
  @return ApiCreateTemplateVersionRequest
 */
 func (a *TemplateVersionsAPIService) CreateTemplateVersion(ctx context.Context, templateId string) ApiCreateTemplateVersionRequest {
@@ -167,7 +167,7 @@ GetTemplateVersion Get Template Version
 One version's stored configuration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param templateId The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+ @param templateId The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
  @param version The template version's number, from the template's version list.
  @return ApiGetTemplateVersionRequest
 */
@@ -283,7 +283,7 @@ ListTemplateVersions List Template Versions
 Every published version of a custom template, newest first.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param templateId The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+ @param templateId The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
  @return ApiListTemplateVersionsRequest
 */
 func (a *TemplateVersionsAPIService) ListTemplateVersions(ctx context.Context, templateId string) ApiListTemplateVersionsRequest {
@@ -402,7 +402,7 @@ stays a record of what happened rather than a record of the last decision.
 Take a version first if the config being replaced is worth keeping.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param templateId The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+ @param templateId The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
  @param version The template version's number, from the template's version list.
  @return ApiRestoreTemplateVersionRequest
 */

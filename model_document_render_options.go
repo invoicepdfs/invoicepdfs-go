@@ -19,7 +19,7 @@ var _ MappedNullable = &DocumentRenderOptions{}
 
 // DocumentRenderOptions Render options for a document that is already stored.  For ``POST /documents/{id}/renders``. The stateless ``POST /documents/render`` takes the whole document inline instead.
 type DocumentRenderOptions struct {
-	// Which design to print with: a built-in template such as `tpl_modern` or `tpl_classic`, or the `id` of a custom template.
+	// Which design to print with: a built-in template such as `tpl_graphite` or `tpl_orbit`, or the `id` of a custom template. One that does not exist prints with `tpl_graphite`, and `template_id` in the answer says so.
 	TemplateId *string `json:"template_id,omitempty"`
 	TemplateVersion NullableInt32 `json:"template_version,omitempty"`
 	// `LETTER` or `A4`.
@@ -36,7 +36,7 @@ type DocumentRenderOptions struct {
 // will change when the set of required properties is changed
 func NewDocumentRenderOptions() *DocumentRenderOptions {
 	this := DocumentRenderOptions{}
-	var templateId string = "tpl_modern"
+	var templateId string = "tpl_graphite"
 	this.TemplateId = &templateId
 	var pageSize string = "LETTER"
 	this.PageSize = &pageSize
@@ -52,7 +52,7 @@ func NewDocumentRenderOptions() *DocumentRenderOptions {
 // but it doesn't guarantee that properties required by API are set
 func NewDocumentRenderOptionsWithDefaults() *DocumentRenderOptions {
 	this := DocumentRenderOptions{}
-	var templateId string = "tpl_modern"
+	var templateId string = "tpl_graphite"
 	this.TemplateId = &templateId
 	var pageSize string = "LETTER"
 	this.PageSize = &pageSize

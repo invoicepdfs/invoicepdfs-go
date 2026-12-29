@@ -23,8 +23,21 @@ var _ MappedNullable = &TemplateDetail{}
 type TemplateDetail struct {
 	TemplateId string `json:"template_id"`
 	Name string `json:"name"`
+	// What the design looks like, in one line.
+	Description string `json:"description"`
+	// `basic` is plain on white paper; `colorful` has tinted paper or filled areas.
+	Category string `json:"category"`
+	// The colours it shows, the main one first.
+	Colors []string `json:"colors"`
+	// Its typeface and layout, such as `serif`, `striped rows` or `side column`.
+	Tags []string `json:"tags"`
+	// A picture of a sample invoice in this design (WebP, 1000 pixels wide). Public.
+	PreviewUrl string `json:"preview_url"`
+	// The same picture, 400 pixels wide. Public.
+	ThumbnailUrl string `json:"thumbnail_url"`
 	DocumentType *string `json:"document_type,omitempty"`
-	Engine string `json:"engine"`
+	Engine *string `json:"engine,omitempty"`
+	Config TemplateConfig `json:"config"`
 }
 
 type _TemplateDetail TemplateDetail
@@ -33,13 +46,21 @@ type _TemplateDetail TemplateDetail
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTemplateDetail(templateId string, name string, engine string) *TemplateDetail {
+func NewTemplateDetail(templateId string, name string, description string, category string, colors []string, tags []string, previewUrl string, thumbnailUrl string, config TemplateConfig) *TemplateDetail {
 	this := TemplateDetail{}
 	this.TemplateId = templateId
 	this.Name = name
+	this.Description = description
+	this.Category = category
+	this.Colors = colors
+	this.Tags = tags
+	this.PreviewUrl = previewUrl
+	this.ThumbnailUrl = thumbnailUrl
 	var documentType string = "invoice"
 	this.DocumentType = &documentType
-	this.Engine = engine
+	var engine string = "html-css"
+	this.Engine = &engine
+	this.Config = config
 	return &this
 }
 
@@ -50,6 +71,8 @@ func NewTemplateDetailWithDefaults() *TemplateDetail {
 	this := TemplateDetail{}
 	var documentType string = "invoice"
 	this.DocumentType = &documentType
+	var engine string = "html-css"
+	this.Engine = &engine
 	return &this
 }
 
@@ -101,6 +124,150 @@ func (o *TemplateDetail) SetName(v string) {
 	o.Name = v
 }
 
+// GetDescription returns the Description field value
+func (o *TemplateDetail) GetDescription() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Description
+}
+
+// GetDescriptionOk returns a tuple with the Description field value
+// and a boolean to check if the value has been set.
+func (o *TemplateDetail) GetDescriptionOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Description, true
+}
+
+// SetDescription sets field value
+func (o *TemplateDetail) SetDescription(v string) {
+	o.Description = v
+}
+
+// GetCategory returns the Category field value
+func (o *TemplateDetail) GetCategory() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Category
+}
+
+// GetCategoryOk returns a tuple with the Category field value
+// and a boolean to check if the value has been set.
+func (o *TemplateDetail) GetCategoryOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Category, true
+}
+
+// SetCategory sets field value
+func (o *TemplateDetail) SetCategory(v string) {
+	o.Category = v
+}
+
+// GetColors returns the Colors field value
+func (o *TemplateDetail) GetColors() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Colors
+}
+
+// GetColorsOk returns a tuple with the Colors field value
+// and a boolean to check if the value has been set.
+func (o *TemplateDetail) GetColorsOk() ([]string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Colors, true
+}
+
+// SetColors sets field value
+func (o *TemplateDetail) SetColors(v []string) {
+	o.Colors = v
+}
+
+// GetTags returns the Tags field value
+func (o *TemplateDetail) GetTags() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Tags
+}
+
+// GetTagsOk returns a tuple with the Tags field value
+// and a boolean to check if the value has been set.
+func (o *TemplateDetail) GetTagsOk() ([]string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Tags, true
+}
+
+// SetTags sets field value
+func (o *TemplateDetail) SetTags(v []string) {
+	o.Tags = v
+}
+
+// GetPreviewUrl returns the PreviewUrl field value
+func (o *TemplateDetail) GetPreviewUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PreviewUrl
+}
+
+// GetPreviewUrlOk returns a tuple with the PreviewUrl field value
+// and a boolean to check if the value has been set.
+func (o *TemplateDetail) GetPreviewUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.PreviewUrl, true
+}
+
+// SetPreviewUrl sets field value
+func (o *TemplateDetail) SetPreviewUrl(v string) {
+	o.PreviewUrl = v
+}
+
+// GetThumbnailUrl returns the ThumbnailUrl field value
+func (o *TemplateDetail) GetThumbnailUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ThumbnailUrl
+}
+
+// GetThumbnailUrlOk returns a tuple with the ThumbnailUrl field value
+// and a boolean to check if the value has been set.
+func (o *TemplateDetail) GetThumbnailUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ThumbnailUrl, true
+}
+
+// SetThumbnailUrl sets field value
+func (o *TemplateDetail) SetThumbnailUrl(v string) {
+	o.ThumbnailUrl = v
+}
+
 // GetDocumentType returns the DocumentType field value if set, zero value otherwise.
 func (o *TemplateDetail) GetDocumentType() string {
 	if o == nil || IsNil(o.DocumentType) {
@@ -133,28 +300,60 @@ func (o *TemplateDetail) SetDocumentType(v string) {
 	o.DocumentType = &v
 }
 
-// GetEngine returns the Engine field value
+// GetEngine returns the Engine field value if set, zero value otherwise.
 func (o *TemplateDetail) GetEngine() string {
-	if o == nil {
+	if o == nil || IsNil(o.Engine) {
 		var ret string
 		return ret
 	}
-
-	return o.Engine
+	return *o.Engine
 }
 
-// GetEngineOk returns a tuple with the Engine field value
+// GetEngineOk returns a tuple with the Engine field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *TemplateDetail) GetEngineOk() (*string, bool) {
+	if o == nil || IsNil(o.Engine) {
+		return nil, false
+	}
+	return o.Engine, true
+}
+
+// HasEngine returns a boolean if a field has been set.
+func (o *TemplateDetail) HasEngine() bool {
+	if o != nil && !IsNil(o.Engine) {
+		return true
+	}
+
+	return false
+}
+
+// SetEngine gets a reference to the given string and assigns it to the Engine field.
+func (o *TemplateDetail) SetEngine(v string) {
+	o.Engine = &v
+}
+
+// GetConfig returns the Config field value
+func (o *TemplateDetail) GetConfig() TemplateConfig {
+	if o == nil {
+		var ret TemplateConfig
+		return ret
+	}
+
+	return o.Config
+}
+
+// GetConfigOk returns a tuple with the Config field value
+// and a boolean to check if the value has been set.
+func (o *TemplateDetail) GetConfigOk() (*TemplateConfig, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Engine, true
+	return &o.Config, true
 }
 
-// SetEngine sets field value
-func (o *TemplateDetail) SetEngine(v string) {
-	o.Engine = v
+// SetConfig sets field value
+func (o *TemplateDetail) SetConfig(v TemplateConfig) {
+	o.Config = v
 }
 
 func (o TemplateDetail) MarshalJSON() ([]byte, error) {
@@ -169,10 +368,19 @@ func (o TemplateDetail) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["template_id"] = o.TemplateId
 	toSerialize["name"] = o.Name
+	toSerialize["description"] = o.Description
+	toSerialize["category"] = o.Category
+	toSerialize["colors"] = o.Colors
+	toSerialize["tags"] = o.Tags
+	toSerialize["preview_url"] = o.PreviewUrl
+	toSerialize["thumbnail_url"] = o.ThumbnailUrl
 	if !IsNil(o.DocumentType) {
 		toSerialize["document_type"] = o.DocumentType
 	}
-	toSerialize["engine"] = o.Engine
+	if !IsNil(o.Engine) {
+		toSerialize["engine"] = o.Engine
+	}
+	toSerialize["config"] = o.Config
 	return toSerialize, nil
 }
 
@@ -183,7 +391,13 @@ func (o *TemplateDetail) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"template_id",
 		"name",
-		"engine",
+		"description",
+		"category",
+		"colors",
+		"tags",
+		"preview_url",
+		"thumbnail_url",
+		"config",
 	}
 
 	allProperties := make(map[string]interface{})

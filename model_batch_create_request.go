@@ -25,7 +25,7 @@ type BatchCreateRequest struct {
 	Operation *string `json:"operation,omitempty"`
 	// The documents to render, 1 to 500. Each one that renders becomes one PDF in the batch's ZIP, named after its `external_id`, or its item id when it has none.
 	Items []BatchItemInput `json:"items"`
-	// The template every item renders with: a built-in id such as `tpl_modern` (the default) or one of your `ctpl_` templates. An unknown id refuses the whole batch.
+	// The template every item renders with: a built-in id such as `tpl_graphite` (the default) or one of your `ctpl_` templates. One that does not exist prints with `tpl_graphite`, and `template_id` in the answer says so.
 	TemplateId *string `json:"template_id,omitempty"`
 	TemplateVersion NullableInt32 `json:"template_version,omitempty"`
 	Output *BatchOutputOptions `json:"output,omitempty"`
@@ -42,7 +42,7 @@ func NewBatchCreateRequest(items []BatchItemInput) *BatchCreateRequest {
 	var operation string = "render"
 	this.Operation = &operation
 	this.Items = items
-	var templateId string = "tpl_modern"
+	var templateId string = "tpl_graphite"
 	this.TemplateId = &templateId
 	return &this
 }
@@ -54,7 +54,7 @@ func NewBatchCreateRequestWithDefaults() *BatchCreateRequest {
 	this := BatchCreateRequest{}
 	var operation string = "render"
 	this.Operation = &operation
-	var templateId string = "tpl_modern"
+	var templateId string = "tpl_graphite"
 	this.TemplateId = &templateId
 	return &this
 }

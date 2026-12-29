@@ -24,7 +24,7 @@ type TemplateCreateRequest struct {
 	// A name for the template, shown when templates are listed; it is not printed on documents.
 	Name string `json:"name"`
 	Description NullableString `json:"description,omitempty"`
-	// The built-in design this template adjusts: `tpl_modern` (the default), `tpl_classic`, `tpl_minimal`, `tpl_bold`, `tpl_compact` or `tpl_refined`. Any other id is refused, and it cannot be changed later.
+	// The built-in design this template adjusts, `tpl_graphite` by default. `GET /templates` lists them all. One that does not exist is saved as the default. It cannot be changed later.
 	BaseTemplateId *string `json:"base_template_id,omitempty"`
 	Config *TemplateConfig `json:"config,omitempty"`
 }
@@ -38,7 +38,7 @@ type _TemplateCreateRequest TemplateCreateRequest
 func NewTemplateCreateRequest(name string) *TemplateCreateRequest {
 	this := TemplateCreateRequest{}
 	this.Name = name
-	var baseTemplateId string = "tpl_modern"
+	var baseTemplateId string = "tpl_graphite"
 	this.BaseTemplateId = &baseTemplateId
 	return &this
 }
@@ -48,7 +48,7 @@ func NewTemplateCreateRequest(name string) *TemplateCreateRequest {
 // but it doesn't guarantee that properties required by API are set
 func NewTemplateCreateRequestWithDefaults() *TemplateCreateRequest {
 	this := TemplateCreateRequest{}
-	var baseTemplateId string = "tpl_modern"
+	var baseTemplateId string = "tpl_graphite"
 	this.BaseTemplateId = &baseTemplateId
 	return &this
 }

@@ -10,6 +10,7 @@ Method | HTTP request | Description
 [**GetBuiltinTemplate**](TemplatesAPI.md#GetBuiltinTemplate) | **Get** /api/v1/templates/builtin/{template_id} | Get Builtin Template
 [**GetCustomTemplate**](TemplatesAPI.md#GetCustomTemplate) | **Get** /api/v1/templates/custom/{template_id} | Get Custom Template
 [**GetTemplate**](TemplatesAPI.md#GetTemplate) | **Get** /api/v1/templates/{template_id} | Get Template
+[**GetTemplatePreview**](TemplatesAPI.md#GetTemplatePreview) | **Get** /api/v1/templates/{template_id}/preview | Get Template Preview
 [**ListCustomTemplates**](TemplatesAPI.md#ListCustomTemplates) | **Get** /api/v1/templates/custom | List Custom Templates
 [**ListTemplates**](TemplatesAPI.md#ListTemplates) | **Get** /api/v1/templates | List Templates
 [**PreviewTemplate**](TemplatesAPI.md#PreviewTemplate) | **Post** /api/v1/templates/{template_id}/preview | Preview Template
@@ -105,7 +106,7 @@ import (
 )
 
 func main() {
-	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -123,7 +124,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
+**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
 
 ### Other Parameters
 
@@ -173,7 +174,7 @@ import (
 )
 
 func main() {
-	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -193,7 +194,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
+**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
 
 ### Other Parameters
 
@@ -243,7 +244,7 @@ import (
 )
 
 func main() {
-	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -263,7 +264,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
+**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
 
 ### Other Parameters
 
@@ -313,7 +314,7 @@ import (
 )
 
 func main() {
-	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -333,7 +334,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
+**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
 
 ### Other Parameters
 
@@ -383,7 +384,7 @@ import (
 )
 
 func main() {
-	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -403,7 +404,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
+**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
 
 ### Other Parameters
 
@@ -426,6 +427,76 @@ Name | Type | Description  | Notes
 
 - **Content-Type**: Not defined
 - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetTemplatePreview
+
+> *os.File GetTemplatePreview(ctx, templateId).Execute()
+
+Get Template Preview
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/invoicepdfs/invoicepdfs-go"
+)
+
+func main() {
+	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.TemplatesAPI.GetTemplatePreview(context.Background(), templateId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `TemplatesAPI.GetTemplatePreview``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetTemplatePreview`: *os.File
+	fmt.Fprintf(os.Stdout, "Response from `TemplatesAPI.GetTemplatePreview`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetTemplatePreviewRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[***os.File**](*os.File.md)
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: image/webp, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -502,7 +573,7 @@ Name | Type | Description  | Notes
 
 ## ListTemplates
 
-> TemplatesListResponse ListTemplates(ctx).Execute()
+> TemplatesListResponse ListTemplates(ctx).Search(search).Category(category).Color(color).Limit(limit).Execute()
 
 List Templates
 
@@ -521,10 +592,14 @@ import (
 )
 
 func main() {
+	search := "search_example" // string | Words the design must match, all of them, in its name, description, colours or tags, such as `navy serif` or `striped rows`. (optional)
+	category := "category_example" // string | `basic` (plain, on white paper) or `colorful`. (optional)
+	color := "color_example" // string | A colour the design shows. (optional)
+	limit := int32(56) // int32 | The most to return. All of them by default. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TemplatesAPI.ListTemplates(context.Background()).Execute()
+	resp, r, err := apiClient.TemplatesAPI.ListTemplates(context.Background()).Search(search).Category(category).Color(color).Limit(limit).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TemplatesAPI.ListTemplates``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -536,12 +611,19 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListTemplatesRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **search** | **string** | Words the design must match, all of them, in its name, description, colours or tags, such as &#x60;navy serif&#x60; or &#x60;striped rows&#x60;. | 
+ **category** | **string** | &#x60;basic&#x60; (plain, on white paper) or &#x60;colorful&#x60;. | 
+ **color** | **string** | A colour the design shows. | 
+ **limit** | **int32** | The most to return. All of them by default. | 
 
 ### Return type
 
@@ -583,8 +665,8 @@ import (
 )
 
 func main() {
-	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
-	documentRenderRequest := *openapiclient.NewDocumentRenderRequest(*openapiclient.NewDocumentInvoiceDataInput("INV-2026-001", time.Now(), "USD", *openapiclient.NewDocumentPartyInput("Acme Corp"), *openapiclient.NewDocumentPartyInput("Acme Corp"), []openapiclient.DocumentLineItemInput{*openapiclient.NewDocumentLineItemInput("Web Development", "2", "150.00")}), *openapiclient.NewDocumentTemplateRef("tpl_modern")) // DocumentRenderRequest | 
+	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
+	documentRenderRequest := *openapiclient.NewDocumentRenderRequest(*openapiclient.NewDocumentInvoiceDataInput("INV-2026-001", time.Now(), "USD", *openapiclient.NewDocumentPartyInput("Acme Corp"), *openapiclient.NewDocumentPartyInput("Acme Corp"), []openapiclient.DocumentLineItemInput{*openapiclient.NewDocumentLineItemInput("Web Development", "2", "150.00")}), *openapiclient.NewDocumentTemplateRef("tpl_graphite")) // DocumentRenderRequest | 
 	version := int32(56) // int32 | Preview the config this version recorded rather than the template's current config. Only a custom (`ctpl_`) template has versions. (optional)
 	idempotencyKey := "idempotencyKey_example" // string | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
 
@@ -606,7 +688,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
+**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
 
 ### Other Parameters
 
@@ -659,7 +741,7 @@ import (
 )
 
 func main() {
-	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -679,7 +761,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
+**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
 
 ### Other Parameters
 
@@ -729,7 +811,7 @@ import (
 )
 
 func main() {
-	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+	templateId := "templateId_example" // string | The template's `id`: a built-in one such as `tpl_orbit`, or the `id` of a custom template you created.
 	templatePatchRequest := *openapiclient.NewTemplatePatchRequest() // TemplatePatchRequest | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -750,7 +832,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
+**templateId** | **string** | The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. | 
 
 ### Other Parameters
 
