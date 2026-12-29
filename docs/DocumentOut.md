@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **CustomerId** | **string** |  | 
 **SourceDocumentId** | Pointer to **NullableString** |  | [optional] 
 **Reason** | Pointer to **NullableString** |  | [optional] 
+**TemplateId** | **string** | The design it prints with. | 
+**TemplateVersion** | Pointer to **NullableInt32** |  | [optional] 
 **Data** | **map[string]interface{}** |  | 
 **Totals** | [**InvoiceTotalsOut**](InvoiceTotalsOut.md) |  | 
 **CreatedAt** | **string** |  | 
@@ -26,7 +28,7 @@ Name | Type | Description | Notes
 
 ### NewDocumentOut
 
-`func NewDocumentOut(id string, documentType string, number string, status DocumentStatus, issueDate string, currency string, businessProfileId string, customerId string, data map[string]interface{}, totals InvoiceTotalsOut, createdAt string, updatedAt string, ) *DocumentOut`
+`func NewDocumentOut(id string, documentType string, number string, status DocumentStatus, issueDate string, currency string, businessProfileId string, customerId string, templateId string, data map[string]interface{}, totals InvoiceTotalsOut, createdAt string, updatedAt string, ) *DocumentOut`
 
 NewDocumentOut instantiates a new DocumentOut object
 This constructor will assign default values to properties that have it defined,
@@ -341,6 +343,61 @@ HasReason returns a boolean if a field has been set.
 `func (o *DocumentOut) UnsetReason()`
 
 UnsetReason ensures that no value is present for Reason, not even an explicit nil
+### GetTemplateId
+
+`func (o *DocumentOut) GetTemplateId() string`
+
+GetTemplateId returns the TemplateId field if non-nil, zero value otherwise.
+
+### GetTemplateIdOk
+
+`func (o *DocumentOut) GetTemplateIdOk() (*string, bool)`
+
+GetTemplateIdOk returns a tuple with the TemplateId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTemplateId
+
+`func (o *DocumentOut) SetTemplateId(v string)`
+
+SetTemplateId sets TemplateId field to given value.
+
+
+### GetTemplateVersion
+
+`func (o *DocumentOut) GetTemplateVersion() int32`
+
+GetTemplateVersion returns the TemplateVersion field if non-nil, zero value otherwise.
+
+### GetTemplateVersionOk
+
+`func (o *DocumentOut) GetTemplateVersionOk() (*int32, bool)`
+
+GetTemplateVersionOk returns a tuple with the TemplateVersion field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTemplateVersion
+
+`func (o *DocumentOut) SetTemplateVersion(v int32)`
+
+SetTemplateVersion sets TemplateVersion field to given value.
+
+### HasTemplateVersion
+
+`func (o *DocumentOut) HasTemplateVersion() bool`
+
+HasTemplateVersion returns a boolean if a field has been set.
+
+### SetTemplateVersionNil
+
+`func (o *DocumentOut) SetTemplateVersionNil(b bool)`
+
+ SetTemplateVersionNil sets the value for TemplateVersion to be an explicit nil
+
+### UnsetTemplateVersion
+`func (o *DocumentOut) UnsetTemplateVersion()`
+
+UnsetTemplateVersion ensures that no value is present for TemplateVersion, not even an explicit nil
 ### GetData
 
 `func (o *DocumentOut) GetData() map[string]interface{}`

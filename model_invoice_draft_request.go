@@ -42,6 +42,7 @@ type InvoiceDraftRequest struct {
 	CustomFields []InvoiceCustomFieldInput `json:"custom_fields,omitempty"`
 	Payment NullableInvoicePaymentInput `json:"payment,omitempty"`
 	Branding NullableInvoiceBrandingInput `json:"branding,omitempty"`
+	TemplateId NullableString `json:"template_id,omitempty"`
 }
 
 type _InvoiceDraftRequest InvoiceDraftRequest
@@ -797,6 +798,48 @@ func (o *InvoiceDraftRequest) UnsetBranding() {
 	o.Branding.Unset()
 }
 
+// GetTemplateId returns the TemplateId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InvoiceDraftRequest) GetTemplateId() string {
+	if o == nil || IsNil(o.TemplateId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.TemplateId.Get()
+}
+
+// GetTemplateIdOk returns a tuple with the TemplateId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InvoiceDraftRequest) GetTemplateIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TemplateId.Get(), o.TemplateId.IsSet()
+}
+
+// HasTemplateId returns a boolean if a field has been set.
+func (o *InvoiceDraftRequest) HasTemplateId() bool {
+	if o != nil && o.TemplateId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTemplateId gets a reference to the given NullableString and assigns it to the TemplateId field.
+func (o *InvoiceDraftRequest) SetTemplateId(v string) {
+	o.TemplateId.Set(&v)
+}
+// SetTemplateIdNil sets the value for TemplateId to be an explicit nil
+func (o *InvoiceDraftRequest) SetTemplateIdNil() {
+	o.TemplateId.Set(nil)
+}
+
+// UnsetTemplateId ensures that no value is present for TemplateId, not even an explicit nil
+func (o *InvoiceDraftRequest) UnsetTemplateId() {
+	o.TemplateId.Unset()
+}
+
 func (o InvoiceDraftRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -857,6 +900,9 @@ func (o InvoiceDraftRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Branding.IsSet() {
 		toSerialize["branding"] = o.Branding.Get()
+	}
+	if o.TemplateId.IsSet() {
+		toSerialize["template_id"] = o.TemplateId.Get()
 	}
 	return toSerialize, nil
 }

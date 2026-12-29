@@ -33,6 +33,9 @@ type DocumentOut struct {
 	CustomerId string `json:"customer_id"`
 	SourceDocumentId NullableString `json:"source_document_id,omitempty"`
 	Reason NullableString `json:"reason,omitempty"`
+	// The design it prints with.
+	TemplateId string `json:"template_id"`
+	TemplateVersion NullableInt32 `json:"template_version,omitempty"`
 	Data map[string]interface{} `json:"data"`
 	Totals InvoiceTotalsOut `json:"totals"`
 	CreatedAt string `json:"created_at"`
@@ -46,7 +49,7 @@ type _DocumentOut DocumentOut
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDocumentOut(id string, documentType string, number string, status DocumentStatus, issueDate string, currency string, businessProfileId string, customerId string, data map[string]interface{}, totals InvoiceTotalsOut, createdAt string, updatedAt string) *DocumentOut {
+func NewDocumentOut(id string, documentType string, number string, status DocumentStatus, issueDate string, currency string, businessProfileId string, customerId string, templateId string, data map[string]interface{}, totals InvoiceTotalsOut, createdAt string, updatedAt string) *DocumentOut {
 	this := DocumentOut{}
 	this.Id = id
 	this.DocumentType = documentType
@@ -56,6 +59,7 @@ func NewDocumentOut(id string, documentType string, number string, status Docume
 	this.Currency = currency
 	this.BusinessProfileId = businessProfileId
 	this.CustomerId = customerId
+	this.TemplateId = templateId
 	this.Data = data
 	this.Totals = totals
 	this.CreatedAt = createdAt
@@ -431,6 +435,72 @@ func (o *DocumentOut) UnsetReason() {
 	o.Reason.Unset()
 }
 
+// GetTemplateId returns the TemplateId field value
+func (o *DocumentOut) GetTemplateId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TemplateId
+}
+
+// GetTemplateIdOk returns a tuple with the TemplateId field value
+// and a boolean to check if the value has been set.
+func (o *DocumentOut) GetTemplateIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.TemplateId, true
+}
+
+// SetTemplateId sets field value
+func (o *DocumentOut) SetTemplateId(v string) {
+	o.TemplateId = v
+}
+
+// GetTemplateVersion returns the TemplateVersion field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DocumentOut) GetTemplateVersion() int32 {
+	if o == nil || IsNil(o.TemplateVersion.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.TemplateVersion.Get()
+}
+
+// GetTemplateVersionOk returns a tuple with the TemplateVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DocumentOut) GetTemplateVersionOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TemplateVersion.Get(), o.TemplateVersion.IsSet()
+}
+
+// HasTemplateVersion returns a boolean if a field has been set.
+func (o *DocumentOut) HasTemplateVersion() bool {
+	if o != nil && o.TemplateVersion.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTemplateVersion gets a reference to the given NullableInt32 and assigns it to the TemplateVersion field.
+func (o *DocumentOut) SetTemplateVersion(v int32) {
+	o.TemplateVersion.Set(&v)
+}
+// SetTemplateVersionNil sets the value for TemplateVersion to be an explicit nil
+func (o *DocumentOut) SetTemplateVersionNil() {
+	o.TemplateVersion.Set(nil)
+}
+
+// UnsetTemplateVersion ensures that no value is present for TemplateVersion, not even an explicit nil
+func (o *DocumentOut) UnsetTemplateVersion() {
+	o.TemplateVersion.Unset()
+}
+
 // GetData returns the Data field value
 func (o *DocumentOut) GetData() map[string]interface{} {
 	if o == nil {
@@ -599,6 +669,10 @@ func (o DocumentOut) ToMap() (map[string]interface{}, error) {
 	if o.Reason.IsSet() {
 		toSerialize["reason"] = o.Reason.Get()
 	}
+	toSerialize["template_id"] = o.TemplateId
+	if o.TemplateVersion.IsSet() {
+		toSerialize["template_version"] = o.TemplateVersion.Get()
+	}
 	toSerialize["data"] = o.Data
 	toSerialize["totals"] = o.Totals
 	toSerialize["created_at"] = o.CreatedAt
@@ -622,6 +696,7 @@ func (o *DocumentOut) UnmarshalJSON(data []byte) (err error) {
 		"currency",
 		"business_profile_id",
 		"customer_id",
+		"template_id",
 		"data",
 		"totals",
 		"created_at",

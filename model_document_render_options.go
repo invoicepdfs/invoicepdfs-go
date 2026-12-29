@@ -19,8 +19,7 @@ var _ MappedNullable = &DocumentRenderOptions{}
 
 // DocumentRenderOptions Render options for a document that is already stored.  For ``POST /documents/{id}/renders``. The stateless ``POST /documents/render`` takes the whole document inline instead.
 type DocumentRenderOptions struct {
-	// Which design to print with: a built-in template such as `tpl_graphite` or `tpl_orbit`, or the `id` of a custom template. One that does not exist prints with `tpl_graphite`, and `template_id` in the answer says so.
-	TemplateId *string `json:"template_id,omitempty"`
+	TemplateId NullableString `json:"template_id,omitempty"`
 	TemplateVersion NullableInt32 `json:"template_version,omitempty"`
 	// `LETTER` or `A4`.
 	PageSize *string `json:"page_size,omitempty"`
@@ -36,8 +35,6 @@ type DocumentRenderOptions struct {
 // will change when the set of required properties is changed
 func NewDocumentRenderOptions() *DocumentRenderOptions {
 	this := DocumentRenderOptions{}
-	var templateId string = "tpl_graphite"
-	this.TemplateId = &templateId
 	var pageSize string = "LETTER"
 	this.PageSize = &pageSize
 	var expiresIn int32 = 3600
@@ -52,8 +49,6 @@ func NewDocumentRenderOptions() *DocumentRenderOptions {
 // but it doesn't guarantee that properties required by API are set
 func NewDocumentRenderOptionsWithDefaults() *DocumentRenderOptions {
 	this := DocumentRenderOptions{}
-	var templateId string = "tpl_graphite"
-	this.TemplateId = &templateId
 	var pageSize string = "LETTER"
 	this.PageSize = &pageSize
 	var expiresIn int32 = 3600
@@ -63,36 +58,46 @@ func NewDocumentRenderOptionsWithDefaults() *DocumentRenderOptions {
 	return &this
 }
 
-// GetTemplateId returns the TemplateId field value if set, zero value otherwise.
+// GetTemplateId returns the TemplateId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *DocumentRenderOptions) GetTemplateId() string {
-	if o == nil || IsNil(o.TemplateId) {
+	if o == nil || IsNil(o.TemplateId.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.TemplateId
+	return *o.TemplateId.Get()
 }
 
 // GetTemplateIdOk returns a tuple with the TemplateId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *DocumentRenderOptions) GetTemplateIdOk() (*string, bool) {
-	if o == nil || IsNil(o.TemplateId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.TemplateId, true
+	return o.TemplateId.Get(), o.TemplateId.IsSet()
 }
 
 // HasTemplateId returns a boolean if a field has been set.
 func (o *DocumentRenderOptions) HasTemplateId() bool {
-	if o != nil && !IsNil(o.TemplateId) {
+	if o != nil && o.TemplateId.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetTemplateId gets a reference to the given string and assigns it to the TemplateId field.
+// SetTemplateId gets a reference to the given NullableString and assigns it to the TemplateId field.
 func (o *DocumentRenderOptions) SetTemplateId(v string) {
-	o.TemplateId = &v
+	o.TemplateId.Set(&v)
+}
+// SetTemplateIdNil sets the value for TemplateId to be an explicit nil
+func (o *DocumentRenderOptions) SetTemplateIdNil() {
+	o.TemplateId.Set(nil)
+}
+
+// UnsetTemplateId ensures that no value is present for TemplateId, not even an explicit nil
+func (o *DocumentRenderOptions) UnsetTemplateId() {
+	o.TemplateId.Unset()
 }
 
 // GetTemplateVersion returns the TemplateVersion field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -243,8 +248,8 @@ func (o DocumentRenderOptions) MarshalJSON() ([]byte, error) {
 
 func (o DocumentRenderOptions) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.TemplateId) {
-		toSerialize["template_id"] = o.TemplateId
+	if o.TemplateId.IsSet() {
+		toSerialize["template_id"] = o.TemplateId.Get()
 	}
 	if o.TemplateVersion.IsSet() {
 		toSerialize["template_version"] = o.TemplateVersion.Get()

@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **Payment** | Pointer to [**NullableInvoicePaymentInput**](InvoicePaymentInput.md) |  | [optional] 
 **Branding** | Pointer to [**NullableInvoiceBrandingInput**](InvoiceBrandingInput.md) |  | [optional] 
 **BrandingProfileId** | Pointer to **NullableString** |  | [optional] 
+**TemplateId** | Pointer to **NullableString** |  | [optional] 
 
 ## Methods
 
@@ -727,6 +728,41 @@ HasBrandingProfileId returns a boolean if a field has been set.
 `func (o *DocumentCreateRequest) UnsetBrandingProfileId()`
 
 UnsetBrandingProfileId ensures that no value is present for BrandingProfileId, not even an explicit nil
+### GetTemplateId
+
+`func (o *DocumentCreateRequest) GetTemplateId() string`
+
+GetTemplateId returns the TemplateId field if non-nil, zero value otherwise.
+
+### GetTemplateIdOk
+
+`func (o *DocumentCreateRequest) GetTemplateIdOk() (*string, bool)`
+
+GetTemplateIdOk returns a tuple with the TemplateId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTemplateId
+
+`func (o *DocumentCreateRequest) SetTemplateId(v string)`
+
+SetTemplateId sets TemplateId field to given value.
+
+### HasTemplateId
+
+`func (o *DocumentCreateRequest) HasTemplateId() bool`
+
+HasTemplateId returns a boolean if a field has been set.
+
+### SetTemplateIdNil
+
+`func (o *DocumentCreateRequest) SetTemplateIdNil(b bool)`
+
+ SetTemplateIdNil sets the value for TemplateId to be an explicit nil
+
+### UnsetTemplateId
+`func (o *DocumentCreateRequest) UnsetTemplateId()`
+
+UnsetTemplateId ensures that no value is present for TemplateId, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

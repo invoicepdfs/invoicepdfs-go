@@ -54,6 +54,7 @@ type DocumentCreateRequest struct {
 	Payment NullableInvoicePaymentInput `json:"payment,omitempty"`
 	Branding NullableInvoiceBrandingInput `json:"branding,omitempty"`
 	BrandingProfileId NullableString `json:"branding_profile_id,omitempty"`
+	TemplateId NullableString `json:"template_id,omitempty"`
 }
 
 type _DocumentCreateRequest DocumentCreateRequest
@@ -910,6 +911,48 @@ func (o *DocumentCreateRequest) UnsetBrandingProfileId() {
 	o.BrandingProfileId.Unset()
 }
 
+// GetTemplateId returns the TemplateId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DocumentCreateRequest) GetTemplateId() string {
+	if o == nil || IsNil(o.TemplateId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.TemplateId.Get()
+}
+
+// GetTemplateIdOk returns a tuple with the TemplateId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DocumentCreateRequest) GetTemplateIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TemplateId.Get(), o.TemplateId.IsSet()
+}
+
+// HasTemplateId returns a boolean if a field has been set.
+func (o *DocumentCreateRequest) HasTemplateId() bool {
+	if o != nil && o.TemplateId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTemplateId gets a reference to the given NullableString and assigns it to the TemplateId field.
+func (o *DocumentCreateRequest) SetTemplateId(v string) {
+	o.TemplateId.Set(&v)
+}
+// SetTemplateIdNil sets the value for TemplateId to be an explicit nil
+func (o *DocumentCreateRequest) SetTemplateIdNil() {
+	o.TemplateId.Set(nil)
+}
+
+// UnsetTemplateId ensures that no value is present for TemplateId, not even an explicit nil
+func (o *DocumentCreateRequest) UnsetTemplateId() {
+	o.TemplateId.Unset()
+}
+
 func (o DocumentCreateRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -978,6 +1021,9 @@ func (o DocumentCreateRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.BrandingProfileId.IsSet() {
 		toSerialize["branding_profile_id"] = o.BrandingProfileId.Get()
+	}
+	if o.TemplateId.IsSet() {
+		toSerialize["template_id"] = o.TemplateId.Get()
 	}
 	return toSerialize, nil
 }
