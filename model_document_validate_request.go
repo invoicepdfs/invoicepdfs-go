@@ -23,6 +23,9 @@ var _ MappedNullable = &DocumentValidateRequest{}
 type DocumentValidateRequest struct {
 	// Which kind of document: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`. Types differ in title and labels, not in the shape of `data`.
 	DocumentType *string `json:"document_type,omitempty"`
+	// Accepted for compatibility and changes nothing: `1.0` is the only version.
+	// Deprecated
+	SchemaVersion *string `json:"schema_version,omitempty"`
 	Data DocumentInvoiceDataInput `json:"data"`
 }
 
@@ -36,6 +39,8 @@ func NewDocumentValidateRequest(data DocumentInvoiceDataInput) *DocumentValidate
 	this := DocumentValidateRequest{}
 	var documentType string = "invoice"
 	this.DocumentType = &documentType
+	var schemaVersion string = "1.0"
+	this.SchemaVersion = &schemaVersion
 	this.Data = data
 	return &this
 }
@@ -47,6 +52,8 @@ func NewDocumentValidateRequestWithDefaults() *DocumentValidateRequest {
 	this := DocumentValidateRequest{}
 	var documentType string = "invoice"
 	this.DocumentType = &documentType
+	var schemaVersion string = "1.0"
+	this.SchemaVersion = &schemaVersion
 	return &this
 }
 
@@ -80,6 +87,41 @@ func (o *DocumentValidateRequest) HasDocumentType() bool {
 // SetDocumentType gets a reference to the given string and assigns it to the DocumentType field.
 func (o *DocumentValidateRequest) SetDocumentType(v string) {
 	o.DocumentType = &v
+}
+
+// GetSchemaVersion returns the SchemaVersion field value if set, zero value otherwise.
+// Deprecated
+func (o *DocumentValidateRequest) GetSchemaVersion() string {
+	if o == nil || IsNil(o.SchemaVersion) {
+		var ret string
+		return ret
+	}
+	return *o.SchemaVersion
+}
+
+// GetSchemaVersionOk returns a tuple with the SchemaVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// Deprecated
+func (o *DocumentValidateRequest) GetSchemaVersionOk() (*string, bool) {
+	if o == nil || IsNil(o.SchemaVersion) {
+		return nil, false
+	}
+	return o.SchemaVersion, true
+}
+
+// HasSchemaVersion returns a boolean if a field has been set.
+func (o *DocumentValidateRequest) HasSchemaVersion() bool {
+	if o != nil && !IsNil(o.SchemaVersion) {
+		return true
+	}
+
+	return false
+}
+
+// SetSchemaVersion gets a reference to the given string and assigns it to the SchemaVersion field.
+// Deprecated
+func (o *DocumentValidateRequest) SetSchemaVersion(v string) {
+	o.SchemaVersion = &v
 }
 
 // GetData returns the Data field value
@@ -118,6 +160,9 @@ func (o DocumentValidateRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.DocumentType) {
 		toSerialize["document_type"] = o.DocumentType
+	}
+	if !IsNil(o.SchemaVersion) {
+		toSerialize["schema_version"] = o.SchemaVersion
 	}
 	toSerialize["data"] = o.Data
 	return toSerialize, nil

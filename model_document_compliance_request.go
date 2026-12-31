@@ -23,6 +23,9 @@ var _ MappedNullable = &DocumentComplianceRequest{}
 type DocumentComplianceRequest struct {
 	// Which kind of document: `invoice`, `credit_note`, `debit_note`, `quote`, `receipt`, `proforma`, `purchase_order` or `delivery_note`. Types differ in title and labels, not in the shape of `data`.
 	DocumentType *string `json:"document_type,omitempty"`
+	// Accepted for compatibility and changes nothing: `1.0` is the only version.
+	// Deprecated
+	SchemaVersion *string `json:"schema_version,omitempty"`
 	Data DocumentInvoiceDataInput `json:"data"`
 	// Which ruleset to hold the document to, one of: `factur_x_en16931` (Factur-X / ZUGFeRD (EN 16931 profile)); `peppol_bis_billing_3` (Peppol BIS Billing 3.0); `xrechnung_ubl` (XRechnung 3.0 (UBL)); `xrechnung_cii` (XRechnung 3.0 (CII)). Rulesets differ: a document valid under one can be rejected by another, so there is no default. The XML syntax follows from it.
 	Profile string `json:"profile"`
@@ -38,6 +41,8 @@ func NewDocumentComplianceRequest(data DocumentInvoiceDataInput, profile string)
 	this := DocumentComplianceRequest{}
 	var documentType string = "invoice"
 	this.DocumentType = &documentType
+	var schemaVersion string = "1.0"
+	this.SchemaVersion = &schemaVersion
 	this.Data = data
 	this.Profile = profile
 	return &this
@@ -50,6 +55,8 @@ func NewDocumentComplianceRequestWithDefaults() *DocumentComplianceRequest {
 	this := DocumentComplianceRequest{}
 	var documentType string = "invoice"
 	this.DocumentType = &documentType
+	var schemaVersion string = "1.0"
+	this.SchemaVersion = &schemaVersion
 	return &this
 }
 
@@ -83,6 +90,41 @@ func (o *DocumentComplianceRequest) HasDocumentType() bool {
 // SetDocumentType gets a reference to the given string and assigns it to the DocumentType field.
 func (o *DocumentComplianceRequest) SetDocumentType(v string) {
 	o.DocumentType = &v
+}
+
+// GetSchemaVersion returns the SchemaVersion field value if set, zero value otherwise.
+// Deprecated
+func (o *DocumentComplianceRequest) GetSchemaVersion() string {
+	if o == nil || IsNil(o.SchemaVersion) {
+		var ret string
+		return ret
+	}
+	return *o.SchemaVersion
+}
+
+// GetSchemaVersionOk returns a tuple with the SchemaVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// Deprecated
+func (o *DocumentComplianceRequest) GetSchemaVersionOk() (*string, bool) {
+	if o == nil || IsNil(o.SchemaVersion) {
+		return nil, false
+	}
+	return o.SchemaVersion, true
+}
+
+// HasSchemaVersion returns a boolean if a field has been set.
+func (o *DocumentComplianceRequest) HasSchemaVersion() bool {
+	if o != nil && !IsNil(o.SchemaVersion) {
+		return true
+	}
+
+	return false
+}
+
+// SetSchemaVersion gets a reference to the given string and assigns it to the SchemaVersion field.
+// Deprecated
+func (o *DocumentComplianceRequest) SetSchemaVersion(v string) {
+	o.SchemaVersion = &v
 }
 
 // GetData returns the Data field value
@@ -145,6 +187,9 @@ func (o DocumentComplianceRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.DocumentType) {
 		toSerialize["document_type"] = o.DocumentType
+	}
+	if !IsNil(o.SchemaVersion) {
+		toSerialize["schema_version"] = o.SchemaVersion
 	}
 	toSerialize["data"] = o.Data
 	toSerialize["profile"] = o.Profile

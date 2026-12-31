@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DocumentType** | Pointer to **string** | Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title and labels, not in the shape of &#x60;data&#x60;. | [optional] [default to "invoice"]
+**SchemaVersion** | Pointer to **string** | Accepted for compatibility and changes nothing: &#x60;1.0&#x60; is the only version. | [optional] [default to "1.0"]
 **Data** | [**DocumentInvoiceDataInput**](DocumentInvoiceDataInput.md) |  | 
 **Template** | [**DocumentTemplateRef**](DocumentTemplateRef.md) |  | 
 **Output** | Pointer to [**DocumentOutputOptions**](DocumentOutputOptions.md) |  | [optional] 
@@ -52,6 +53,31 @@ SetDocumentType sets DocumentType field to given value.
 `func (o *DocumentRenderRequest) HasDocumentType() bool`
 
 HasDocumentType returns a boolean if a field has been set.
+
+### GetSchemaVersion
+
+`func (o *DocumentRenderRequest) GetSchemaVersion() string`
+
+GetSchemaVersion returns the SchemaVersion field if non-nil, zero value otherwise.
+
+### GetSchemaVersionOk
+
+`func (o *DocumentRenderRequest) GetSchemaVersionOk() (*string, bool)`
+
+GetSchemaVersionOk returns a tuple with the SchemaVersion field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSchemaVersion
+
+`func (o *DocumentRenderRequest) SetSchemaVersion(v string)`
+
+SetSchemaVersion sets SchemaVersion field to given value.
+
+### HasSchemaVersion
+
+`func (o *DocumentRenderRequest) HasSchemaVersion() bool`
+
+HasSchemaVersion returns a boolean if a field has been set.
 
 ### GetData
 
