@@ -36,6 +36,10 @@ type DocumentInvoiceDataInput struct {
 	Discounts []DocumentDiscountInput `json:"discounts,omitempty"`
 	Shipping NullableDocumentShippingInput `json:"shipping,omitempty"`
 	CustomFields []DocumentCustomFieldInput `json:"custom_fields,omitempty"`
+	// Printed under Notes.
+	Notes []InvoiceNoteInput `json:"notes,omitempty"`
+	// Printed under Terms.
+	Terms []InvoiceTermInput `json:"terms,omitempty"`
 	Payment NullableDocumentPaymentInput `json:"payment,omitempty"`
 	Branding NullableDocumentBrandingInput `json:"branding,omitempty"`
 }
@@ -567,6 +571,70 @@ func (o *DocumentInvoiceDataInput) SetCustomFields(v []DocumentCustomFieldInput)
 	o.CustomFields = v
 }
 
+// GetNotes returns the Notes field value if set, zero value otherwise.
+func (o *DocumentInvoiceDataInput) GetNotes() []InvoiceNoteInput {
+	if o == nil || IsNil(o.Notes) {
+		var ret []InvoiceNoteInput
+		return ret
+	}
+	return o.Notes
+}
+
+// GetNotesOk returns a tuple with the Notes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DocumentInvoiceDataInput) GetNotesOk() ([]InvoiceNoteInput, bool) {
+	if o == nil || IsNil(o.Notes) {
+		return nil, false
+	}
+	return o.Notes, true
+}
+
+// HasNotes returns a boolean if a field has been set.
+func (o *DocumentInvoiceDataInput) HasNotes() bool {
+	if o != nil && !IsNil(o.Notes) {
+		return true
+	}
+
+	return false
+}
+
+// SetNotes gets a reference to the given []InvoiceNoteInput and assigns it to the Notes field.
+func (o *DocumentInvoiceDataInput) SetNotes(v []InvoiceNoteInput) {
+	o.Notes = v
+}
+
+// GetTerms returns the Terms field value if set, zero value otherwise.
+func (o *DocumentInvoiceDataInput) GetTerms() []InvoiceTermInput {
+	if o == nil || IsNil(o.Terms) {
+		var ret []InvoiceTermInput
+		return ret
+	}
+	return o.Terms
+}
+
+// GetTermsOk returns a tuple with the Terms field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DocumentInvoiceDataInput) GetTermsOk() ([]InvoiceTermInput, bool) {
+	if o == nil || IsNil(o.Terms) {
+		return nil, false
+	}
+	return o.Terms, true
+}
+
+// HasTerms returns a boolean if a field has been set.
+func (o *DocumentInvoiceDataInput) HasTerms() bool {
+	if o != nil && !IsNil(o.Terms) {
+		return true
+	}
+
+	return false
+}
+
+// SetTerms gets a reference to the given []InvoiceTermInput and assigns it to the Terms field.
+func (o *DocumentInvoiceDataInput) SetTerms(v []InvoiceTermInput) {
+	o.Terms = v
+}
+
 // GetPayment returns the Payment field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *DocumentInvoiceDataInput) GetPayment() DocumentPaymentInput {
 	if o == nil || IsNil(o.Payment.Get()) {
@@ -693,6 +761,12 @@ func (o DocumentInvoiceDataInput) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.CustomFields) {
 		toSerialize["custom_fields"] = o.CustomFields
+	}
+	if !IsNil(o.Notes) {
+		toSerialize["notes"] = o.Notes
+	}
+	if !IsNil(o.Terms) {
+		toSerialize["terms"] = o.Terms
 	}
 	if o.Payment.IsSet() {
 		toSerialize["payment"] = o.Payment.Get()

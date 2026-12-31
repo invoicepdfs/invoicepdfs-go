@@ -19,6 +19,8 @@ Name | Type | Description | Notes
 **Discounts** | Pointer to [**[]DocumentDiscountInput**](DocumentDiscountInput.md) |  | [optional] 
 **Shipping** | Pointer to [**NullableDocumentShippingInput**](DocumentShippingInput.md) |  | [optional] 
 **CustomFields** | Pointer to [**[]DocumentCustomFieldInput**](DocumentCustomFieldInput.md) |  | [optional] 
+**Notes** | Pointer to [**[]InvoiceNoteInput**](InvoiceNoteInput.md) | Printed under Notes. | [optional] 
+**Terms** | Pointer to [**[]InvoiceTermInput**](InvoiceTermInput.md) | Printed under Terms. | [optional] 
 **Payment** | Pointer to [**NullableDocumentPaymentInput**](DocumentPaymentInput.md) |  | [optional] 
 **Branding** | Pointer to [**NullableDocumentBrandingInput**](DocumentBrandingInput.md) |  | [optional] 
 
@@ -455,6 +457,56 @@ SetCustomFields sets CustomFields field to given value.
 `func (o *DocumentInvoiceDataInput) HasCustomFields() bool`
 
 HasCustomFields returns a boolean if a field has been set.
+
+### GetNotes
+
+`func (o *DocumentInvoiceDataInput) GetNotes() []InvoiceNoteInput`
+
+GetNotes returns the Notes field if non-nil, zero value otherwise.
+
+### GetNotesOk
+
+`func (o *DocumentInvoiceDataInput) GetNotesOk() (*[]InvoiceNoteInput, bool)`
+
+GetNotesOk returns a tuple with the Notes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNotes
+
+`func (o *DocumentInvoiceDataInput) SetNotes(v []InvoiceNoteInput)`
+
+SetNotes sets Notes field to given value.
+
+### HasNotes
+
+`func (o *DocumentInvoiceDataInput) HasNotes() bool`
+
+HasNotes returns a boolean if a field has been set.
+
+### GetTerms
+
+`func (o *DocumentInvoiceDataInput) GetTerms() []InvoiceTermInput`
+
+GetTerms returns the Terms field if non-nil, zero value otherwise.
+
+### GetTermsOk
+
+`func (o *DocumentInvoiceDataInput) GetTermsOk() (*[]InvoiceTermInput, bool)`
+
+GetTermsOk returns a tuple with the Terms field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTerms
+
+`func (o *DocumentInvoiceDataInput) SetTerms(v []InvoiceTermInput)`
+
+SetTerms sets Terms field to given value.
+
+### HasTerms
+
+`func (o *DocumentInvoiceDataInput) HasTerms() bool`
+
+HasTerms returns a boolean if a field has been set.
 
 ### GetPayment
 

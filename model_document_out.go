@@ -36,6 +36,7 @@ type DocumentOut struct {
 	// The design it prints with.
 	TemplateId string `json:"template_id"`
 	TemplateVersion NullableInt32 `json:"template_version,omitempty"`
+	// The document's content, in the shape `data` takes on the stateless endpoints such as `POST /documents/calculate` and `POST /documents/validate-compliance`, so it can be sent to them as is. Its state is on the document itself: `status`, `locale`, `source_document_id`.
 	Data map[string]interface{} `json:"data"`
 	Totals InvoiceTotalsOut `json:"totals"`
 	CreatedAt string `json:"created_at"`

@@ -23,6 +23,7 @@ type DocumentBrandingInput struct {
 	PrimaryColor *string `json:"primary_color,omitempty"`
 	AccentColor *string `json:"accent_color,omitempty"`
 	FontFamily NullableString `json:"font_family,omitempty"`
+	HeaderText NullableString `json:"header_text,omitempty"`
 	FooterText *string `json:"footer_text,omitempty"`
 	HideInvoicepdfsBranding *bool `json:"hide_invoicepdfs_branding,omitempty"`
 	// Print the total in the header of the first page, beside the document number and dates. false leaves it out; the totals table after the line items always shows the total. Default true. Has no effect on a delivery note, which prints no amounts.
@@ -215,6 +216,48 @@ func (o *DocumentBrandingInput) UnsetFontFamily() {
 	o.FontFamily.Unset()
 }
 
+// GetHeaderText returns the HeaderText field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DocumentBrandingInput) GetHeaderText() string {
+	if o == nil || IsNil(o.HeaderText.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.HeaderText.Get()
+}
+
+// GetHeaderTextOk returns a tuple with the HeaderText field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DocumentBrandingInput) GetHeaderTextOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.HeaderText.Get(), o.HeaderText.IsSet()
+}
+
+// HasHeaderText returns a boolean if a field has been set.
+func (o *DocumentBrandingInput) HasHeaderText() bool {
+	if o != nil && o.HeaderText.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHeaderText gets a reference to the given NullableString and assigns it to the HeaderText field.
+func (o *DocumentBrandingInput) SetHeaderText(v string) {
+	o.HeaderText.Set(&v)
+}
+// SetHeaderTextNil sets the value for HeaderText to be an explicit nil
+func (o *DocumentBrandingInput) SetHeaderTextNil() {
+	o.HeaderText.Set(nil)
+}
+
+// UnsetHeaderText ensures that no value is present for HeaderText, not even an explicit nil
+func (o *DocumentBrandingInput) UnsetHeaderText() {
+	o.HeaderText.Unset()
+}
+
 // GetFooterText returns the FooterText field value if set, zero value otherwise.
 func (o *DocumentBrandingInput) GetFooterText() string {
 	if o == nil || IsNil(o.FooterText) {
@@ -374,6 +417,9 @@ func (o DocumentBrandingInput) ToMap() (map[string]interface{}, error) {
 	}
 	if o.FontFamily.IsSet() {
 		toSerialize["font_family"] = o.FontFamily.Get()
+	}
+	if o.HeaderText.IsSet() {
+		toSerialize["header_text"] = o.HeaderText.Get()
 	}
 	if !IsNil(o.FooterText) {
 		toSerialize["footer_text"] = o.FooterText
